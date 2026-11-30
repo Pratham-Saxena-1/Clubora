@@ -19,13 +19,13 @@ function HostSettings() {
     gender: 'Male',
     profilePic: '',
   });
-  
+
   const [photoName, setPhotoName] = useState('Recommended: 200x200px JPG or PNG');
   const fileInputRef = useRef(null);
   const { addToast } = useToast();
 
   const [manageModalOpen, setManageModalOpen] = useState(false);
-  const [manageTab, setManageTab] = useState('password'); 
+  const [manageTab, setManageTab] = useState('password');
   const [pwEmail, setPwEmail] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [delEmail, setDelEmail] = useState('');
@@ -62,10 +62,10 @@ function HostSettings() {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
       setPhotoName(file.name);
-      
+
       const formData = new FormData();
       formData.append('profilePic', file);
-      
+
       try {
         const res = await api.post(`/users/${user.id}/profile-pic`, formData, {
           headers: { 'Content-Type': 'multipart/form-data' }
@@ -121,7 +121,7 @@ function HostSettings() {
     try {
       // Verify credentials first
       await api.post('/auth/login', { email: delEmail, password: delPassword });
-      
+
       await api.delete(`/users/${user.id}`);
       addToast('Account deleted successfully', 'success');
       logout();
@@ -140,7 +140,7 @@ function HostSettings() {
       <form className="host-settings__form" onSubmit={handleSave}>
         <section className="host-settings__card">
           <h2 className="host-settings__card-title">Profile Information</h2>
-          
+
           <div className="host-settings__photo-section">
             <div className="host-settings__photo-preview">
               {formData.profilePic ? (
@@ -162,18 +162,18 @@ function HostSettings() {
           <div style={{ marginTop: 'var(--space-xl)' }} className="host-settings__fields">
             <div className="host-settings__field">
               <label className="host-settings__label">Full Name</label>
-              <input 
-                type="text" 
-                className="host-settings__input" 
+              <input
+                type="text"
+                className="host-settings__input"
                 value={formData.name}
-                onChange={(e) => setFormData({...formData, name: e.target.value})}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               />
             </div>
             <div className="host-settings__field">
               <label className="host-settings__label">Email Address (Read-only)</label>
-              <input 
-                type="email" 
-                className="host-settings__input" 
+              <input
+                type="email"
+                className="host-settings__input"
                 value={formData.email}
                 readOnly
                 style={{ opacity: 0.7 }}
@@ -182,25 +182,25 @@ function HostSettings() {
             <div className="host-settings__field">
               <label className="host-settings__label">President / Club Email ID</label>
               <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)' }}>
-                <input type="email" className="host-settings__input" style={{ flex: 1 }} value={formData.presidentEmail} onChange={(e) => setFormData({...formData, presidentEmail: e.target.value})} />
+                <input type="email" className="host-settings__input" style={{ flex: 1 }} value={formData.presidentEmail} onChange={(e) => setFormData({ ...formData, presidentEmail: e.target.value })} />
                 <a href={`mailto:${formData.presidentEmail}`} style={{ color: 'var(--primary)', textDecoration: 'underline', fontSize: 'var(--font-sm)' }}>Email Link</a>
               </div>
             </div>
             <div className="host-settings__field">
               <label className="host-settings__label">Instagram URL</label>
-              <input type="text" className="host-settings__input" value={formData.instagramUrl} onChange={(e) => setFormData({...formData, instagramUrl: e.target.value})} />
+              <input type="text" className="host-settings__input" value={formData.instagramUrl} onChange={(e) => setFormData({ ...formData, instagramUrl: e.target.value })} />
             </div>
             <div className="host-settings__field">
               <label className="host-settings__label">President Registration Number</label>
-              <input type="text" className="host-settings__input" value={formData.regNumber} onChange={(e) => setFormData({...formData, regNumber: e.target.value})} />
+              <input type="text" className="host-settings__input" value={formData.regNumber} onChange={(e) => setFormData({ ...formData, regNumber: e.target.value })} />
             </div>
             <div className="host-settings__field">
               <label className="host-settings__label">Contact Number</label>
-              <input type="tel" className="host-settings__input" value={formData.contactNumber} onChange={(e) => setFormData({...formData, contactNumber: e.target.value})} />
+              <input type="tel" className="host-settings__input" value={formData.contactNumber} onChange={(e) => setFormData({ ...formData, contactNumber: e.target.value })} />
             </div>
             <div className="host-settings__field">
               <label className="host-settings__label">Gender</label>
-              <select className="host-settings__input" value={formData.gender} onChange={(e) => setFormData({...formData, gender: e.target.value})} style={{ background: 'var(--bg-tertiary)' }}>
+              <select className="host-settings__input" value={formData.gender} onChange={(e) => setFormData({ ...formData, gender: e.target.value })} style={{ background: 'var(--bg-tertiary)' }}>
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
                 <option value="Other">Other</option>
@@ -215,9 +215,9 @@ function HostSettings() {
         </button>
       </form>
 
-      <div style={{ 
-        display: 'flex', 
-        justifyContent: 'flex-end', 
+      <div style={{
+        display: 'flex',
+        justifyContent: 'flex-end',
         marginTop: '60px',
         paddingTop: '20px',
         borderTop: '1px solid var(--border)'
@@ -235,15 +235,15 @@ function HostSettings() {
         title="Manage Account"
       >
         <div style={{ display: 'flex', gap: '16px', marginBottom: '24px', borderBottom: '1px solid var(--border)', paddingBottom: '12px' }}>
-          <button 
-            type="button" 
+          <button
+            type="button"
             onClick={() => setManageTab('password')}
             style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '14px', fontWeight: manageTab === 'password' ? '600' : '400', color: manageTab === 'password' ? 'var(--primary)' : 'var(--text-secondary)' }}
           >
             Change Password
           </button>
-          <button 
-            type="button" 
+          <button
+            type="button"
             onClick={() => setManageTab('delete')}
             style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '14px', fontWeight: manageTab === 'delete' ? '600' : '400', color: manageTab === 'delete' ? 'var(--error)' : 'var(--text-secondary)' }}
           >
@@ -285,17 +285,17 @@ function HostSettings() {
               <input type="text" className="host-modal__input" value={delConfirm} onChange={e => setDelConfirm(e.target.value)} required autoComplete="off" />
             </div>
             <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '24px' }}>
-              <button type="submit" className="host-modal__btn" style={{ 
-                background: '#991b1b', 
-                color: '#fff', 
+              <button type="submit" className="host-modal__btn" style={{
+                background: '#991b1b',
+                color: '#fff',
                 border: 'none',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
                 transition: 'background 0.2s'
               }}
-              onMouseOver={(e) => e.currentTarget.style.background = '#7f1d1d'}
-              onMouseOut={(e) => e.currentTarget.style.background = '#991b1b'}
+                onMouseOver={(e) => e.currentTarget.style.background = '#7f1d1d'}
+                onMouseOut={(e) => e.currentTarget.style.background = '#991b1b'}
               >
                 <AlertTriangle size={16} />
                 Permanently Delete Account

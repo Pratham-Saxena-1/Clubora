@@ -105,14 +105,14 @@ function HostSupport() {
               ))}
             </div>
           </div>
-          
+
           <div style={{ flex: 1, overflowY: 'auto' }}>
             {loading ? (
               <div style={{ padding: 'var(--space-2xl) var(--space-lg)', textAlign: 'center', color: 'var(--text-tertiary)' }}>Loading...</div>
             ) : filteredTickets.length > 0 ? (
               filteredTickets.map(ticket => (
-                <div 
-                  key={ticket._id} 
+                <div
+                  key={ticket._id}
                   style={{
                     padding: 'var(--space-md) var(--space-lg)',
                     borderBottom: '1px solid var(--border)',
@@ -162,9 +162,9 @@ function HostSupport() {
                   </button>
                 )}
               </div>
-              
+
               <div style={{ flex: 1, overflowY: 'auto', padding: 'var(--space-xl)', display: 'flex', flexDirection: 'column', gap: 'var(--space-lg)' }}>
-                
+
                 {/* Initial Description */}
                 {activeTicket.description && (
                   <div style={{
@@ -214,12 +214,12 @@ function HostSupport() {
                   </div>
                 ))}
               </div>
-              
+
               <div style={{ padding: 'var(--space-md) var(--space-lg)', borderTop: '1px solid var(--border)', background: 'var(--bg-tertiary)' }}>
                 {activeTicket.status === 'Open' ? (
                   <form onSubmit={handleReply} style={{ display: 'flex', gap: 'var(--space-sm)', position: 'relative' }}>
-                    <input 
-                      type="text" 
+                    <input
+                      type="text"
                       style={{ flex: 1, padding: '14px 48px 14px 20px', borderRadius: 'var(--radius-full)', border: '1px solid var(--border)', background: 'var(--bg-secondary)', color: 'var(--text-primary)', outline: 'none', fontSize: 'var(--font-sm)', transition: 'border-color var(--transition-fast)' }}
                       placeholder="Type your reply to the student..."
                       value={replyText}
@@ -244,7 +244,7 @@ function HostSupport() {
                 <MessageCircle size={40} strokeWidth={1} style={{ opacity: 0.5 }} />
               </div>
               <h3 style={{ fontSize: 'var(--font-base)', color: 'var(--text-secondary)', marginBottom: '8px' }}>No Ticket Selected</h3>
-              <p style={{ fontSize: 'var(--font-sm)', textAlign: 'center' }}>Select a ticket from the inbox to view<br/>the conversation details.</p>
+              <p style={{ fontSize: 'var(--font-sm)', textAlign: 'center' }}>Select a ticket from the inbox to view<br />the conversation details.</p>
             </div>
           )}
         </div>
@@ -265,7 +265,7 @@ function HostSupport() {
               </div>
               <h4 style={{ fontSize: 'var(--font-lg)', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '4px', textAlign: 'center' }}>{activeTicket.userId?.name || 'Unknown'}</h4>
               <p style={{ fontSize: 'var(--font-sm)', color: 'var(--text-secondary)', marginBottom: 'var(--space-xl)', textAlign: 'center' }}>{activeTicket.userId?.regNumber || 'N/A'}</p>
-              
+
               <div style={{ width: '100%', background: 'var(--bg-tertiary)', borderRadius: 'var(--radius-md)', padding: 'var(--space-md)' }}>
                 <div style={{ marginBottom: '12px' }}>
                   <span style={{ display: 'block', fontSize: '10px', textTransform: 'uppercase', color: 'var(--text-tertiary)', fontWeight: 600, marginBottom: '4px' }}>Email Address</span>

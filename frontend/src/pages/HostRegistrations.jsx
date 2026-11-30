@@ -21,7 +21,7 @@ function HostRegistrations() {
   const [dateFilter, setDateFilter] = useState('');
   const [modalData, setModalData] = useState(null);
   const [viewedScreenshots, setViewedScreenshots] = useState(new Set());
-  
+
   useEffect(() => {
     fetchRegistrations();
   }, []);
@@ -45,7 +45,7 @@ function HostRegistrations() {
       const studentName = (r.studentId?.name || '').toLowerCase();
       const eventName = (r.eventId?.title || '').toLowerCase();
       const regDate = new Date(r.createdAt).toLocaleDateString();
-      
+
       return (
         (studentName.includes(search.toLowerCase()) || eventName.includes(search.toLowerCase())) &&
         (eventFilter === '' || r.eventId?.title === eventFilter) &&
@@ -66,7 +66,7 @@ function HostRegistrations() {
         'Registration Date': new Date(r.createdAt).toLocaleDateString(),
         'Payment Verified': r.paymentVerified ? 'Yes' : 'No'
       };
-      
+
       if (r.formResponseId?.answers && r.formResponseId.answers.length > 0) {
         r.formResponseId.answers.forEach(ans => {
           const fieldDef = r.formResponseId.formId?.fields?.find(f => f.id === ans.fieldId);
@@ -74,7 +74,7 @@ function HostRegistrations() {
           baseData[label] = Array.isArray(ans.value) ? ans.value.join(', ') : (typeof ans.value === 'object' ? JSON.stringify(ans.value) : String(ans.value));
         });
       }
-      
+
       return baseData;
     });
     const worksheet = XLSX.utils.json_to_sheet(exportData);
@@ -101,7 +101,7 @@ function HostRegistrations() {
     const student = reg.studentId || {};
     const eventName = reg.eventId?.title || 'Unknown';
     const regDate = new Date(reg.createdAt).toLocaleDateString();
-    
+
     return (
       <tr key={reg._id}>
         <td>
@@ -130,27 +130,27 @@ function HostRegistrations() {
         </td>
         <td>
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-            <button 
-              className="host-data-table__action-btn" 
-              aria-label="View Details" 
+            <button
+              className="host-data-table__action-btn"
+              aria-label="View Details"
               title="View Details"
               onClick={() => setModalData(reg)}
             >
               <FileText size={14} strokeWidth={2} />
             </button>
-            
+
             {(() => {
               let screenshotUrl = reg.paymentScreenshot;
               if (!screenshotUrl && reg.formResponseId?.answers) {
                 const uploadAns = reg.formResponseId.answers.find(a => typeof a.value === 'string' && a.value.startsWith('/uploads/'));
                 if (uploadAns) screenshotUrl = uploadAns.value;
               }
-              
+
               return screenshotUrl ? (
                 <>
-                  <a 
-                    href={`http://localhost:5000${screenshotUrl}`} 
-                    target="_blank" 
+                  <a
+                    href={`http://localhost:5000${screenshotUrl}`}
+                    target="_blank"
                     rel="noopener noreferrer"
                     className="host-data-table__action-btn"
                     title="View Screenshot"
@@ -166,9 +166,9 @@ function HostRegistrations() {
                     <img src={`http://localhost:5000${screenshotUrl}`} alt="Payment" style={{ width: '16px', height: '16px', objectFit: 'cover', borderRadius: '2px' }} />
                   </a>
                   {(!reg.paymentVerified || reg.paymentVerified === false) && viewedScreenshots.has(reg._id) && (
-                    <button 
-                      className="host-data-table__action-btn" 
-                      aria-label="Verify Payment" 
+                    <button
+                      className="host-data-table__action-btn"
+                      aria-label="Verify Payment"
                       title="Verify Payment"
                       style={{ color: '#10b981' }}
                       onClick={() => handleVerifyPayment(reg._id)}
@@ -181,7 +181,7 @@ function HostRegistrations() {
             })()}
           </div>
         </td>
-        </tr>
+      </tr>
     );
   };
 
@@ -200,17 +200,17 @@ function HostRegistrations() {
           id="registrations-search"
         />
         <div style={{ display: 'flex', gap: 'var(--space-sm)' }}>
-          <select 
-            value={eventFilter} 
-            onChange={e => { setEventFilter(e.target.value); setCurrentPage(1); }} 
+          <select
+            value={eventFilter}
+            onChange={e => { setEventFilter(e.target.value); setCurrentPage(1); }}
             className="host-tickets__filter"
           >
             <option value="">All Events</option>
             {events.map(ev => <option key={ev} value={ev}>{ev}</option>)}
           </select>
-          <select 
-            value={dateFilter} 
-            onChange={e => { setDateFilter(e.target.value); setCurrentPage(1); }} 
+          <select
+            value={dateFilter}
+            onChange={e => { setDateFilter(e.target.value); setCurrentPage(1); }}
             className="host-tickets__filter"
           >
             <option value="">All Dates</option>
@@ -265,16 +265,16 @@ function HostRegistrations() {
                   {modalData.formResponseId.answers
                     .filter(ans => !(typeof ans.value === 'string' && ans.value.startsWith('/uploads/')))
                     .map((ans, idx) => {
-                    const fieldDef = modalData.formResponseId.formId?.fields?.find(f => f.id === ans.fieldId);
-                    return (
-                      <div key={idx} style={{ background: 'var(--bg-tertiary)', padding: '16px', borderRadius: 'var(--radius-md)' }}>
-                        <span style={{ display: 'block', fontSize: '12px', color: 'var(--text-tertiary)', marginBottom: '8px' }}>{fieldDef ? fieldDef.label : `Field ID: ${ans.fieldId}`}</span>
-                        <span style={{ display: 'block', fontSize: '14px', color: 'var(--text-secondary)', background: 'var(--bg-secondary)', padding: '12px', borderRadius: '4px' }}>
-                          {Array.isArray(ans.value) ? ans.value.join(', ') : (typeof ans.value === 'object' ? JSON.stringify(ans.value) : String(ans.value))}
-                        </span>
-                      </div>
-                    );
-                  })}
+                      const fieldDef = modalData.formResponseId.formId?.fields?.find(f => f.id === ans.fieldId);
+                      return (
+                        <div key={idx} style={{ background: 'var(--bg-tertiary)', padding: '16px', borderRadius: 'var(--radius-md)' }}>
+                          <span style={{ display: 'block', fontSize: '12px', color: 'var(--text-tertiary)', marginBottom: '8px' }}>{fieldDef ? fieldDef.label : `Field ID: ${ans.fieldId}`}</span>
+                          <span style={{ display: 'block', fontSize: '14px', color: 'var(--text-secondary)', background: 'var(--bg-secondary)', padding: '12px', borderRadius: '4px' }}>
+                            {Array.isArray(ans.value) ? ans.value.join(', ') : (typeof ans.value === 'object' ? JSON.stringify(ans.value) : String(ans.value))}
+                          </span>
+                        </div>
+                      );
+                    })}
                 </div>
               </div>
             ) : (
