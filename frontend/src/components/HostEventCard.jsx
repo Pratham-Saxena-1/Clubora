@@ -40,7 +40,7 @@ function HostEventCard({ event, onEdit, onDelete }) {
           </div>
         )}
         {onDelete && (
-          <button 
+          <button
             onClick={handleDelete}
             style={{ position: 'absolute', top: '8px', right: '8px', background: 'transparent', color: '#fff', border: 'none', borderRadius: '50%', width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 10 }}
             aria-label="Delete event"

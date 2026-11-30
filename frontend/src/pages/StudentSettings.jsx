@@ -22,7 +22,7 @@ function StudentSettings() {
   const { addToast } = useToast();
 
   const [manageModalOpen, setManageModalOpen] = useState(false);
-  const [manageTab, setManageTab] = useState('password'); 
+  const [manageTab, setManageTab] = useState('password');
   const [pwEmail, setPwEmail] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [delEmail, setDelEmail] = useState('');
@@ -111,7 +111,7 @@ function StudentSettings() {
     try {
       // Verify credentials first
       await api.post('/auth/login', { email: delEmail, password: delPassword });
-      
+
       await api.delete(`/users/${user.id}`);
       addToast('Account deleted successfully', 'success');
       logout();
@@ -196,9 +196,9 @@ function StudentSettings() {
         </button>
       </form>
 
-      <div style={{ 
-        display: 'flex', 
-        justifyContent: 'flex-end', 
+      <div style={{
+        display: 'flex',
+        justifyContent: 'flex-end',
         marginTop: '60px',
         paddingTop: '20px',
         borderTop: '1px solid var(--border)'
@@ -216,15 +216,15 @@ function StudentSettings() {
         title="Manage Account"
       >
         <div style={{ display: 'flex', gap: '16px', marginBottom: '24px', borderBottom: '1px solid var(--border)', paddingBottom: '12px' }}>
-          <button 
-            type="button" 
+          <button
+            type="button"
             onClick={() => setManageTab('password')}
             style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '14px', fontWeight: manageTab === 'password' ? '600' : '400', color: manageTab === 'password' ? 'var(--primary)' : 'var(--text-secondary)' }}
           >
             Change Password
           </button>
-          <button 
-            type="button" 
+          <button
+            type="button"
             onClick={() => setManageTab('delete')}
             style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '14px', fontWeight: manageTab === 'delete' ? '600' : '400', color: manageTab === 'delete' ? 'var(--error)' : 'var(--text-secondary)' }}
           >
@@ -266,9 +266,9 @@ function StudentSettings() {
               <input type="text" className="host-modal__input" value={delConfirm} onChange={e => setDelConfirm(e.target.value)} required autoComplete="off" />
             </div>
             <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '24px' }}>
-              <button type="submit" className="host-modal__btn" style={{ 
-                background: '#991b1b', 
-                color: '#fff', 
+              <button type="submit" className="host-modal__btn" style={{
+                background: '#991b1b',
+                color: '#fff',
                 border: 'none',
                 display: 'flex',
                 alignItems: 'center',
@@ -276,8 +276,8 @@ function StudentSettings() {
                 transition: 'background 0.2s',
                 cursor: 'pointer'
               }}
-              onMouseOver={(e) => e.currentTarget.style.background = '#7f1d1d'}
-              onMouseOut={(e) => e.currentTarget.style.background = '#991b1b'}
+                onMouseOver={(e) => e.currentTarget.style.background = '#7f1d1d'}
+                onMouseOut={(e) => e.currentTarget.style.background = '#991b1b'}
               >
                 <AlertTriangle size={16} />
                 Permanently Delete Account
