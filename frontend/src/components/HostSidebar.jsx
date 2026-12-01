@@ -28,10 +28,16 @@ const navItems = [
 
 function HostSidebar() {
   const { logout } = useAuth();
-  const { isCollapsed, toggleSidebar } = useSidebar();
+  const { isCollapsed, setIsCollapsed, toggleSidebar } = useSidebar();
 
   const handleLogout = () => {
     logout();
+  };
+
+  const handleMobileNavClick = () => {
+    if (window.innerWidth <= 768) {
+      setIsCollapsed(true);
+    }
   };
 
   return (
@@ -44,17 +50,17 @@ function HostSidebar() {
           title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           id="host-sidebar-hamburger"
         >
-      <Menu size={22} strokeWidth={2} />
-    </button>
+          <Menu size={22} strokeWidth={2} />
+        </button>
 
         {
-    !isCollapsed && (
-          <div className="host-sidebar__brand-title">
-            <div className="host-sidebar__logo">C</div>
-            <span className="host-sidebar__brand-text">CLUBORA</span>
-          </div>
-    )
-  }
+          !isCollapsed && (
+            <div className="host-sidebar__brand-title">
+              <div className="host-sidebar__logo">C</div>
+              <span className="host-sidebar__brand-text">CLUBORA</span>
+            </div>
+          )
+        }
       </div >
 
       <nav className="host-sidebar__nav">
@@ -63,6 +69,7 @@ function HostSidebar() {
             <li key={item.to} className="host-sidebar__nav-item">
               <NavLink
                 to={item.to}
+                onClick={handleMobileNavClick}
                 title={isCollapsed ? item.label : undefined}
                 className={({ isActive }) =>
                   `host-sidebar__nav-link${isActive ? ' host-sidebar__nav-link--active' : ''}`
@@ -79,6 +86,7 @@ function HostSidebar() {
       <div className="host-sidebar__footer">
         <NavLink
           to="/host/settings"
+          onClick={handleMobileNavClick}
           title={isCollapsed ? "Settings" : undefined}
           className={({ isActive }) =>
             `host-sidebar__nav-link${isActive ? ' host-sidebar__nav-link--active' : ''}`
