@@ -159,3 +159,18 @@
     transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-24px) scale(0.2);
   }
 }
+
+@media (max-width: 640px) {
+  .greeting-emblem__tooltip {
+    left: auto;
+    right: 0;
+    top: calc(100% + 8px);
+    transform: translateY(-4px);
+  }
+
+  .greeting-emblem.is-hovered .greeting-emblem__tooltip,
+  .greeting-emblem:focus-visible .greeting-emblem__tooltip,
+  .greeting-emblem.is-bursting .greeting-emblem__tooltip {
+    transform: translateY(0);
+  }
+}

@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Search, Bell, Moon, Sun, Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Search, Bell, Moon, Sun, Calendar, ChevronLeft, ChevronRight, Menu } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useSidebar } from '../context/SidebarContext';
 import { useNavigate } from 'react-router-dom';
@@ -77,6 +77,15 @@ function StudentTopBar() {
 
   return (
     <header className={`host-topbar ${isCollapsed ? 'host-topbar--collapsed' : ''}`}>
+      <button
+        type="button"
+        className="host-topbar__mobile-menu"
+        onClick={toggleSidebar}
+        aria-label="Toggle navigation menu"
+      >
+        <Menu size={20} strokeWidth={2} />
+      </button>
+
       <div className="host-topbar__search">
         <Search className="host-topbar__search-icon" size={18} strokeWidth={1.8} />
         <input
@@ -107,12 +116,12 @@ function StudentTopBar() {
           </button>
 
           {showCalendar && (
-            <div style={{
-              position: 'absolute', top: '100%', right: 0, marginTop: '8px', width: '320px',
-              background: 'var(--bg-secondary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)',
-              boxShadow: 'var(--shadow-lg)', zIndex: 100, overflow: 'hidden',
-              padding: 'var(--space-md)'
-            }}>
+            < div className="host-topbar__dropdown host-topbar__dropdown--calendar" style={{
+                position: 'absolute', top: '100%', right: 0, marginTop: '8px', width: '320px',
+                background: 'var(--bg-secondary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)',
+                boxShadow: 'var(--shadow-lg)', zIndex: 100, overflow: 'hidden',
+                padding: 'var(--space-md)'
+              }}>
               <div className="host-calendar" style={{ padding: 0, border: 'none', background: 'transparent', boxShadow: 'none', animation: 'none' }}>
                 <div className="host-calendar__header" style={{ marginBottom: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <button
@@ -204,11 +213,11 @@ function StudentTopBar() {
           </button>
 
           {showNotifs && (
-            <div style={{
-              position: 'absolute', top: '100%', right: 0, marginTop: '8px', width: '300px',
-              background: 'var(--bg-secondary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)',
-              boxShadow: 'var(--shadow-lg)', zIndex: 100, overflow: 'hidden'
-            }}>
+            < div className="host-topbar__dropdown host-topbar__dropdown--notifs" style={{
+                position: 'absolute', top: '100%', right: 0, marginTop: '8px', width: '300px',
+                background: 'var(--bg-secondary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)',
+                boxShadow: 'var(--shadow-lg)', zIndex: 100, overflow: 'hidden'
+              }}>
               <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--border)', fontWeight: 600, fontSize: 'var(--font-sm)' }}>
                 Notifications
               </div>

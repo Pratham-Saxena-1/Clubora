@@ -1140,7 +1140,8 @@ img {
   background: var(--bg-secondary);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   animation: fadeInUp var(--transition-slow) ease both;
 }
 
@@ -2192,7 +2193,7 @@ img {
 
 .host-dashboard__events-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
   gap: var(--space-lg);
 }
 
@@ -3459,4 +3460,360 @@ img {
   overflow: hidden;
   text-overflow: ellipsis;
   cursor: default;
+}
+
+/* ===========================================
+   5. RESPONSIVE DESIGN & MOBILE SUPPORT
+   =========================================== */
+
+/* Base rules for extracted responsive layout classes */
+.host-topbar__mobile-menu {
+  display: none;
+}
+
+.host-sidebar__backdrop {
+  display: none;
+}
+
+.student-dashboard__main-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.student-clubs__detail-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 32px;
+  animation: fadeInUp 0.3s ease both;
+}
+
+.student-clubs__hierarchy-card {
+  padding: 40px;
+}
+
+.host-scanner__grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.host-support {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 120px);
+  overflow: hidden;
+}
+
+.host-support__layout {
+  flex: 1;
+  display: flex;
+  gap: var(--space-md);
+  overflow: hidden;
+  margin-top: var(--space-md);
+}
+
+.host-support__inbox {
+  width: 320px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.host-support__thread {
+  flex: 1;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* Tablet & Compact Screens (<= 960px) */
+@media (max-width: 960px) {
+
+  .student-dashboard__main-grid,
+  .student-clubs__detail-grid,
+  .host-club-profile__grid,
+  .host-support__grid,
+  .host-scanner__grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .host-support {
+    height: auto;
+    overflow: visible;
+  }
+
+  .host-support__layout {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .host-support__inbox {
+    width: 100%;
+    max-height: 300px;
+  }
+
+  .host-support__thread {
+    min-height: 400px;
+  }
+}
+
+/* Mobile Layout & Drawer Navigation (<= 768px) */
+@media (max-width: 768px) {
+  .host-sidebar__backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 95;
+  }
+
+  .host-sidebar {
+    width: var(--sidebar-width);
+    transform: translateX(0);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background var(--transition-base);
+    box-shadow: 8px 0 32px rgba(0, 0, 0, 0.9);
+  }
+
+  .host-sidebar--collapsed {
+    width: var(--sidebar-width);
+    transform: translateX(-100%);
+    pointer-events: none;
+    box-shadow: none;
+  }
+
+  .host-topbar__mobile-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-md);
+    background: #0A0A0A;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .host-topbar__mobile-menu:hover {
+    background: #141414;
+    border-color: #6D011A;
+  }
+
+  .host-topbar,
+  .host-topbar--collapsed {
+    left: 0;
+    padding: 0 var(--space-md);
+    gap: 8px;
+  }
+
+  .host-layout__main,
+  .host-layout__main--collapsed {
+    margin-left: 0;
+    padding: var(--space-md);
+  }
+
+  .host-page-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+  }
+
+  .host-page-header__title {
+    font-size: 1.4rem;
+  }
+
+  .host-page-header__action {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .host-data-table__th,
+  .host-data-table__body td {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .host-settings__card,
+  .host-club-profile__card {
+    padding: var(--space-lg);
+  }
+
+  .student-clubs__hierarchy-card {
+    padding: 20px 14px;
+  }
+}
+
+/* Mobile Phone Screens (<= 640px) */
+@media (max-width: 640px) {
+  .host-topbar__user {
+    padding: 4px;
+    margin-left: 0;
+  }
+
+  .host-topbar__user-info {
+    display: none;
+  }
+
+  .host-topbar__actions {
+    gap: 2px;
+  }
+
+  .host-topbar__icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .host-topbar__search-input {
+    padding: 8px 12px 8px 34px;
+    font-size: 13px;
+  }
+
+  .host-topbar__search-icon {
+    left: 10px;
+  }
+
+  .host-topbar__dropdown {
+    position: fixed !important;
+    top: calc(var(--topbar-height) + 6px) !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-width: calc(100vw - 24px) !important;
+  }
+
+  .host-modal {
+    width: 95%;
+    max-height: 90vh;
+  }
+
+  .host-modal__header,
+  .host-modal__body,
+  .host-modal__footer {
+    padding: var(--space-md);
+  }
+
+  .host-toast__container {
+    top: var(--space-md);
+    right: var(--space-md);
+    left: var(--space-md);
+  }
+
+  .host-toast {
+    min-width: 0;
+    width: 100%;
+    max-width: none;
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .host-pagination {
+    flex-direction: column;
+    gap: var(--space-sm);
+    align-items: center;
+    padding: var(--space-md);
+  }
+
+  .host-tickets__controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .host-tickets__filter,
+  .host-search-bar {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .host-settings__photo-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .host-settings__save-btn {
+    width: 100%;
+  }
+
+  .host-club-profile__member-card {
+    width: 100%;
+    max-width: 280px;
+    padding: var(--space-md);
+  }
+
+  .cert-glass-card {
+    min-width: 240px;
+    padding: 18px;
+  }
+
+  .event-glass-card {
+    aspect-ratio: auto;
+    min-height: 220px;
+  }
+
+  .arc-gallery-wrapper {
+    overflow: hidden;
+    padding: var(--space-lg) 0;
+    min-height: 240px;
+  }
+
+  .arc-gallery {
+    transform: scale(0.8);
+  }
+
+  /* Landing Page Mobile Refinements */
+  .landing__header {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .landing__hero {
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .landing__hero-title {
+    font-size: clamp(2rem, 10vw, 2.75rem);
+  }
+
+  .landing__hero-subtitle {
+    font-size: var(--font-base);
+    margin-bottom: var(--space-xl);
+  }
+
+  .landing__cta-group {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .landing__cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .landing__features {
+    padding: var(--space-lg) var(--space-md) var(--space-2xl);
+  }
+
+  .landing__features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .landing__footer {
+    padding: var(--space-lg) var(--space-md);
+  }
 }

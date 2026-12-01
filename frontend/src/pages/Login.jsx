@@ -105,6 +105,7 @@ const styles = {
     backgroundColor: 'var(--bg-primary)',
     position: 'relative',
     overflow: 'hidden',
+    padding: '16px',
   },
   glow1: {
     position: 'absolute',
@@ -131,7 +132,7 @@ const styles = {
     backdropFilter: 'blur(12px)',
     border: '1px solid rgba(109, 1, 26, 0.4)',
     borderRadius: 'var(--radius-xl)',
-    padding: '48px',
+    padding: 'clamp(24px, 5vw, 48px)',
     zIndex: 1,
     boxShadow: '0 20px 50px rgba(0, 0, 0, 0.95), 0 0 25px rgba(109, 1, 26, 0.2)',
   },

@@ -4,10 +4,17 @@ import HostTopBar from '../components/HostTopBar';
 import { useSidebar } from '../context/SidebarContext';
 
 function HostLayout() {
-  const { isCollapsed } = useSidebar();
+  const { isCollapsed, setIsCollapsed } = useSidebar();
 
   return (
     <div className={`host-layout ${isCollapsed ? 'host-layout--collapsed' : ''}`}>
+      {!isCollapsed && (
+        <div
+          className="host-sidebar__backdrop"
+          onClick={() => setIsCollapsed(true)}
+          aria-hidden="true"
+        />
+      )}
       <HostSidebar />
       <HostTopBar />
       <main className={`host-layout__main ${isCollapsed ? 'host-layout__main--collapsed' : ''}`}>

@@ -353,7 +353,7 @@ function StudentSupport() {
             <div
               style={{
                 background: '#0A0A0A',
-                padding: '32px',
+                padding: 'clamp(18px, 4vw, 32px)',
                 borderRadius: '20px',
                 border: '1px solid rgba(255, 255, 255, 0.08)',
                 boxShadow: '0 20px 40px rgba(0, 0, 0, 0.7)',
@@ -581,213 +581,213 @@ function StudentSupport() {
                         <Zap size={14} style={{ color: '#FF4D6D' }} />
                         Priority Level
                       </label>
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                        <div className="support-priority-grid">
 
-                        {/* Standard Option */}
-                        <div
-                          onClick={() => setFormData({ ...formData, priority: 'Standard' })}
-                          style={{
-                            padding: '14px',
-                            borderRadius: '12px',
-                            cursor: 'pointer',
-                            border: formData.priority === 'Standard' ? '1.5px solid #6D011A' : '1px solid rgba(255, 255, 255, 0.08)',
-                            background: formData.priority === 'Standard' ? 'rgba(109, 1, 26, 0.35)' : '#141414',
-                            boxShadow: formData.priority === 'Standard' ? '0 0 16px rgba(109, 1, 26, 0.4)' : 'none',
-                            transition: 'all 0.2s ease',
-                            display: 'flex',
-                            alignItems: 'flex-start',
-                            gap: '10px'
-                          }}
-                        >
-                          <div style={{
-                            width: '28px',
-                            height: '28px',
-                            borderRadius: '8px',
-                            background: formData.priority === 'Standard' ? '#6D011A' : 'rgba(255, 255, 255, 0.05)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            color: '#FFFFFF'
-                          }}>
-                            <Clock size={15} />
-                          </div>
-                          <div>
-                            <div style={{ fontWeight: 700, fontSize: '13.5px', color: '#FFFFFF', marginBottom: '2px' }}>
-                              Standard
+                          {/* Standard Option */}
+                          <div
+                            onClick={() => setFormData({ ...formData, priority: 'Standard' })}
+                            style={{
+                              padding: '14px',
+                              borderRadius: '12px',
+                              cursor: 'pointer',
+                              border: formData.priority === 'Standard' ? '1.5px solid #6D011A' : '1px solid rgba(255, 255, 255, 0.08)',
+                              background: formData.priority === 'Standard' ? 'rgba(109, 1, 26, 0.35)' : '#141414',
+                              boxShadow: formData.priority === 'Standard' ? '0 0 16px rgba(109, 1, 26, 0.4)' : 'none',
+                              transition: 'all 0.2s ease',
+                              display: 'flex',
+                              alignItems: 'flex-start',
+                              gap: '10px'
+                            }}
+                          >
+                            <div style={{
+                              width: '28px',
+                              height: '28px',
+                              borderRadius: '8px',
+                              background: formData.priority === 'Standard' ? '#6D011A' : 'rgba(255, 255, 255, 0.05)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              color: '#FFFFFF'
+                            }}>
+                              <Clock size={15} />
                             </div>
-                            <div style={{ fontSize: '11.5px', color: '#A0A0A0' }}>
-                              Normal queries (~24h response)
+                            <div>
+                              <div style={{ fontWeight: 700, fontSize: '13.5px', color: '#FFFFFF', marginBottom: '2px' }}>
+                                Standard
+                              </div>
+                              <div style={{ fontSize: '11.5px', color: '#A0A0A0' }}>
+                                Normal queries (~24h response)
+                              </div>
                             </div>
                           </div>
+
+                          {/* Urgent Option */}
+                          <div
+                            onClick={() => setFormData({ ...formData, priority: 'Urgent' })}
+                            style={{
+                              padding: '14px',
+                              borderRadius: '12px',
+                              cursor: 'pointer',
+                              border: formData.priority === 'Urgent' ? '1.5px solid #6D011A' : '1px solid rgba(255, 255, 255, 0.08)',
+                              background: formData.priority === 'Urgent' ? 'rgba(109, 1, 26, 0.35)' : '#141414',
+                              boxShadow: formData.priority === 'Urgent' ? '0 0 16px rgba(109, 1, 26, 0.4)' : 'none',
+                              transition: 'all 0.2s ease',
+                              display: 'flex',
+                              alignItems: 'flex-start',
+                              gap: '10px'
+                            }}
+                          >
+                            <div style={{
+                              width: '28px',
+                              height: '28px',
+                              borderRadius: '8px',
+                              background: formData.priority === 'Urgent' ? '#6D011A' : 'rgba(255, 255, 255, 0.05)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              color: '#FFFFFF'
+                            }}>
+                              <Zap size={15} />
+                            </div>
+                            <div>
+                              <div style={{ fontWeight: 700, fontSize: '13.5px', color: '#FFFFFF', marginBottom: '2px' }}>
+                                Urgent
+                              </div>
+                              <div style={{ fontSize: '11.5px', color: '#A0A0A0' }}>
+                                Time-sensitive or payment blocked
+                              </div>
+                            </div>
+                          </div>
+
                         </div>
-
-                        {/* Urgent Option */}
-                        <div
-                          onClick={() => setFormData({ ...formData, priority: 'Urgent' })}
-                          style={{
-                            padding: '14px',
-                            borderRadius: '12px',
-                            cursor: 'pointer',
-                            border: formData.priority === 'Urgent' ? '1.5px solid #6D011A' : '1px solid rgba(255, 255, 255, 0.08)',
-                            background: formData.priority === 'Urgent' ? 'rgba(109, 1, 26, 0.35)' : '#141414',
-                            boxShadow: formData.priority === 'Urgent' ? '0 0 16px rgba(109, 1, 26, 0.4)' : 'none',
-                            transition: 'all 0.2s ease',
-                            display: 'flex',
-                            alignItems: 'flex-start',
-                            gap: '10px'
-                          }}
-                        >
-                          <div style={{
-                            width: '28px',
-                            height: '28px',
-                            borderRadius: '8px',
-                            background: formData.priority === 'Urgent' ? '#6D011A' : 'rgba(255, 255, 255, 0.05)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            color: '#FFFFFF'
-                          }}>
-                            <Zap size={15} />
-                          </div>
-                          <div>
-                            <div style={{ fontWeight: 700, fontSize: '13.5px', color: '#FFFFFF', marginBottom: '2px' }}>
-                              Urgent
-                            </div>
-                            <div style={{ fontSize: '11.5px', color: '#A0A0A0' }}>
-                              Time-sensitive or payment blocked
-                            </div>
-                          </div>
-                        </div>
-
                       </div>
-                    </div>
 
-                    {/* Subject Input */}
-                    <div>
-                      <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', fontWeight: 700, color: '#FFFFFF', marginBottom: '6px' }}>
-                        <FileText size={14} style={{ color: '#FF4D6D' }} />
-                        Subject Line
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="e.g. Payment not verified for Hackathon 2026"
-                        value={formData.subject}
-                        onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        required
-                        style={{
-                          width: '100%',
-                          padding: '12px 14px',
-                          background: '#141414',
-                          border: '1px solid rgba(255, 255, 255, 0.12)',
-                          borderRadius: '10px',
-                          color: '#FFFFFF',
-                          fontSize: '13.5px',
-                          outline: 'none',
-                          transition: 'border-color 0.2s, box-shadow 0.2s'
-                        }}
-                        onFocus={e => {
-                          e.target.style.borderColor = '#6D011A';
-                          e.target.style.boxShadow = '0 0 0 3px rgba(109, 1, 26, 0.25)';
-                        }}
-                        onBlur={e => {
-                          e.target.style.borderColor = 'rgba(255, 255, 255, 0.12)';
-                          e.target.style.boxShadow = 'none';
-                        }}
-                      />
-                    </div>
-
-                    {/* Message Area */}
-                    <div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', fontWeight: 700, color: '#FFFFFF' }}>
-                          <MessageSquare size={14} style={{ color: '#FF4D6D' }} />
-                          Detailed Message
+                      {/* Subject Input */}
+                      <div>
+                        <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', fontWeight: 700, color: '#FFFFFF', marginBottom: '6px' }}>
+                          <FileText size={14} style={{ color: '#FF4D6D' }} />
+                          Subject Line
                         </label>
-                        <span style={{ fontSize: '11.5px', color: '#888' }}>
-                          Include specific dates or reference IDs
-                        </span>
-                      </div>
-                      <textarea
-                        rows={5}
-                        placeholder="Explain your inquiry in detail. Mention any specific event, transaction ID, or registration number to expedite assistance..."
-                        value={formData.message}
-                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        required
-                        style={{
-                          width: '100%',
-                          padding: '14px',
-                          background: '#141414',
-                          border: '1px solid rgba(255, 255, 255, 0.12)',
-                          borderRadius: '10px',
-                          color: '#FFFFFF',
-                          fontSize: '13.5px',
-                          lineHeight: 1.5,
-                          outline: 'none',
-                          resize: 'vertical',
-                          transition: 'border-color 0.2s, box-shadow 0.2s'
-                        }}
-                        onFocus={e => {
-                          e.target.style.borderColor = '#6D011A';
-                          e.target.style.boxShadow = '0 0 0 3px rgba(109, 1, 26, 0.25)';
-                        }}
-                        onBlur={e => {
-                          e.target.style.borderColor = 'rgba(255, 255, 255, 0.12)';
-                          e.target.style.boxShadow = 'none';
-                        }}
-                      />
-                    </div>
-
-                    {/* Bottom Submit Actions */}
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '8px', paddingTop: '14px', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#A0A0A0', fontSize: '11.5px' }}>
-                        <ShieldCheck size={14} style={{ color: '#10b981' }} />
-                        <span>Confidential message delivered directly to club host</span>
+                        <input
+                          type="text"
+                          placeholder="e.g. Payment not verified for Hackathon 2026"
+                          value={formData.subject}
+                          onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                          required
+                          style={{
+                            width: '100%',
+                            padding: '12px 14px',
+                            background: '#141414',
+                            border: '1px solid rgba(255, 255, 255, 0.12)',
+                            borderRadius: '10px',
+                            color: '#FFFFFF',
+                            fontSize: '13.5px',
+                            outline: 'none',
+                            transition: 'border-color 0.2s, box-shadow 0.2s'
+                          }}
+                          onFocus={e => {
+                            e.target.style.borderColor = '#6D011A';
+                            e.target.style.boxShadow = '0 0 0 3px rgba(109, 1, 26, 0.25)';
+                          }}
+                          onBlur={e => {
+                            e.target.style.borderColor = 'rgba(255, 255, 255, 0.12)';
+                            e.target.style.boxShadow = 'none';
+                          }}
+                        />
                       </div>
 
-                      <button
-                        type="submit"
-                        disabled={isSubmitting}
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '8px',
-                          padding: '12px 24px',
-                          background: '#6D011A',
-                          color: '#FFFFFF',
-                          border: '1px solid #6D011A',
-                          borderRadius: '12px',
-                          fontWeight: 700,
-                          fontSize: '14px',
-                          cursor: isSubmitting ? 'not-allowed' : 'pointer',
-                          boxShadow: '0 4px 18px rgba(109, 1, 26, 0.55)',
-                          transition: 'all 0.2s ease',
-                          opacity: isSubmitting ? 0.7 : 1
-                        }}
-                        onMouseEnter={e => {
-                          if (!isSubmitting) {
-                            e.currentTarget.style.background = '#8C0222';
-                            e.currentTarget.style.boxShadow = '0 6px 22px rgba(109, 1, 26, 0.8)';
-                            e.currentTarget.style.transform = 'translateY(-1px)';
-                          }
-                        }}
-                        onMouseLeave={e => {
-                          if (!isSubmitting) {
-                            e.currentTarget.style.background = '#6D011A';
-                            e.currentTarget.style.boxShadow = '0 4px 18px rgba(109, 1, 26, 0.55)';
-                            e.currentTarget.style.transform = 'translateY(0)';
-                          }
-                        }}
-                      >
-                        {isSubmitting ? (
-                          <LatticeLoader status="working" label="Sending" pattern="orbit" grid={3} shape="round" cellSize={4} gap={2} fontSize={13} step={90} idleOpacity={0.15} showTimer={false} color="#f5f5f5" />
-                        ) : (
-                          <>
-                            <span>Send Inquiry</span>
-                            <Send size={15} />
-                          </>
-                        )}
-                      </button>
-                    </div>
+                      {/* Message Area */}
+                      <div>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                          <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', fontWeight: 700, color: '#FFFFFF' }}>
+                            <MessageSquare size={14} style={{ color: '#FF4D6D' }} />
+                            Detailed Message
+                          </label>
+                          <span style={{ fontSize: '11.5px', color: '#888' }}>
+                            Include specific dates or reference IDs
+                          </span>
+                        </div>
+                        <textarea
+                          rows={5}
+                          placeholder="Explain your inquiry in detail. Mention any specific event, transaction ID, or registration number to expedite assistance..."
+                          value={formData.message}
+                          onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                          required
+                          style={{
+                            width: '100%',
+                            padding: '14px',
+                            background: '#141414',
+                            border: '1px solid rgba(255, 255, 255, 0.12)',
+                            borderRadius: '10px',
+                            color: '#FFFFFF',
+                            fontSize: '13.5px',
+                            lineHeight: 1.5,
+                            outline: 'none',
+                            resize: 'vertical',
+                            transition: 'border-color 0.2s, box-shadow 0.2s'
+                          }}
+                          onFocus={e => {
+                            e.target.style.borderColor = '#6D011A';
+                            e.target.style.boxShadow = '0 0 0 3px rgba(109, 1, 26, 0.25)';
+                          }}
+                          onBlur={e => {
+                            e.target.style.borderColor = 'rgba(255, 255, 255, 0.12)';
+                            e.target.style.boxShadow = 'none';
+                          }}
+                        />
+                      </div>
+
+                      {/* Bottom Submit Actions */}
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '8px', paddingTop: '14px', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#A0A0A0', fontSize: '11.5px' }}>
+                          <ShieldCheck size={14} style={{ color: '#10b981' }} />
+                          <span>Confidential message delivered directly to club host</span>
+                        </div>
+
+                        <button
+                          type="submit"
+                          disabled={isSubmitting}
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '8px',
+                            padding: '12px 24px',
+                            background: '#6D011A',
+                            color: '#FFFFFF',
+                            border: '1px solid #6D011A',
+                            borderRadius: '12px',
+                            fontWeight: 700,
+                            fontSize: '14px',
+                            cursor: isSubmitting ? 'not-allowed' : 'pointer',
+                            boxShadow: '0 4px 18px rgba(109, 1, 26, 0.55)',
+                            transition: 'all 0.2s ease',
+                            opacity: isSubmitting ? 0.7 : 1
+                          }}
+                          onMouseEnter={e => {
+                            if (!isSubmitting) {
+                              e.currentTarget.style.background = '#8C0222';
+                              e.currentTarget.style.boxShadow = '0 6px 22px rgba(109, 1, 26, 0.8)';
+                              e.currentTarget.style.transform = 'translateY(-1px)';
+                            }
+                          }}
+                          onMouseLeave={e => {
+                            if (!isSubmitting) {
+                              e.currentTarget.style.background = '#6D011A';
+                              e.currentTarget.style.boxShadow = '0 4px 18px rgba(109, 1, 26, 0.55)';
+                              e.currentTarget.style.transform = 'translateY(0)';
+                            }
+                          }}
+                        >
+                          {isSubmitting ? (
+                            <LatticeLoader status="working" label="Sending" pattern="orbit" grid={3} shape="round" cellSize={4} gap={2} fontSize={13} step={90} idleOpacity={0.15} showTimer={false} color="#f5f5f5" />
+                          ) : (
+                            <>
+                              <span>Send Inquiry</span>
+                              <Send size={15} />
+                            </>
+                          )}
+                        </button>
+                      </div>
 
                   </form>
                 </>
@@ -976,45 +976,45 @@ function StudentSupport() {
             </div>
 
             {loadingTickets ? (
-                <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '60px 0', color: '#FFFFFF' }}>
-                  <LatticeLoader status="working" label="Loading inquiries" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={13} step={90} idleOpacity={0.15} showTimer color="#f5f5f5" />
+              <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '60px 0', color: '#FFFFFF' }}>
+                <LatticeLoader status="working" label="Loading inquiries" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={13} step={90} idleOpacity={0.15} showTimer color="#f5f5f5" />
+              </div>
+            ) : filteredInquiries.length === 0 ? (
+              <div style={{ textAlign: 'center', padding: '50px 20px' }}>
+                <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.08)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#888', marginBottom: '14px' }}>
+                  <Inbox size={24} />
                 </div>
-                ) : filteredInquiries.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '50px 20px' }}>
-                  <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.08)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#888', marginBottom: '14px' }}>
-                    <Inbox size={24} />
-                  </div>
-                  <h4 style={{ fontSize: '15px', fontWeight: 700, color: '#FFFFFF', marginBottom: '4px' }}>
-                    {inquiryFilter === 'all' ? 'No Inquiries Submitted Yet' : `No ${inquiryFilter} inquiries found`}
-                  </h4>
-                  <p style={{ color: '#888', fontSize: '13px', maxWidth: '360px', margin: '0 auto 18px auto' }}>
-                    {inquiryFilter === 'all'
-                      ? "You haven't submitted any questions or requests. If you need help with an event or club, submit an inquiry."
-                      : `You do not have any inquiries currently marked as ${inquiryFilter}.`
-                    }
-                  </p>
-                  {inquiryFilter === 'all' && (
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab('new')}
-                      style={{
-                        padding: '9px 18px',
-                        borderRadius: '10px',
-                        background: '#6D011A',
-                        color: '#FFFFFF',
-                        border: '1px solid #6D011A',
-                        fontWeight: 700,
-                        fontSize: '12.5px',
-                        cursor: 'pointer'
-                      }}
-                    >
-                      Create New Inquiry
-                    </button>
-                  )}
-                </div>
-                ) : (
-                /* Balanced Card Grid: Eliminates horizontal full-width stretched strips */
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '18px' }}>
+                <h4 style={{ fontSize: '15px', fontWeight: 700, color: '#FFFFFF', marginBottom: '4px' }}>
+                  {inquiryFilter === 'all' ? 'No Inquiries Submitted Yet' : `No ${inquiryFilter} inquiries found`}
+                </h4>
+                <p style={{ color: '#888', fontSize: '13px', maxWidth: '360px', margin: '0 auto 18px auto' }}>
+                  {inquiryFilter === 'all'
+                    ? "You haven't submitted any questions or requests. If you need help with an event or club, submit an inquiry."
+                    : `You do not have any inquiries currently marked as ${inquiryFilter}.`
+                  }
+                </p>
+                {inquiryFilter === 'all' && (
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('new')}
+                    style={{
+                      padding: '9px 18px',
+                      borderRadius: '10px',
+                      background: '#6D011A',
+                      color: '#FFFFFF',
+                      border: '1px solid #6D011A',
+                      fontWeight: 700,
+                      fontSize: '12.5px',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    Create New Inquiry
+                  </button>
+                )}
+              </div>
+            ) : (
+              /* Balanced Card Grid: Eliminates horizontal full-width stretched strips */
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '18px' }}>
                   {filteredInquiries.map(ticket => {
                     const isResolved = ticket.status === 'Resolved';
                     const isInProgress = ticket.status === 'In Progress';
@@ -1187,41 +1187,41 @@ function StudentSupport() {
                 </div>
 
                 {loadingTickets ? (
-                    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '60px 0', color: '#FFFFFF' }}>
-                      <LatticeLoader status="working" label="Loading submitted feedback" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={13} step={90} idleOpacity={0.15} showTimer color="#f5f5f5" />
+                  <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '60px 0', color: '#FFFFFF' }}>
+                    <LatticeLoader status="working" label="Loading submitted feedback" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={13} step={90} idleOpacity={0.15} showTimer color="#f5f5f5" />
+                  </div>
+                ) : feedbacks.length === 0 ? (
+                  <div style={{ textAlign: 'center', padding: '50px 20px' }}>
+                    <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.08)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#888', marginBottom: '14px' }}>
+                      <Star size={24} style={{ color: '#FF4D6D' }} />
                     </div>
-                    ) : feedbacks.length === 0 ? (
-                    <div style={{ textAlign: 'center', padding: '50px 20px' }}>
-                      <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.08)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#888', marginBottom: '14px' }}>
-                        <Star size={24} style={{ color: '#FF4D6D' }} />
-                      </div>
-                      <h4 style={{ fontSize: '15px', fontWeight: 700, color: '#FFFFFF', marginBottom: '4px' }}>
-                        No Event Feedback Submitted Yet
-                      </h4>
-                      <p style={{ color: '#888', fontSize: '13px', maxWidth: '380px', margin: '0 auto 18px auto' }}>
-                        When you attend campus events and submit ratings, your verified reviews will be archived here.
-                      </p>
-                      <Link
-                        to="/student/feedback"
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '6px',
-                          padding: '9px 18px',
-                          borderRadius: '10px',
-                          background: '#6D011A',
-                          color: '#FFFFFF',
-                          fontWeight: 700,
-                          fontSize: '12.5px',
-                          textDecoration: 'none'
-                        }}
-                      >
-                        <span>Go to Event Feedback</span>
-                        <ArrowRight size={13} />
-                      </Link>
-                    </div>
-                    ) : (
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '18px' }}>
+                    <h4 style={{ fontSize: '15px', fontWeight: 700, color: '#FFFFFF', marginBottom: '4px' }}>
+                      No Event Feedback Submitted Yet
+                    </h4>
+                    <p style={{ color: '#888', fontSize: '13px', maxWidth: '380px', margin: '0 auto 18px auto' }}>
+                      When you attend campus events and submit ratings, your verified reviews will be archived here.
+                    </p>
+                    <Link
+                      to="/student/feedback"
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        padding: '9px 18px',
+                        borderRadius: '10px',
+                        background: '#6D011A',
+                        color: '#FFFFFF',
+                        fontWeight: 700,
+                        fontSize: '12.5px',
+                        textDecoration: 'none'
+                      }}
+                    >
+                      <span>Go to Event Feedback</span>
+                      <ArrowRight size={13} />
+                    </Link>
+                  </div>
+                ) : (
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '18px' }}>
                       {feedbacks.map(ticket => {
                         const dateStr = new Date(ticket.createdAt).toLocaleDateString('en-US', {
                           month: 'short',
@@ -1488,8 +1488,20 @@ function StudentSupport() {
           align-items: start;
         }
 
+        .support-priority-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+
         @media (max-width: 960px) {
           .support-layout-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .support-priority-grid {
             grid-template-columns: 1fr;
           }
         }
