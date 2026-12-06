@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useSidebar } from '../context/SidebarContext';
@@ -25,6 +26,31 @@ const navItems = [
 function StudentSidebar() {
   const { logout } = useAuth();
   const { isCollapsed, setIsCollapsed, toggleSidebar } = useSidebar();
+  const lastHoverCollapseAtRef = useRef(0);
+
+  const canHoverDesktop = () =>
+    window.innerWidth > 768 &&
+    (!window.matchMedia || window.matchMedia('(hover: hover)').matches);
+
+  const handleOptionsMouseEnter = () => {
+    if (isCollapsed && canHoverDesktop()) {
+      setIsCollapsed(false);
+    }
+  };
+
+  const handleHamburgerMouseEnter = () => {
+    if (!isCollapsed && canHoverDesktop()) {
+      lastHoverCollapseAtRef.current = Date.now();
+      setIsCollapsed(true);
+    }
+  };
+
+  const handleHamburgerClick = () => {
+    if (Date.now() - lastHoverCollapseAtRef.current < 450) {
+      return;
+    }
+    toggleSidebar();
+  };
 
   const handleLogout = () => {
     logout();
@@ -41,9 +67,10 @@ function StudentSidebar() {
       <div className="host-sidebar__brand">
         <button
           className="host-sidebar__hamburger-btn"
-          onClick={toggleSidebar}
+          onClick={handleHamburgerClick}
+          onMouseEnter={handleHamburgerMouseEnter}
           aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          title={isCollapsed ? "Expand sidebar" : "Hover or click to collapse"}
           id="student-sidebar-hamburger"
         >
           <Menu size={22} strokeWidth={2} />
@@ -59,7 +86,7 @@ function StudentSidebar() {
         }
       </div >
 
-      <nav className="host-sidebar__nav">
+      <nav className="host-sidebar__nav" onMouseEnter={handleOptionsMouseEnter}>
         <ul className="host-sidebar__nav-list">
           {navItems.map((item) => (
             <li key={item.to} className="host-sidebar__nav-item">
@@ -79,7 +106,7 @@ function StudentSidebar() {
         </ul>
       </nav>
 
-      <div className="host-sidebar__footer">
+      <div className="host-sidebar__footer" onMouseEnter={handleOptionsMouseEnter}>
         <NavLink
           to="/student/settings"
           onClick={handleMobileNavClick}

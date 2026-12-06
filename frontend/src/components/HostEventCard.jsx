@@ -53,7 +53,7 @@ function HostEventCard({ event, onEdit, onDelete }) {
       <div className="host-event-card__body">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <h3 className="host-event-card__title" style={{ flex: 1, paddingRight: '8px' }}>{event.title}</h3>
-          <span style={{ background: 'transparent', border: `1px solid ${event.isPaid ? 'var(--warning)' : 'var(--success)'}`, color: event.isPaid ? 'var(--warning)' : 'var(--success)', fontFamily: 'var(--font-label)', fontSize: '12px', fontWeight: '300', letterSpacing: '0.25em', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '12px', whiteSpace: 'nowrap' }}>
+          <span style={{ background: 'transparent', border: `1px solid ${event.isPaid ? 'var(--warning)' : 'var(--success)'}`, color: event.isPaid ? 'var(--warning)' : 'var(--success)', fontFamily: 'var(--font-label)', fontSize: '10.5px', fontWeight: '500', letterSpacing: '0.08em', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '12px', whiteSpace: 'nowrap' }}>
             {event.isPaid && event.fee > 0 ? `₹${event.fee}` : 'Free'}
           </span>
         </div>

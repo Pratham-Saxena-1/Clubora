@@ -466,28 +466,28 @@ function StudentClubs() {
         .club-category-badge {
           font-family: var(--font-label);
           font-size: 10px;
-          font-weight: 300;
+          font-weight: 500;
           padding: 4px 10px;
           border-radius: 12px;
           background: var(--bg);
           color: var(--gold);
           border: 1px solid var(--line);
           text-transform: uppercase;
-          letter-spacing: 0.25em;
+          letter-spacing: 0.08em;
           display: inline-block;
         }
 
         .club-view-btn {
           font-family: var(--font-label);
-          font-size: 12px;
-          font-weight: 300;
+          font-size: 10.5px;
+          font-weight: 500;
           text-transform: uppercase;
-          letter-spacing: 0.25em;
+          letter-spacing: 0.08em;
           color: var(--gold);
           display: flex;
           align-items: center;
           gap: 6px;
-          transition: color 500ms ease;
+          transition: color 260ms ease;
         }
         
         .club-glass-card:hover .club-view-btn {

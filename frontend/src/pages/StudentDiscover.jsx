@@ -209,10 +209,10 @@ function StudentDiscover() {
                       {selectedEvent.clubId?.name?.substring(0, 2).toUpperCase() || 'EV'}
                     </div>
                     <div>
-                      <span style={{ fontFamily: 'var(--font-label)', fontSize: '12px', fontWeight: 300, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'var(--gold)', background: 'var(--bg)', border: '1px solid var(--line)', padding: '2px 8px', borderRadius: '12px' }}>
+                      <span style={{ fontFamily: 'var(--font-label)', fontSize: '10.5px', fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--gold)', background: 'var(--bg)', border: '1px solid var(--line)', padding: '2px 8px', borderRadius: '12px' }}>
                         {selectedEvent.clubId?.name || 'Category'}
                       </span>
-                      <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.75rem', fontWeight: 500, color: 'var(--heading)', marginTop: '4px' }}>{selectedEvent.title}</h2>
+                      <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.35rem', fontWeight: 600, color: 'var(--heading)', marginTop: '4px' }}>{selectedEvent.title}</h2>
                     </div>
                   </div>
                 </div>
