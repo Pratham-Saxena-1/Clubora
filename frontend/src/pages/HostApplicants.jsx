@@ -212,16 +212,16 @@ function HostApplicants() {
                   padding: '4px 10px',
                   borderRadius: '16px',
                   border: '1px solid',
-                  borderColor: applicant.status === 'Hired' ? 'rgba(52, 211, 153, 0.4)' : 'var(--border)',
+                  borderColor: applicant.status === 'Hired' ? 'var(--success)' : 'var(--border)',
                   cursor: 'pointer',
                   fontSize: '11px',
                   fontWeight: '600',
                   whiteSpace: 'nowrap',
                   width: 'fit-content',
-                  background: applicant.status === 'Hired' ? 'rgba(16, 185, 129, 0.15)' : 'var(--bg-tertiary)',
-                  color: applicant.status === 'Hired' ? '#34d399' : 'var(--text-primary)',
+                  background: applicant.status === 'Hired' ? 'var(--success-soft)' : 'var(--bg-tertiary)',
+                  color: applicant.status === 'Hired' ? 'var(--success)' : 'var(--text-primary)',
                   transition: 'all 0.2s ease-in-out',
-                  boxShadow: applicant.status === 'Hired' ? '0 0 10px rgba(16, 185, 129, 0.1)' : 'none'
+                  boxShadow: 'none'
                 }}
               >
                 Hired
@@ -234,16 +234,16 @@ function HostApplicants() {
                   padding: '4px 10px',
                   borderRadius: '16px',
                   border: '1px solid',
-                  borderColor: applicant.status === 'Not Hired' ? 'rgba(248, 113, 113, 0.4)' : 'var(--border)',
+                  borderColor: applicant.status === 'Not Hired' ? 'var(--danger)' : 'var(--border)',
                   cursor: 'pointer',
                   fontSize: '11px',
                   fontWeight: '600',
                   whiteSpace: 'nowrap',
                   width: 'fit-content',
-                  background: applicant.status === 'Not Hired' ? 'rgba(239, 68, 68, 0.15)' : 'var(--bg-tertiary)',
-                  color: applicant.status === 'Not Hired' ? '#f87171' : 'var(--text-primary)',
+                  background: applicant.status === 'Not Hired' ? 'var(--danger-soft)' : 'var(--bg-tertiary)',
+                  color: applicant.status === 'Not Hired' ? 'var(--danger)' : 'var(--text-primary)',
                   transition: 'all 0.2s ease-in-out',
-                  boxShadow: applicant.status === 'Not Hired' ? '0 0 10px rgba(239, 68, 68, 0.1)' : 'none'
+                  boxShadow: 'none'
                 }}
               >
                 Not Hired
@@ -258,7 +258,7 @@ function HostApplicants() {
   return (
     <div className="host-applicants">
       <HostPageHeader
-        title="Recruitment Applicants"
+        title={<>Recruitment <em>Applicants</em></>}
         subtitle="Review applicant profiles, evaluate answers, and inspect student CV portfolios."
       />
 

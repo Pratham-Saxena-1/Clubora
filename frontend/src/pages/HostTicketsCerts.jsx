@@ -231,9 +231,9 @@ function HostTicketsCerts() {
                     fontSize: '11px',
                     fontWeight: 600,
                     borderRadius: '6px',
-                    border: '1px solid rgba(109, 1, 26, 0.6)',
-                    background: 'rgba(109, 1, 26, 0.25)',
-                    color: '#FFFFFF',
+                    border: '1px solid var(--gold)',
+                    background: 'var(--gold-soft)',
+                    color: 'var(--gold)',
                     cursor: issuingCertId === ticket._id ? 'not-allowed' : 'pointer'
                   }}
                   title="Generate & Issue Certificate"
@@ -252,7 +252,7 @@ function HostTicketsCerts() {
   return (
     <div className="host-tickets">
       <HostPageHeader
-        title="Tickets & Entry Passes"
+        title={<>Tickets &amp; Entry <em>Passes</em></>}
         subtitle="Manage automated QR entry passes and bulk-issue participation certificates."
         action={
           <button
@@ -282,7 +282,7 @@ function HostTicketsCerts() {
                 step={90}
                 idleOpacity={0.15}
                 showTimer={false}
-                color="#f5f5f5"
+                color="currentColor"
               />
             ) : (
               <>
@@ -327,7 +327,7 @@ function HostTicketsCerts() {
             step={90}
             idleOpacity={0.15}
             showTimer
-            color="#f5f5f5"
+            color="var(--gold)"
           />
         </div>
       ) : (

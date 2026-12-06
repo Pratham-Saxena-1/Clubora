@@ -141,7 +141,7 @@ function HostDashboard() {
   return (
     <div className="host-dashboard">
       <HostPageHeader
-        title="Organizer Overview"
+        title={<>Organizer <em>Overview</em></>}
         subtitle={`Welcome back to ${club?.name || 'your'} management workspace. Monitor events, track registrations, and manage your club operations.`}
         action={
           <button className="host-dashboard__create-btn" onClick={openCreateModal}>

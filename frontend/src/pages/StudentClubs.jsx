@@ -82,7 +82,7 @@ function StudentClubs() {
             {/* Left Column */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '32px', minWidth: 0 }}>
                 {/* Team Hierarchy */}
-                  <section className="student-clubs__hierarchy-card" style={{ background: 'var(--bg-secondary)', borderRadius: 'var(--radius-lg)', border: '1px solid rgba(255,255,255,0.03)', boxShadow: '0 4px 24px rgba(0,0,0,0.2)' }}>
+                  <section className="student-clubs__hierarchy-card" style={{ background: 'var(--bg-secondary)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--line)', boxShadow: 'none' }}>
                     <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '24px', letterSpacing: '-0.5px' }}>Club Team Hierarchy</h2>
                     <div className="hierarchy-tree">
                       <div className="hierarchy-levels" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', overflowX: 'auto', paddingBottom: '16px' }}>
@@ -138,7 +138,7 @@ function StudentClubs() {
                   </section>
 
                   {/* Past Events Showcase */}
-                  <section style={{ background: 'var(--bg-secondary)', padding: '40px', borderRadius: 'var(--radius-lg)', border: '1px solid rgba(255,255,255,0.03)', boxShadow: '0 4px 24px rgba(0,0,0,0.2)' }}>
+                  <section style={{ background: 'var(--bg-secondary)', padding: '40px', borderRadius: 'var(--radius-lg)', border: '1px solid var(--line)', boxShadow: 'none' }}>
                     <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '24px', letterSpacing: '-0.5px' }}>Past Events Showcase</h2>
                     {pastEvents.length > 0 ? (
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 'var(--space-md)' }}>
@@ -151,9 +151,9 @@ function StudentClubs() {
                             {(evt.thumbnailUrl || (evt.images && evt.images.length > 0)) ? (
                               <>
                                 <img src={`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'}${evt.thumbnailUrl || evt.images[0]}`} alt={evt.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.8), transparent)', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', padding: 'var(--space-sm)' }}>
-                                  <span style={{ fontSize: 'var(--font-xs)', fontWeight: 600, color: '#fff' }}>{evt.title}</span>
-                                  <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.7)' }}>{evt.images ? evt.images.length : 0} Photos</span>
+                                <div style={{ position: 'absolute', inset: 0, background: 'var(--overlay)', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', padding: 'var(--space-sm)' }}>
+                                  <span style={{ fontSize: 'var(--font-xs)', fontWeight: 600, color: 'var(--heading)' }}>{evt.title}</span>
+                                  <span style={{ fontSize: '10px', color: 'var(--text)' }}>{evt.images ? evt.images.length : 0} Photos</span>
                                 </div>
                               </>
                             ) : (
@@ -177,34 +177,34 @@ function StudentClubs() {
               {/* Right Column */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
                 {/* About Us & Mission */}
-                <section style={{ background: 'var(--bg-secondary)', padding: '40px', borderRadius: 'var(--radius-lg)', border: '1px solid rgba(255,255,255,0.03)', boxShadow: '0 4px 24px rgba(0,0,0,0.2)' }}>
+                <section style={{ background: 'var(--bg-secondary)', padding: '40px', borderRadius: 'var(--radius-lg)', border: '1px solid var(--line)', boxShadow: 'none' }}>
                   <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '24px', letterSpacing: '-0.5px' }}>About {selectedClub.name}</h2>
                   <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: '40px' }}>
                     {selectedClub.description || 'No description available for this club.'}
                   </p>
                   {selectedClub.categories && selectedClub.categories.length > 0 && (
-                    <span style={{ fontSize: '12px', fontWeight: 700, padding: '6px 12px', borderRadius: '20px', background: 'rgba(255,255,255,0.05)', color: 'var(--text-tertiary)' }}>
+                    <span style={{ fontSize: '12px', fontWeight: 700, padding: '6px 12px', borderRadius: '20px', background: 'var(--surface-2)', color: 'var(--text-tertiary)' }}>
                       {selectedClub.categories[0]}
                     </span>
                   )}
                 </section>
 
                 {/* Connect Contacts */}
-                <section style={{ background: 'var(--bg-secondary)', padding: '40px', borderRadius: 'var(--radius-lg)', border: '1px solid rgba(255,255,255,0.03)', boxShadow: '0 4px 24px rgba(0,0,0,0.2)' }}>
+                <section style={{ background: 'var(--bg-secondary)', padding: '40px', borderRadius: 'var(--radius-lg)', border: '1px solid var(--line)', boxShadow: 'none' }}>
                   <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '24px', letterSpacing: '-0.5px' }}>Connect Contacts</h2>
                   <div style={{ display: 'flex', gap: '16px' }}>
                     {(selectedClub.hostId?.settings?.presidentEmail || selectedClub.hostId?.email || selectedClub.name) && (
-                      <a href={`mailto:${selectedClub.hostId?.settings?.presidentEmail || selectedClub.hostId?.email || 'contact@' + selectedClub.name.replace(/\s+/g, '').toLowerCase() + '.edu'}`} target="_blank" rel="noopener noreferrer" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px 16px', background: 'var(--bg-tertiary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', color: 'var(--text-secondary)', fontSize: '13px', fontWeight: 500, transition: 'all 0.2s', textDecoration: 'none' }} onMouseOver={e => { e.currentTarget.style.borderColor = 'var(--text-primary)'; e.currentTarget.style.color = 'var(--text-primary)'; e.currentTarget.style.background = 'rgba(255,255,255,0.02)'; }} onMouseOut={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.color = 'var(--text-secondary)'; e.currentTarget.style.background = 'var(--bg-tertiary)'; }}>
+                      <a href={`mailto:${selectedClub.hostId?.settings?.presidentEmail || selectedClub.hostId?.email || 'contact@' + selectedClub.name.replace(/\s+/g, '').toLowerCase() + '.edu'}`} target="_blank" rel="noopener noreferrer" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px 16px', background: 'var(--bg-tertiary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', color: 'var(--text-secondary)', fontSize: '13px', fontWeight: 500, transition: 'all 0.2s', textDecoration: 'none' }} onMouseOver={e => { e.currentTarget.style.borderColor = 'var(--text-primary)'; e.currentTarget.style.color = 'var(--text-primary)'; e.currentTarget.style.background = 'var(--surface-2)'; }} onMouseOut={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.color = 'var(--text-secondary)'; e.currentTarget.style.background = 'var(--bg-tertiary)'; }}>
                         <Mail size={16} /> Email
                       </a>
                     )}
                     {(selectedClub.hostId?.contactNumber || selectedClub.contactNumber) && (
-                      <a href={`tel:${selectedClub.hostId?.contactNumber || selectedClub.contactNumber}`} style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px 16px', background: 'var(--bg-tertiary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', color: 'var(--text-secondary)', fontSize: '13px', fontWeight: 500, transition: 'all 0.2s', textDecoration: 'none' }} onMouseOver={e => { e.currentTarget.style.borderColor = 'var(--text-primary)'; e.currentTarget.style.color = 'var(--text-primary)'; e.currentTarget.style.background = 'rgba(255,255,255,0.02)'; }} onMouseOut={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.color = 'var(--text-secondary)'; e.currentTarget.style.background = 'var(--bg-tertiary)'; }}>
+                      <a href={`tel:${selectedClub.hostId?.contactNumber || selectedClub.contactNumber}`} style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px 16px', background: 'var(--bg-tertiary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', color: 'var(--text-secondary)', fontSize: '13px', fontWeight: 500, transition: 'all 0.2s', textDecoration: 'none' }} onMouseOver={e => { e.currentTarget.style.borderColor = 'var(--text-primary)'; e.currentTarget.style.color = 'var(--text-primary)'; e.currentTarget.style.background = 'var(--surface-2)'; }} onMouseOut={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.color = 'var(--text-secondary)'; e.currentTarget.style.background = 'var(--bg-tertiary)'; }}>
                         <Phone size={16} /> Phone
                       </a>
                     )}
                     {(selectedClub.hostId?.settings?.instagramUrl || selectedClub.instagram) && (
-                      <a href={selectedClub.hostId?.settings?.instagramUrl?.startsWith('http') ? selectedClub.hostId?.settings?.instagramUrl : `https://instagram.com/${(selectedClub.hostId?.settings?.instagramUrl || selectedClub.instagram)?.replace('@', '')}`} target="_blank" rel="noopener noreferrer" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px 16px', background: 'var(--bg-tertiary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', color: 'var(--text-secondary)', fontSize: '13px', fontWeight: 500, transition: 'all 0.2s', textDecoration: 'none' }} onMouseOver={e => { e.currentTarget.style.borderColor = 'var(--text-primary)'; e.currentTarget.style.color = 'var(--text-primary)'; e.currentTarget.style.background = 'rgba(255,255,255,0.02)'; }} onMouseOut={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.color = 'var(--text-secondary)'; e.currentTarget.style.background = 'var(--bg-tertiary)'; }}>
+                      <a href={selectedClub.hostId?.settings?.instagramUrl?.startsWith('http') ? selectedClub.hostId?.settings?.instagramUrl : `https://instagram.com/${(selectedClub.hostId?.settings?.instagramUrl || selectedClub.instagram)?.replace('@', '')}`} target="_blank" rel="noopener noreferrer" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px 16px', background: 'var(--bg-tertiary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', color: 'var(--text-secondary)', fontSize: '13px', fontWeight: 500, transition: 'all 0.2s', textDecoration: 'none' }} onMouseOver={e => { e.currentTarget.style.borderColor = 'var(--text-primary)'; e.currentTarget.style.color = 'var(--text-primary)'; e.currentTarget.style.background = 'var(--surface-2)'; }} onMouseOut={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.color = 'var(--text-secondary)'; e.currentTarget.style.background = 'var(--bg-tertiary)'; }}>
                         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
                           <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                           <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -231,17 +231,17 @@ function StudentClubs() {
                         <img src={`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'}${galleryEvent.images[expandedPhotoIndex]}`} alt="Expanded view" className="arc-gallery-expanded-img" style={{ maxHeight: '80vh', maxWidth: '100%', display: 'block', objectFit: 'contain' }} />
 
                         {/* Left Arrow */}
-                        <button className="arc-gallery-nav-btn" onClick={(e) => { e.stopPropagation(); setExpandedPhotoIndex(prev => prev > 0 ? prev - 1 : galleryEvent.images.length - 1); }} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', background: 'rgba(255,255,255,0.8)', border: 'none', color: '#000', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', cursor: 'pointer', zIndex: 20 }}>
+                        <button className="arc-gallery-nav-btn" onClick={(e) => { e.stopPropagation(); setExpandedPhotoIndex(prev => prev > 0 ? prev - 1 : galleryEvent.images.length - 1); }} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', background: 'var(--surface)', border: '1px solid var(--line)', color: 'var(--heading)', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', cursor: 'pointer', zIndex: 20 }}>
                           <ChevronLeft size={16} strokeWidth={2.5} />
                         </button>
 
                         {/* Right Arrow */}
-                        <button className="arc-gallery-nav-btn" onClick={(e) => { e.stopPropagation(); setExpandedPhotoIndex(prev => prev < galleryEvent.images.length - 1 ? prev + 1 : 0); }} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'rgba(255,255,255,0.8)', border: 'none', color: '#000', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', cursor: 'pointer', zIndex: 20 }}>
+                        <button className="arc-gallery-nav-btn" onClick={(e) => { e.stopPropagation(); setExpandedPhotoIndex(prev => prev < galleryEvent.images.length - 1 ? prev + 1 : 0); }} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'var(--surface)', border: '1px solid var(--line)', color: 'var(--heading)', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', cursor: 'pointer', zIndex: 20 }}>
                           <ChevronRight size={16} strokeWidth={2.5} />
                         </button>
 
                         {/* Close Cross */}
-                        <button className="arc-gallery-close-btn" onClick={() => setExpandedPhotoIndex(null)} style={{ position: 'absolute', top: '12px', right: '12px', background: 'transparent', border: 'none', color: '#fff', cursor: 'pointer', zIndex: 30, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <button className="arc-gallery-close-btn" onClick={() => setExpandedPhotoIndex(null)} style={{ position: 'absolute', top: '12px', right: '12px', background: 'transparent', border: 'none', color: 'var(--heading)', cursor: 'pointer', zIndex: 30, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                           <X size={24} strokeWidth={2.5} />
                         </button>
                       </div>
@@ -324,12 +324,10 @@ function StudentClubs() {
           // Directory View
           return (
           <div className="host-dashboard" style={{ position: 'relative', overflow: 'hidden', minHeight: '100vh' }}>
-            {/* Background Ambient Glows */}
-            <div style={{ position: 'absolute', top: '-10%', left: '-5%', width: '50vw', height: '50vw', background: 'radial-gradient(circle, rgba(109, 1, 26, 0.3) 0%, transparent 60%)', zIndex: -1, pointerEvents: 'none', filter: 'blur(60px)' }}></div>
-            <div style={{ position: 'absolute', bottom: '-10%', right: '-10%', width: '40vw', height: '40vw', background: 'radial-gradient(circle, rgba(109, 1, 26, 0.15) 0%, transparent 60%)', zIndex: -1, pointerEvents: 'none', filter: 'blur(60px)' }}></div>
+
 
             <StudentPageHeader
-              title="Campus Clubs Directory"
+              title={<>Campus <em>Clubs</em> Directory</>}
               subtitle="Discover student-run clubs, browse their profiles, and find your community."
             />
 
@@ -341,18 +339,18 @@ function StudentClubs() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 style={{
-                  width: '100%', padding: '16px 20px 16px 56px', background: 'rgba(255, 255, 255, 0.03)',
-                  border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '30px', color: 'var(--text-primary)',
+                  width: '100%', padding: '16px 20px 16px 56px', background: 'var(--surface)',
+                  border: '1px solid var(--line)', borderRadius: '30px', color: 'var(--text-primary)',
                   fontSize: '15px', outline: 'none', backdropFilter: 'blur(10px)', transition: 'all 0.3s'
                 }}
-                onFocus={e => { e.target.style.borderColor = '#6D011A'; e.target.style.boxShadow = '0 0 0 4px rgba(109, 1, 26, 0.25)'; e.target.style.background = 'rgba(255, 255, 255, 0.05)'; }}
-                onBlur={e => { e.target.style.borderColor = 'rgba(255, 255, 255, 0.08)'; e.target.style.boxShadow = 'none'; e.target.style.background = 'rgba(255, 255, 255, 0.03)'; }}
+                onFocus={e => { e.target.style.borderColor = 'var(--gold)'; e.target.style.boxShadow = 'none'; e.target.style.background = 'var(--surface-2)'; }}
+                onBlur={e => { e.target.style.borderColor = 'var(--line)'; e.target.style.boxShadow = 'none'; e.target.style.background = 'var(--line)'; }}
               />
             </div>
 
             {loading ? (
               <div style={{ display: 'flex', justifyContent: 'center', padding: '48px' }}>
-                <LatticeLoader status="working" label="Loading clubs" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={14} step={90} idleOpacity={0.15} showTimer color="#f5f5f5" />
+                <LatticeLoader status="working" label="Loading clubs" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={14} step={90} idleOpacity={0.15} showTimer color="var(--gold)" />
               </div>
             ) : filteredClubs.length === 0 ? (
               <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-secondary)' }}>No clubs found.</div>
@@ -366,7 +364,7 @@ function StudentClubs() {
                       onClick={() => setSelectedClub(club)}
                     >
                       {/* Header Area */}
-                      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', padding: '24px', borderBottom: '1px solid rgba(255,255,255,0.03)' }}>
+                      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', padding: '24px', borderBottom: '1px solid var(--line)' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
                           <div className="club-avatar-glow">
                             {club.name ? club.name.substring(0, 2).toUpperCase() : 'CL'}
@@ -383,7 +381,7 @@ function StudentClubs() {
                       </div>
 
                       {/* Stats Row */}
-                      <div style={{ padding: '20px 24px', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', background: 'rgba(255,255,255,0.01)' }}>
+                      <div style={{ padding: '20px 24px', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', background: 'var(--bg)' }}>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                           <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Members</span>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--text-primary)', fontSize: '15px', fontWeight: 700 }}>
@@ -407,7 +405,7 @@ function StudentClubs() {
                       </div>
 
                       {/* Footer */}
-                      <div style={{ padding: '16px 24px', borderTop: '1px solid rgba(255, 255, 255, 0.03)', display: 'flex', justifyContent: 'flex-end', background: 'linear-gradient(0deg, rgba(109, 1, 26, 0.08) 0%, transparent 100%)' }}>
+                      <div style={{ padding: '16px 24px', borderTop: '1px solid var(--line)', display: 'flex', justifyContent: 'flex-end', background: 'var(--surface-2)' }}>
                         <span className="club-view-btn">
                           View Profile <ChevronRight size={16} className="club-view-btn-icon" />
                         </span>
@@ -434,62 +432,67 @@ function StudentClubs() {
           display: flex;
           flex-direction: column;
           cursor: pointer;
-          background: rgba(255, 255, 255, 0.02);
+          background: var(--surface);
           backdrop-filter: blur(12px);
           -webkit-backdrop-filter: blur(12px);
-          border: 1px solid rgba(255, 255, 255, 0.05);
+          border: 1px solid var(--line);
           border-radius: 20px;
           overflow: hidden;
-          box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+          box-shadow: none;
         }
         
         .club-glass-card:hover {
-          background: rgba(255, 255, 255, 0.03);
-          border-color: rgba(109, 1, 26, 0.5);
-          box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6), 0 0 20px rgba(109, 1, 26, 0.2);
+          background: var(--surface-2);
+          border-color: var(--gold);
+          box-shadow: none;
         }
 
         .club-avatar-glow {
           width: 56px;
           height: 56px;
           border-radius: 16px;
-          background: rgba(109, 1, 26, 0.25);
-          border: 1px solid rgba(109, 1, 26, 0.4);
+          background: var(--surface-2);
+          border: 1px solid var(--gold);
           display: flex;
           align-items: center;
           justify-content: center;
-          font-size: 1.25rem;
-          font-weight: 800;
-          color: #FFFFFF;
-          box-shadow: inset 0 0 10px rgba(109, 1, 26, 0.2), 0 0 15px rgba(109, 1, 26, 0.3);
+          font-family: var(--font-heading);
+          font-size: 1.4rem;
+          font-weight: 500;
+          color: var(--gold);
+          box-shadow: none;
         }
 
         .club-category-badge {
+          font-family: var(--font-label);
           font-size: 10px;
-          font-weight: 800;
+          font-weight: 300;
           padding: 4px 10px;
           border-radius: 12px;
-          background: rgba(109, 1, 26, 0.3);
-          color: #FFFFFF;
-          border: 1px solid #6D011A;
+          background: var(--bg);
+          color: var(--gold);
+          border: 1px solid var(--line);
           text-transform: uppercase;
-          letter-spacing: 1px;
+          letter-spacing: 0.25em;
           display: inline-block;
         }
 
         .club-view-btn {
-          font-size: 13px;
-          font-weight: 600;
-          color: #FFFFFF;
+          font-family: var(--font-label);
+          font-size: 12px;
+          font-weight: 300;
+          text-transform: uppercase;
+          letter-spacing: 0.25em;
+          color: var(--gold);
           display: flex;
           align-items: center;
           gap: 6px;
-          transition: all 0.2s;
+          transition: color 500ms ease;
         }
         
         .club-glass-card:hover .club-view-btn {
-          color: #FFFFFF;
-          text-shadow: 0 0 10px rgba(109, 1, 26, 0.8);
+          color: var(--heading);
+          text-shadow: none;
         }
         
         .club-view-btn-icon {

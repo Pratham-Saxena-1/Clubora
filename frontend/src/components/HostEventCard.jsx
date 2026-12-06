@@ -42,7 +42,7 @@ function HostEventCard({ event, onEdit, onDelete }) {
         {onDelete && (
           <button
             onClick={handleDelete}
-            style={{ position: 'absolute', top: '8px', right: '8px', background: 'transparent', color: '#fff', border: 'none', borderRadius: '50%', width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 10 }}
+            style={{ position: 'absolute', top: '8px', right: '8px', background: 'var(--bg)', color: 'var(--heading)', border: '1px solid var(--line)', borderRadius: '50%', width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 10 }}
             aria-label="Delete event"
           >
             <span style={{ fontSize: '16px', lineHeight: 1 }}>&times;</span>
@@ -53,7 +53,7 @@ function HostEventCard({ event, onEdit, onDelete }) {
       <div className="host-event-card__body">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <h3 className="host-event-card__title" style={{ flex: 1, paddingRight: '8px' }}>{event.title}</h3>
-          <span style={{ background: event.isPaid ? 'var(--warning)' : 'var(--success)', color: '#fff', fontSize: '12px', fontWeight: '600', padding: '2px 8px', borderRadius: '12px', whiteSpace: 'nowrap' }}>
+          <span style={{ background: 'transparent', border: `1px solid ${event.isPaid ? 'var(--warning)' : 'var(--success)'}`, color: event.isPaid ? 'var(--warning)' : 'var(--success)', fontFamily: 'var(--font-label)', fontSize: '12px', fontWeight: '300', letterSpacing: '0.25em', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '12px', whiteSpace: 'nowrap' }}>
             {event.isPaid && event.fee > 0 ? `₹${event.fee}` : 'Free'}
           </span>
         </div>

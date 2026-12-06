@@ -83,13 +83,13 @@ function StudentFeedback() {
   return (
     <div className="host-dashboard">
       <StudentPageHeader
-        title="Event Feedback"
+        title={<>Event <em>Feedback</em></>}
         subtitle="Rate and review the events you have attended to help organizers improve."
       />
 
       {loading ? (
         <div style={{ display: 'flex', justifyContent: 'center', padding: '48px' }}>
-          <LatticeLoader status="working" label="Loading feedback" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={14} step={90} idleOpacity={0.15} showTimer color="#f5f5f5" />
+          <LatticeLoader status="working" label="Loading feedback" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={14} step={90} idleOpacity={0.15} showTimer color="var(--gold)" />
         </div>
       ) : events.length === 0 ? (
         <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-secondary)' }}>You haven't registered for any events yet.</div>
@@ -143,11 +143,11 @@ function StudentFeedback() {
                       </button>
                     </div>
                   ) : (
-                    <div style={{ padding: '24px', background: 'rgba(16, 185, 129, 0.05)', border: '1px solid rgba(16, 185, 129, 0.2)', borderRadius: 'var(--radius-md)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', textAlign: 'center' }}>
-                      <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div style={{ padding: '24px', background: 'var(--success-soft)', border: '1px solid var(--success)', borderRadius: 'var(--radius-md)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', textAlign: 'center' }}>
+                      <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'var(--surface)', border: '1px solid var(--success)', color: 'var(--success)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <MessageSquare size={24} />
                       </div>
-                      <div style={{ color: '#10b981', fontSize: '15px', fontWeight: 600 }}>Feedback submitted</div>
+                      <div style={{ color: 'var(--success)', fontSize: '15px', fontWeight: 600 }}>Feedback submitted</div>
                       <div style={{ color: 'var(--text-secondary)', fontSize: '13px' }}>Thank you for helping us improve campus events.</div>
                     </div>
                   )}

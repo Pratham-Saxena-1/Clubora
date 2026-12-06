@@ -2,12 +2,12 @@
   --ll-n: 3;
   --ll-cell: 6px;
   --ll-gap: 2px;
-  --ll-font: 14px;
+  --ll-font: 12px;
   --ll-color: currentColor;
-  --ll-mark: #22c55e;
+  --ll-mark: var(--success);
   --ll-idle: 0.15;
   --ll-glow: currentColor;
-  --ll-mark-glow: #22c55e;
+  --ll-mark-glow: var(--success);
   --ll-peak: 1;
   --ll-cycle: 864ms;
   --ll-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -17,7 +17,10 @@
   display: inline-flex;
   align-items: center;
   gap: calc(var(--ll-font) * 0.625);
-  font-family: inherit;
+  font-family: var(--font-label);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
   font-size: var(--ll-font);
   line-height: 1;
 }
@@ -47,11 +50,11 @@
 }
 
 .lattice-loader[data-glow] .lattice-loader__run .lattice-loader__cell:not([data-hole]) {
-  box-shadow: 0 0 calc(var(--ll-cell) * 1.2) calc(var(--ll-cell) * 0.12) var(--ll-glow);
+  box-shadow: none;
 }
 
 .lattice-loader[data-glow] .lattice-loader__mark .lattice-loader__cell[data-on] {
-  box-shadow: 0 0 calc(var(--ll-cell) * 1.2) calc(var(--ll-cell) * 0.12) var(--ll-mark-glow);
+  box-shadow: none;
 }
 
 .lattice-loader__run {
@@ -118,7 +121,8 @@
 .lattice-loader__label {
   position: relative;
   display: inline-block;
-  font-weight: 500;
+  font-family: var(--font-label);
+  font-weight: 300;
 }
 
 .lattice-loader__text {
@@ -140,10 +144,10 @@
 }
 
 .lattice-loader__timer {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: calc(var(--ll-font) * 0.875);
+  font-family: var(--font-label);
+  font-size: var(--ll-font);
   font-variant-numeric: tabular-nums;
-  opacity: 0.6;
+  opacity: 0.7;
 }
 
 .lattice-loader__sr {

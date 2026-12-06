@@ -170,7 +170,7 @@ function HostRegistrations() {
                       className="host-data-table__action-btn"
                       aria-label="Verify Payment"
                       title="Verify Payment"
-                      style={{ color: '#10b981' }}
+                      style={{ color: 'var(--success)' }}
                       onClick={() => handleVerifyPayment(reg._id)}
                     >
                       <CheckCircle size={14} strokeWidth={2} />
@@ -188,7 +188,7 @@ function HostRegistrations() {
   return (
     <div className="host-registrations">
       <HostPageHeader
-        title="Registration Ledger"
+        title={<>Registration <em>Ledger</em></>}
         subtitle="Search, track, and verify student event registrations and payments."
       />
 
@@ -291,7 +291,7 @@ function HostRegistrations() {
                 {modalData.paymentScreenshot && (
                   <div style={{ marginTop: '16px' }}>
                     <span style={{ display: 'block', fontSize: '12px', color: 'var(--text-tertiary)', marginBottom: '8px' }}>Student Uploaded Screenshot</span>
-                    <a href={`http://localhost:5000${modalData.paymentScreenshot}`} target="_blank" rel="noopener noreferrer" style={{ display: 'block', padding: '8px', background: 'var(--bg-secondary)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border)', transition: 'transform 0.2s, box-shadow 0.2s', textDecoration: 'none' }} onMouseOver={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)'; }} onMouseOut={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = 'none'; }}>
+                    <a href={`http://localhost:5000${modalData.paymentScreenshot}`} target="_blank" rel="noopener noreferrer" style={{ display: 'block', padding: '8px', background: 'var(--bg-secondary)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border)', transition: 'transform 0.2s, border-color 0.2s', textDecoration: 'none' }} onMouseOver={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.borderColor = 'var(--gold)'; }} onMouseOut={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.borderColor = 'var(--border)'; }}>
                       <img src={`http://localhost:5000${modalData.paymentScreenshot}`} alt="Payment Proof" style={{ width: '100%', height: '200px', objectFit: 'contain', borderRadius: 'var(--radius-sm)' }} />
                       <div style={{ padding: '8px', textAlign: 'center', color: 'var(--text-secondary)', fontSize: '12px', fontWeight: 500, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
                         <FileText size={14} /> View Full Image

@@ -42,7 +42,7 @@ export default function Login() {
             <div style={styles.logoIcon}>C</div>
             <span style={styles.logoText}>CLUBORA</span>
           </div>
-          <h1 style={styles.title}>Welcome back</h1>
+          <h1 style={styles.title}>Welcome <em>back</em></h1>
           <p style={styles.subtitle}>Sign in to your account to continue</p>
         </div>
 
@@ -73,9 +73,9 @@ export default function Login() {
             />
           </div>
 
-          <button type="submit" style={styles.button} disabled={isLoading}>
+          <button type="submit" className="auth-primary-btn" style={styles.button} disabled={isLoading}>
             {isLoading ? (
-              <LatticeLoader status="working" label="Signing in" pattern="orbit" grid={3} shape="round" cellSize={5} gap={2} fontSize={14} step={90} idleOpacity={0.15} showTimer={false} color="#f5f5f5" />
+              <LatticeLoader status="working" label="Signing in" pattern="orbit" grid={3} shape="round" cellSize={5} gap={2} fontSize={14} step={90} idleOpacity={0.15} showTimer={false} color="currentColor" />
             ) : (
               <span>Sign In</span>
             )}
@@ -89,6 +89,10 @@ export default function Login() {
         </p>
       </div>
       <style>{`
+        .auth-primary-btn:hover:not(:disabled) {
+          background: var(--gold) !important;
+          color: var(--bg) !important;
+        }
         .spin { animation: spin 1s linear infinite; }
         @keyframes spin { 100% { transform: rotate(360deg); } }
       `}</style>
@@ -102,39 +106,28 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'var(--bg-primary)',
+    background: 'var(--surface-gradient)',
+    fontFamily: 'var(--font-body)',
     position: 'relative',
     overflow: 'hidden',
     padding: '16px',
   },
   glow1: {
-    position: 'absolute',
-    top: '-20%',
-    left: '-10%',
-    width: '600px',
-    height: '600px',
-    background: 'radial-gradient(circle, rgba(109, 1, 26, 0.4) 0%, rgba(0,0,0,0) 70%)',
-    zIndex: 0,
+    display: 'none',
   },
   glow2: {
-    position: 'absolute',
-    bottom: '-20%',
-    right: '-10%',
-    width: '600px',
-    height: '600px',
-    background: 'radial-gradient(circle, rgba(109, 1, 26, 0.25) 0%, rgba(0,0,0,0) 70%)',
-    zIndex: 0,
+    display: 'none',
   },
   card: {
     width: '100%',
     maxWidth: '440px',
-    background: '#0A0A0A',
+    background: 'var(--surface)',
     backdropFilter: 'blur(12px)',
-    border: '1px solid rgba(109, 1, 26, 0.4)',
+    border: '1px solid var(--line)',
     borderRadius: 'var(--radius-xl)',
     padding: 'clamp(24px, 5vw, 48px)',
     zIndex: 1,
-    boxShadow: '0 20px 50px rgba(0, 0, 0, 0.95), 0 0 25px rgba(109, 1, 26, 0.2)',
+    boxShadow: 'none',
   },
   header: {
     textAlign: 'center',
@@ -150,31 +143,41 @@ const styles = {
   logoIcon: {
     width: '40px',
     height: '40px',
-    background: '#6D011A',
-    color: '#FFFFFF',
+    background: 'var(--surface)',
+    color: 'var(--gold)',
+    border: '1px solid var(--gold)',
     borderRadius: '10px',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    fontSize: '20px',
-    fontWeight: '800',
-    boxShadow: '0 0 15px rgba(109, 1, 26, 0.6)',
+    fontFamily: 'var(--font-heading)',
+    fontSize: '22px',
+    fontWeight: '600',
+    boxShadow: 'none',
   },
   logoText: {
-    fontSize: '22px',
-    fontWeight: '800',
-    letterSpacing: '2px',
-    color: '#FFFFFF',
+    fontFamily: 'var(--font-label)',
+    fontSize: '14px',
+    fontWeight: '400',
+    textTransform: 'uppercase',
+    letterSpacing: '0.25em',
+    color: 'var(--heading)',
   },
   title: {
-    fontSize: '28px',
-    fontWeight: '800',
-    color: '#FFFFFF',
+    fontFamily: 'var(--font-heading)',
+    fontSize: '36px',
+    fontWeight: '500',
+    lineHeight: 1.1,
+    letterSpacing: '-0.01em',
+    color: 'var(--heading)',
     marginBottom: '8px',
   },
   subtitle: {
-    color: '#C8C8C8',
-    fontSize: '15px',
+    fontFamily: 'var(--font-body)',
+    color: 'var(--text)',
+    fontSize: '16px',
+    lineHeight: 1.7,
+    fontWeight: '400',
   },
   error: {
     background: 'var(--danger-soft)',
@@ -184,7 +187,7 @@ const styles = {
     marginBottom: '24px',
     fontSize: '14px',
     textAlign: 'center',
-    border: '1px solid rgba(248, 113, 113, 0.2)',
+    border: '1px solid var(--danger)',
   },
   form: {
     display: 'flex',
@@ -199,45 +202,52 @@ const styles = {
   icon: {
     position: 'absolute',
     left: '16px',
-    color: '#7E7E7E',
+    color: 'var(--muted)',
   },
   input: {
     width: '100%',
-    background: '#141414',
-    border: '1px solid rgba(255, 255, 255, 0.12)',
+    background: 'var(--bg)',
+    border: '1px solid var(--line)',
     borderRadius: 'var(--radius-md)',
     padding: '14px 16px 14px 48px',
-    color: '#FFFFFF',
-    fontSize: '15px',
+    color: 'var(--heading)',
+    fontFamily: 'var(--font-body)',
+    fontSize: '16px',
+    lineHeight: 1.7,
     outline: 'none',
     transition: 'var(--transition-base)',
   },
   button: {
-    background: '#6D011A',
-    color: '#FFFFFF',
-    border: '1px solid #6D011A',
+    background: 'transparent',
+    color: 'var(--gold)',
+    border: '1px solid var(--gold)',
     borderRadius: 'var(--radius-md)',
     padding: '16px',
-    fontSize: '16px',
-    fontWeight: '700',
+    fontFamily: 'var(--font-label)',
+    fontSize: '12px',
+    fontWeight: '300',
+    textTransform: 'uppercase',
+    letterSpacing: '0.25em',
     cursor: 'pointer',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     gap: '8px',
     marginTop: '8px',
-    boxShadow: '0 4px 16px rgba(109, 1, 26, 0.5)',
-    transition: 'all 0.2s',
+    boxShadow: 'none',
+    transition: 'background-color 500ms ease, color 500ms ease, border-color 500ms ease',
   },
   footerText: {
     textAlign: 'center',
     marginTop: '32px',
-    color: '#C8C8C8',
-    fontSize: '14px',
+    color: 'var(--muted)',
+    fontFamily: 'var(--font-body)',
+    fontSize: '16px',
+    lineHeight: 1.7,
   },
   link: {
-    color: '#FF4D6D',
+    color: 'var(--gold)',
     textDecoration: 'none',
-    fontWeight: '600',
+    fontWeight: '500',
   }
 };

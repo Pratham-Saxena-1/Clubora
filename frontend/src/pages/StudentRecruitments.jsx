@@ -102,18 +102,18 @@ function StudentRecruitments() {
   return (
     <div className="host-dashboard">
       <StudentPageHeader
-        title="Club Recruitments"
+        title={<>Club <em>Recruitments</em></>}
         subtitle="Browse active club vacancies and apply for roles within campus organizations."
       />
 
       {loading ? (
         <div style={{ display: 'flex', justifyContent: 'center', padding: '48px' }}>
-          <LatticeLoader status="working" label="Loading vacancies" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={14} step={90} idleOpacity={0.15} showTimer color="#f5f5f5" />
+          <LatticeLoader status="working" label="Loading vacancies" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={14} step={90} idleOpacity={0.15} showTimer color="var(--gold)" />
         </div>
       ) : (
           <div className="host-dashboard__events-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 290px), 1fr))', gap: '24px' }}>
             {vacancies.length > 0 ? vacancies.map((vacancy) => (
-              <div key={vacancy._id} className="host-event-card hover-lift" style={{ display: 'flex', flexDirection: 'column', padding: '24px', gap: '20px', transition: 'transform 0.2s, box-shadow 0.2s', cursor: 'default', background: 'var(--bg-secondary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' }}>
+              <div key={vacancy._id} className="host-event-card hover-lift" style={{ display: 'flex', flexDirection: 'column', padding: '24px', gap: '20px', transition: 'transform 0.2s, border-color 0.2s', cursor: 'default', background: 'var(--bg-secondary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' }}>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
                   <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'var(--accent-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: 'var(--primary)' }}>
@@ -138,7 +138,7 @@ function StudentRecruitments() {
 
                 <div style={{ marginTop: 'auto', paddingTop: '16px', borderTop: '1px solid var(--border)' }}>
                   {applied[vacancy._id] ? (
-                    <button className="host-modal__btn" style={{ width: '100%', background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.2)', cursor: 'default', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px' }} disabled>
+                    <button className="host-modal__btn" style={{ width: '100%', background: 'var(--success-soft)', color: 'var(--success)', border: '1px solid var(--success)', cursor: 'default', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px' }} disabled>
                       <CheckCircle size={16} /> Applied
                     </button>
                   ) : (
@@ -162,7 +162,7 @@ function StudentRecruitments() {
 
           {/* Application Form Modal */}
           {selectedVacancy && (
-                <div className="host-modal__overlay" style={{ backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', background: 'rgba(5, 5, 5, 0.6)', padding: '12px' }} onClick={() => setSelectedVacancy(null)}>
+                <div className="host-modal__overlay" style={{ backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', background: 'var(--overlay)', padding: '12px' }} onClick={() => setSelectedVacancy(null)}>
                   <div className="host-modal" style={{ maxWidth: '600px', padding: 'clamp(20px, 4vw, 32px)' }} onClick={e => e.stopPropagation()}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '24px' }}>
                       <div>
@@ -187,7 +187,7 @@ function StudentRecruitments() {
                         <button type="button" className="host-modal__btn host-modal__btn--secondary" style={{ flex: 1 }} onClick={() => setSelectedVacancy(null)}>Cancel</button>
                         <button type="submit" className="host-modal__btn host-modal__btn--primary" style={{ flex: 1 }} disabled={submitting}>
                           {submitting ? (
-                            <LatticeLoader status="working" label="Submitting" pattern="orbit" grid={3} shape="round" cellSize={4} gap={2} fontSize={13} step={90} idleOpacity={0.15} showTimer={false} color="#f5f5f5" />
+                            <LatticeLoader status="working" label="Submitting" pattern="orbit" grid={3} shape="round" cellSize={4} gap={2} fontSize={13} step={90} idleOpacity={0.15} showTimer={false} color="currentColor" />
                           ) : 'Submit Application'}
                         </button>
                       </div>
@@ -199,8 +199,8 @@ function StudentRecruitments() {
                 <style>{`
         .hover-lift:hover {
           transform: translateY(-4px);
-          box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-          border-color: var(--border-light) !important;
+          box-shadow: none;
+          border-color: var(--gold) !important;
         }
         .spin { animation: spin 1s linear infinite; }
         @keyframes spin { 100% { transform: rotate(360deg); } }
