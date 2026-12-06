@@ -157,45 +157,19 @@ function StudentSupport() {
 
   return (
     <div className="host-dashboard" style={{ position: 'relative', overflow: 'hidden', minHeight: '100vh' }}>
-      {/* Background Ambient Glows */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '-8%',
-          left: '-4%',
-          width: '50vw',
-          height: '50vw',
-          background: 'radial-gradient(circle, rgba(109, 1, 26, 0.22) 0%, transparent 65%)',
-          zIndex: 0,
-          pointerEvents: 'none',
-          filter: 'blur(70px)'
-        }}
-      />
-      <div
-        style={{
-          position: 'absolute',
-          bottom: '-10%',
-          right: '-6%',
-          width: '45vw',
-          height: '45vw',
-          background: 'radial-gradient(circle, rgba(109, 1, 26, 0.12) 0%, transparent 65%)',
-          zIndex: 0,
-          pointerEvents: 'none',
-          filter: 'blur(70px)'
-        }}
-      />
+
 
       <div style={{ position: 'relative', zIndex: 1 }}>
         <StudentPageHeader
-          title="Club Support Hub"
+          title={<>Club <em>Support</em> Hub</>}
           subtitle="Direct assistance, inquiries, and resolution center for all campus clubs and events."
         />
 
         {/* Compact, Slim Banner (Refined to be sleek and proportionate) */}
         <div
           style={{
-            background: 'linear-gradient(135deg, rgba(109, 1, 26, 0.25) 0%, rgba(10, 10, 10, 0.95) 100%)',
-            border: '1px solid rgba(109, 1, 26, 0.35)',
+            background: 'var(--surface-gradient)',
+            border: '1px solid var(--gold-soft)',
             borderRadius: '16px',
             padding: '14px 20px',
             marginBottom: '22px',
@@ -204,35 +178,35 @@ function StudentSupport() {
             justifyContent: 'space-between',
             gap: '16px',
             flexWrap: 'wrap',
-            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.5)'
+            boxShadow: 'none'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-            <div style={{ width: '34px', height: '34px', borderRadius: '10px', background: 'rgba(109, 1, 26, 0.4)', border: '1px solid #6D011A', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', flexShrink: 0 }}>
+            <div style={{ width: '34px', height: '34px', borderRadius: '10px', background: 'var(--gold-soft)', border: '1px solid var(--gold)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--heading)', flexShrink: 0 }}>
               <HelpCircle size={18} />
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ fontSize: '14px', fontWeight: 800, color: '#FFFFFF' }}>
+                <span style={{ fontSize: '14px', fontWeight: 800, color: 'var(--heading)' }}>
                   Student Help & Inquiries Desk
                 </span>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '10px', fontWeight: 700, color: '#10b981', background: 'rgba(16, 185, 129, 0.12)', padding: '2px 7px', borderRadius: '10px', border: '1px solid rgba(16, 185, 129, 0.25)' }}>
-                  <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#10b981' }} /> Active
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '10px', fontWeight: 700, color: 'var(--success)', background: 'var(--success-soft)', padding: '2px 7px', borderRadius: '10px', border: '1px solid var(--success)' }}>
+                  <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: 'var(--success)' }} /> Active
                 </span>
               </div>
-              <p style={{ fontSize: '12px', color: '#A0A0A0', margin: '2px 0 0 0' }}>
+              <p style={{ fontSize: '12px', color: 'var(--muted)', margin: '2px 0 0 0' }}>
                 Direct communication channel for campus events, payments, and club matters.
               </p>
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '5px', padding: '5px 10px', borderRadius: '8px', background: 'rgba(255, 255, 255, 0.04)', border: '1px solid rgba(255, 255, 255, 0.08)', color: '#C8C8C8', fontSize: '11px', fontWeight: 600 }}>
-              <Clock size={12} style={{ color: '#FF4D6D' }} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '5px', padding: '5px 10px', borderRadius: '8px', background: 'var(--surface-2)', border: '1px solid var(--line-subtle)', color: 'var(--text)', fontSize: '11px', fontWeight: 600 }}>
+              <Clock size={12} style={{ color: 'var(--gold)' }} />
               <span>Response: ~24h</span>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '5px', padding: '5px 10px', borderRadius: '8px', background: 'rgba(255, 255, 255, 0.04)', border: '1px solid rgba(255, 255, 255, 0.08)', color: '#C8C8C8', fontSize: '11px', fontWeight: 600 }}>
-              <ShieldCheck size={12} style={{ color: '#10b981' }} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '5px', padding: '5px 10px', borderRadius: '8px', background: 'var(--surface-2)', border: '1px solid var(--line-subtle)', color: 'var(--text)', fontSize: '11px', fontWeight: 600 }}>
+              <ShieldCheck size={12} style={{ color: 'var(--success)' }} />
               <span>Direct to Clubs</span>
             </div>
           </div>
@@ -255,10 +229,10 @@ function StudentSupport() {
               fontSize: '13.5px',
               cursor: 'pointer',
               transition: 'all 0.2s ease',
-              background: activeTab === 'new' ? '#6D011A' : '#0A0A0A',
-              color: '#FFFFFF',
-              border: `1px solid ${activeTab === 'new' ? '#6D011A' : 'rgba(255, 255, 255, 0.1)'}`,
-              boxShadow: activeTab === 'new' ? '0 4px 16px rgba(109, 1, 26, 0.5)' : 'none'
+              background: activeTab === 'new' ? 'var(--gold)' : 'var(--surface)',
+              color: activeTab === 'new' ? 'var(--bg)' : 'var(--heading)',
+              border: `1px solid ${activeTab === 'new' ? 'var(--gold)' : 'var(--line)'}`,
+              boxShadow: 'none'
             }}
           >
             <Send size={15} />
@@ -282,22 +256,23 @@ function StudentSupport() {
               fontSize: '13.5px',
               cursor: 'pointer',
               transition: 'all 0.2s ease',
-              background: activeTab === 'inquiries' ? '#6D011A' : '#0A0A0A',
-              color: '#FFFFFF',
-              border: `1px solid ${activeTab === 'inquiries' ? '#6D011A' : 'rgba(255, 255, 255, 0.1)'}`,
-              boxShadow: activeTab === 'inquiries' ? '0 4px 16px rgba(109, 1, 26, 0.5)' : 'none'
+              background: activeTab === 'inquiries' ? 'var(--gold)' : 'var(--surface)',
+              color: activeTab === 'inquiries' ? 'var(--bg)' : 'var(--heading)',
+              border: `1px solid ${activeTab === 'inquiries' ? 'var(--gold)' : 'var(--line)'}`,
+              boxShadow: 'none'
             }}
           >
             <Inbox size={15} />
             <span>My Inquiries</span>
             {inquiries.length > 0 && (
               <span style={{
-                background: activeTab === 'inquiries' ? '#FFFFFF' : 'rgba(109, 1, 26, 0.5)',
-                color: activeTab === 'inquiries' ? '#6D011A' : '#FFFFFF',
+                background: activeTab === 'inquiries' ? 'var(--bg)' : 'var(--gold-soft)',
+                color: 'var(--gold)',
+                border: '1px solid var(--line)',
                 padding: '1px 7px',
                 borderRadius: '10px',
                 fontSize: '11px',
-                fontWeight: 800
+                fontWeight: 600
               }}>
                 {inquiries.length}
               </span>
@@ -321,18 +296,18 @@ function StudentSupport() {
               fontSize: '13.5px',
               cursor: 'pointer',
               transition: 'all 0.2s ease',
-              background: activeTab === 'feedback' ? '#6D011A' : '#0A0A0A',
-              color: '#FFFFFF',
-              border: `1px solid ${activeTab === 'feedback' ? '#6D011A' : 'rgba(255, 255, 255, 0.1)'}`,
-              boxShadow: activeTab === 'feedback' ? '0 4px 16px rgba(109, 1, 26, 0.5)' : 'none'
+              background: activeTab === 'feedback' ? 'var(--gold)' : 'var(--surface)',
+              color: activeTab === 'feedback' ? 'var(--bg)' : 'var(--heading)',
+              border: `1px solid ${activeTab === 'feedback' ? 'var(--gold)' : 'var(--line)'}`,
+              boxShadow: 'none'
             }}
           >
-            <Star size={15} style={{ color: activeTab === 'feedback' ? '#FFFFFF' : '#FF4D6D' }} />
+            <Star size={15} style={{ color: activeTab === 'feedback' ? 'var(--bg)' : 'var(--gold)' }} />
             <span>Submitted Feedback</span>
             {feedbacks.length > 0 && (
               <span style={{
-                background: activeTab === 'feedback' ? '#FFFFFF' : 'rgba(255, 255, 255, 0.15)',
-                color: activeTab === 'feedback' ? '#6D011A' : '#FFFFFF',
+                background: activeTab === 'feedback' ? 'var(--bg)' : 'var(--surface-2)',
+                color: activeTab === 'feedback' ? 'var(--gold)' : 'var(--heading)',
                 padding: '1px 7px',
                 borderRadius: '10px',
                 fontSize: '11px',
@@ -352,11 +327,11 @@ function StudentSupport() {
             {/* Form Card */}
             <div
               style={{
-                background: '#0A0A0A',
+                background: 'var(--surface)',
                 padding: 'clamp(18px, 4vw, 32px)',
                 borderRadius: '20px',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-                boxShadow: '0 20px 40px rgba(0, 0, 0, 0.7)',
+                border: '1px solid var(--line-subtle)',
+                boxShadow: 'none',
                 position: 'relative'
               }}
             >
@@ -371,20 +346,20 @@ function StudentSupport() {
                       width: '76px',
                       height: '76px',
                       borderRadius: '50%',
-                      background: 'rgba(109, 1, 26, 0.25)',
-                      border: '2px solid #6D011A',
-                      color: '#FFFFFF',
+                      background: 'var(--gold-soft)',
+                      border: '2px solid var(--gold)',
+                      color: 'var(--heading)',
                       marginBottom: '20px',
-                      boxShadow: '0 0 30px rgba(109, 1, 26, 0.4)'
+                      boxShadow: 'none'
                     }}
                   >
-                    <CheckCircle size={38} style={{ color: '#FFFFFF' }} />
+                    <CheckCircle size={38} style={{ color: 'var(--heading)' }} />
                   </div>
 
-                  <h3 style={{ fontSize: '1.7rem', fontWeight: 800, color: '#FFFFFF', marginBottom: '8px', letterSpacing: '-0.5px' }}>
+                  <h3 style={{ fontSize: '1.7rem', fontWeight: 800, color: 'var(--heading)', marginBottom: '8px', letterSpacing: '-0.5px' }}>
                     Inquiry Dispatched Successfully!
                   </h3>
-                  <p style={{ color: '#C8C8C8', maxWidth: '440px', margin: '0 auto 24px auto', fontSize: '14px', lineHeight: 1.6 }}>
+                  <p style={{ color: 'var(--text)', maxWidth: '440px', margin: '0 auto 24px auto', fontSize: '14px', lineHeight: 1.6 }}>
                     Your message has been assigned to the club leadership team. You will be notified as soon as a coordinator replies.
                   </p>
 
@@ -393,15 +368,15 @@ function StudentSupport() {
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '12px',
-                      background: '#141414',
+                      background: 'var(--bg)',
                       padding: '10px 18px',
                       borderRadius: '12px',
-                      border: '1px solid rgba(255, 255, 255, 0.1)',
+                      border: '1px solid var(--line)',
                       marginBottom: '28px'
                     }}
                   >
-                    <span style={{ fontSize: '12px', color: '#9E9E9E', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Ticket ID:</span>
-                    <strong style={{ fontSize: '15px', color: '#FFFFFF', fontFamily: 'monospace', letterSpacing: '1px' }}>
+                    <span style={{ fontSize: '12px', color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Ticket ID:</span>
+                    <strong style={{ fontSize: '15px', color: 'var(--heading)', fontFamily: 'var(--font-label)', letterSpacing: '1px' }}>
                       #{ticketRef}
                     </strong>
                     <button
@@ -411,7 +386,7 @@ function StudentSupport() {
                         background: 'transparent',
                         border: 'none',
                         cursor: 'pointer',
-                        color: copiedRef ? '#10b981' : '#FF4D6D',
+                        color: copiedRef ? 'var(--success)' : 'var(--gold)',
                         display: 'flex',
                         alignItems: 'center',
                         gap: '4px',
@@ -429,17 +404,11 @@ function StudentSupport() {
                     <button
                       type="button"
                       onClick={() => setTicketRef(null)}
+                      className="support-primary-btn"
                       style={{
                         padding: '12px 24px',
                         borderRadius: '12px',
-                        fontWeight: 700,
-                        fontSize: '13.5px',
-                        background: '#6D011A',
-                        color: '#FFFFFF',
-                        border: '1px solid #6D011A',
-                        cursor: 'pointer',
-                        boxShadow: '0 4px 16px rgba(109, 1, 26, 0.5)',
-                        transition: 'all 0.2s'
+                        cursor: 'pointer'
                       }}
                     >
                       Submit Another Inquiry
@@ -457,9 +426,9 @@ function StudentSupport() {
                         borderRadius: '12px',
                         fontWeight: 600,
                         fontSize: '13.5px',
-                        background: '#141414',
-                        color: '#FFFFFF',
-                        border: '1px solid rgba(255, 255, 255, 0.15)',
+                        background: 'var(--bg)',
+                        color: 'var(--heading)',
+                        border: '1px solid var(--line)',
                         cursor: 'pointer',
                         transition: 'all 0.2s'
                       }}
@@ -471,15 +440,15 @@ function StudentSupport() {
               ) : (
                 /* Inquiry Form */
                 <>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px', paddingBottom: '16px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
-                    <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'rgba(109, 1, 26, 0.3)', border: '1px solid #6D011A', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px', paddingBottom: '16px', borderBottom: '1px solid var(--line-subtle)' }}>
+                    <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'var(--gold-soft)', border: '1px solid var(--gold)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--heading)' }}>
                       <MessageSquare size={18} />
                     </div>
                     <div>
-                      <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#FFFFFF', margin: 0 }}>
+                      <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--heading)', margin: 0 }}>
                         Inquiry Information
                       </h3>
-                      <span style={{ fontSize: '12.5px', color: '#8E8E8E' }}>
+                      <span style={{ fontSize: '12.5px', color: 'var(--muted)' }}>
                         Provide details so the designated club team can resolve your query promptly.
                       </span>
                     </div>
@@ -492,8 +461,8 @@ function StudentSupport() {
 
                       {/* Organization Dropdown */}
                       <div>
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', fontWeight: 700, color: '#FFFFFF', marginBottom: '6px' }}>
-                          <Building2 size={14} style={{ color: '#FF4D6D' }} />
+                        <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', fontWeight: 700, color: 'var(--heading)', marginBottom: '6px' }}>
+                          <Building2 size={14} style={{ color: 'var(--gold)' }} />
                           Target Organization / Club
                         </label>
                         <select
@@ -506,28 +475,28 @@ function StudentSupport() {
                           style={{
                             width: '100%',
                             padding: '12px 14px',
-                            background: '#141414',
-                            border: '1px solid rgba(255, 255, 255, 0.12)',
+                            background: 'var(--bg)',
+                            border: '1px solid var(--line)',
                             borderRadius: '10px',
-                            color: '#FFFFFF',
+                            color: 'var(--heading)',
                             fontSize: '13.5px',
                             outline: 'none',
                             cursor: 'pointer',
-                            transition: 'border-color 0.2s, box-shadow 0.2s'
+                            transition: 'border-color 0.2s'
                           }}
                           onFocus={e => {
-                            e.target.style.borderColor = '#6D011A';
-                            e.target.style.boxShadow = '0 0 0 3px rgba(109, 1, 26, 0.25)';
+                            e.target.style.borderColor = 'var(--gold)';
+                            e.target.style.boxShadow = 'none';
                           }}
                           onBlur={e => {
-                            e.target.style.borderColor = 'rgba(255, 255, 255, 0.12)';
+                            e.target.style.borderColor = 'var(--line)';
                             e.target.style.boxShadow = 'none';
                           }}
                         >
-                          <option value="" disabled style={{ background: '#141414', color: '#888' }}>Select club or entity...</option>
-                          <option value="General" style={{ background: '#141414', color: '#FFF' }}>General Campus & Platform Support</option>
+                          <option value="" disabled style={{ background: 'var(--bg)', color: 'var(--muted)' }}>Select club or entity...</option>
+                          <option value="General" style={{ background: 'var(--bg)', color: 'var(--heading)' }}>General Campus & Platform Support</option>
                           {clubs.map(club => (
-                            <option key={club._id} value={club._id} style={{ background: '#141414', color: '#FFF' }}>
+                            <option key={club._id} value={club._id} style={{ background: 'var(--bg)', color: 'var(--heading)' }}>
                               {club.name}
                             </option>
                           ))}
@@ -536,8 +505,8 @@ function StudentSupport() {
 
                       {/* Category Dropdown */}
                       <div>
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', fontWeight: 700, color: '#FFFFFF', marginBottom: '6px' }}>
-                          <Tag size={14} style={{ color: '#FF4D6D' }} />
+                        <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', fontWeight: 700, color: 'var(--heading)', marginBottom: '6px' }}>
+                          <Tag size={14} style={{ color: 'var(--gold)' }} />
                           Inquiry Category
                         </label>
                         <select
@@ -547,26 +516,26 @@ function StudentSupport() {
                           style={{
                             width: '100%',
                             padding: '12px 14px',
-                            background: '#141414',
-                            border: '1px solid rgba(255, 255, 255, 0.12)',
+                            background: 'var(--bg)',
+                            border: '1px solid var(--line)',
                             borderRadius: '10px',
-                            color: '#FFFFFF',
+                            color: 'var(--heading)',
                             fontSize: '13.5px',
                             outline: 'none',
                             cursor: 'pointer',
-                            transition: 'border-color 0.2s, box-shadow 0.2s'
+                            transition: 'border-color 0.2s'
                           }}
                           onFocus={e => {
-                            e.target.style.borderColor = '#6D011A';
-                            e.target.style.boxShadow = '0 0 0 3px rgba(109, 1, 26, 0.25)';
+                            e.target.style.borderColor = 'var(--gold)';
+                            e.target.style.boxShadow = 'none';
                           }}
                           onBlur={e => {
-                            e.target.style.borderColor = 'rgba(255, 255, 255, 0.12)';
+                            e.target.style.borderColor = 'var(--line)';
                             e.target.style.boxShadow = 'none';
                           }}
                         >
                           {supportCategories.map((cat, i) => (
-                            <option key={i} value={cat} style={{ background: '#141414', color: '#FFF' }}>
+                            <option key={i} value={cat} style={{ background: 'var(--bg)', color: 'var(--heading)' }}>
                               {cat}
                             </option>
                           ))}
@@ -577,8 +546,8 @@ function StudentSupport() {
 
                     {/* Priority Selector with rich visual cards */}
                     <div>
-                      <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', fontWeight: 700, color: '#FFFFFF', marginBottom: '8px' }}>
-                        <Zap size={14} style={{ color: '#FF4D6D' }} />
+                      <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', fontWeight: 700, color: 'var(--heading)', marginBottom: '8px' }}>
+                        <Zap size={14} style={{ color: 'var(--gold)' }} />
                         Priority Level
                       </label>
                         <div className="support-priority-grid">
@@ -590,9 +559,9 @@ function StudentSupport() {
                               padding: '14px',
                               borderRadius: '12px',
                               cursor: 'pointer',
-                              border: formData.priority === 'Standard' ? '1.5px solid #6D011A' : '1px solid rgba(255, 255, 255, 0.08)',
-                              background: formData.priority === 'Standard' ? 'rgba(109, 1, 26, 0.35)' : '#141414',
-                              boxShadow: formData.priority === 'Standard' ? '0 0 16px rgba(109, 1, 26, 0.4)' : 'none',
+                              border: formData.priority === 'Standard' ? '1.5px solid var(--gold)' : '1px solid var(--line-subtle)',
+                              background: formData.priority === 'Standard' ? 'var(--gold-soft)' : 'var(--bg)',
+                              boxShadow: 'none',
                               transition: 'all 0.2s ease',
                               display: 'flex',
                               alignItems: 'flex-start',
@@ -603,19 +572,19 @@ function StudentSupport() {
                               width: '28px',
                               height: '28px',
                               borderRadius: '8px',
-                              background: formData.priority === 'Standard' ? '#6D011A' : 'rgba(255, 255, 255, 0.05)',
+                              background: formData.priority === 'Standard' ? 'var(--gold)' : 'var(--line-subtle)',
                               display: 'flex',
                               alignItems: 'center',
                               justifyContent: 'center',
-                              color: '#FFFFFF'
+                              color: formData.priority === 'Standard' ? 'var(--bg)' : 'var(--heading)'
                             }}>
                               <Clock size={15} />
                             </div>
                             <div>
-                              <div style={{ fontWeight: 700, fontSize: '13.5px', color: '#FFFFFF', marginBottom: '2px' }}>
+                              <div style={{ fontWeight: 700, fontSize: '13.5px', color: 'var(--heading)', marginBottom: '2px' }}>
                                 Standard
                               </div>
-                              <div style={{ fontSize: '11.5px', color: '#A0A0A0' }}>
+                              <div style={{ fontSize: '11.5px', color: 'var(--muted)' }}>
                                 Normal queries (~24h response)
                               </div>
                             </div>
@@ -628,9 +597,9 @@ function StudentSupport() {
                               padding: '14px',
                               borderRadius: '12px',
                               cursor: 'pointer',
-                              border: formData.priority === 'Urgent' ? '1.5px solid #6D011A' : '1px solid rgba(255, 255, 255, 0.08)',
-                              background: formData.priority === 'Urgent' ? 'rgba(109, 1, 26, 0.35)' : '#141414',
-                              boxShadow: formData.priority === 'Urgent' ? '0 0 16px rgba(109, 1, 26, 0.4)' : 'none',
+                              border: formData.priority === 'Urgent' ? '1.5px solid var(--gold)' : '1px solid var(--line-subtle)',
+                              background: formData.priority === 'Urgent' ? 'var(--gold-soft)' : 'var(--bg)',
+                              boxShadow: 'none',
                               transition: 'all 0.2s ease',
                               display: 'flex',
                               alignItems: 'flex-start',
@@ -641,19 +610,19 @@ function StudentSupport() {
                               width: '28px',
                               height: '28px',
                               borderRadius: '8px',
-                              background: formData.priority === 'Urgent' ? '#6D011A' : 'rgba(255, 255, 255, 0.05)',
+                              background: formData.priority === 'Urgent' ? 'var(--gold)' : 'var(--line-subtle)',
                               display: 'flex',
                               alignItems: 'center',
                               justifyContent: 'center',
-                              color: '#FFFFFF'
+                              color: formData.priority === 'Urgent' ? 'var(--bg)' : 'var(--heading)'
                             }}>
                               <Zap size={15} />
                             </div>
                             <div>
-                              <div style={{ fontWeight: 700, fontSize: '13.5px', color: '#FFFFFF', marginBottom: '2px' }}>
+                              <div style={{ fontWeight: 700, fontSize: '13.5px', color: 'var(--heading)', marginBottom: '2px' }}>
                                 Urgent
                               </div>
-                              <div style={{ fontSize: '11.5px', color: '#A0A0A0' }}>
+                              <div style={{ fontSize: '11.5px', color: 'var(--muted)' }}>
                                 Time-sensitive or payment blocked
                               </div>
                             </div>
@@ -664,8 +633,8 @@ function StudentSupport() {
 
                       {/* Subject Input */}
                       <div>
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', fontWeight: 700, color: '#FFFFFF', marginBottom: '6px' }}>
-                          <FileText size={14} style={{ color: '#FF4D6D' }} />
+                        <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', fontWeight: 700, color: 'var(--heading)', marginBottom: '6px' }}>
+                          <FileText size={14} style={{ color: 'var(--gold)' }} />
                           Subject Line
                         </label>
                         <input
@@ -677,20 +646,20 @@ function StudentSupport() {
                           style={{
                             width: '100%',
                             padding: '12px 14px',
-                            background: '#141414',
-                            border: '1px solid rgba(255, 255, 255, 0.12)',
+                            background: 'var(--bg)',
+                            border: '1px solid var(--line)',
                             borderRadius: '10px',
-                            color: '#FFFFFF',
+                            color: 'var(--heading)',
                             fontSize: '13.5px',
                             outline: 'none',
-                            transition: 'border-color 0.2s, box-shadow 0.2s'
+                            transition: 'border-color 0.2s'
                           }}
                           onFocus={e => {
-                            e.target.style.borderColor = '#6D011A';
-                            e.target.style.boxShadow = '0 0 0 3px rgba(109, 1, 26, 0.25)';
+                            e.target.style.borderColor = 'var(--gold)';
+                            e.target.style.boxShadow = 'none';
                           }}
                           onBlur={e => {
-                            e.target.style.borderColor = 'rgba(255, 255, 255, 0.12)';
+                            e.target.style.borderColor = 'var(--line)';
                             e.target.style.boxShadow = 'none';
                           }}
                         />
@@ -699,11 +668,11 @@ function StudentSupport() {
                       {/* Message Area */}
                       <div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                          <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', fontWeight: 700, color: '#FFFFFF' }}>
-                            <MessageSquare size={14} style={{ color: '#FF4D6D' }} />
+                          <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', fontWeight: 700, color: 'var(--heading)' }}>
+                            <MessageSquare size={14} style={{ color: 'var(--gold)' }} />
                             Detailed Message
                           </label>
-                          <span style={{ fontSize: '11.5px', color: '#888' }}>
+                          <span style={{ fontSize: '11.5px', color: 'var(--muted)' }}>
                             Include specific dates or reference IDs
                           </span>
                         </div>
@@ -716,70 +685,50 @@ function StudentSupport() {
                           style={{
                             width: '100%',
                             padding: '14px',
-                            background: '#141414',
-                            border: '1px solid rgba(255, 255, 255, 0.12)',
+                            background: 'var(--bg)',
+                            border: '1px solid var(--line)',
                             borderRadius: '10px',
-                            color: '#FFFFFF',
+                            color: 'var(--heading)',
                             fontSize: '13.5px',
                             lineHeight: 1.5,
                             outline: 'none',
                             resize: 'vertical',
-                            transition: 'border-color 0.2s, box-shadow 0.2s'
+                            transition: 'border-color 0.2s'
                           }}
                           onFocus={e => {
-                            e.target.style.borderColor = '#6D011A';
-                            e.target.style.boxShadow = '0 0 0 3px rgba(109, 1, 26, 0.25)';
+                            e.target.style.borderColor = 'var(--gold)';
+                            e.target.style.boxShadow = 'none';
                           }}
                           onBlur={e => {
-                            e.target.style.borderColor = 'rgba(255, 255, 255, 0.12)';
+                            e.target.style.borderColor = 'var(--line)';
                             e.target.style.boxShadow = 'none';
                           }}
                         />
                       </div>
 
                       {/* Bottom Submit Actions */}
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '8px', paddingTop: '14px', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#A0A0A0', fontSize: '11.5px' }}>
-                          <ShieldCheck size={14} style={{ color: '#10b981' }} />
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '8px', paddingTop: '14px', borderTop: '1px solid var(--line-subtle)' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--muted)', fontSize: '11.5px' }}>
+                          <ShieldCheck size={14} style={{ color: 'var(--success)' }} />
                           <span>Confidential message delivered directly to club host</span>
                         </div>
 
                         <button
                           type="submit"
                           disabled={isSubmitting}
+                          className="support-primary-btn"
                           style={{
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: '8px',
                             padding: '12px 24px',
-                            background: '#6D011A',
-                            color: '#FFFFFF',
-                            border: '1px solid #6D011A',
                             borderRadius: '12px',
-                            fontWeight: 700,
-                            fontSize: '14px',
                             cursor: isSubmitting ? 'not-allowed' : 'pointer',
-                            boxShadow: '0 4px 18px rgba(109, 1, 26, 0.55)',
-                            transition: 'all 0.2s ease',
                             opacity: isSubmitting ? 0.7 : 1
-                          }}
-                          onMouseEnter={e => {
-                            if (!isSubmitting) {
-                              e.currentTarget.style.background = '#8C0222';
-                              e.currentTarget.style.boxShadow = '0 6px 22px rgba(109, 1, 26, 0.8)';
-                              e.currentTarget.style.transform = 'translateY(-1px)';
-                            }
-                          }}
-                          onMouseLeave={e => {
-                            if (!isSubmitting) {
-                              e.currentTarget.style.background = '#6D011A';
-                              e.currentTarget.style.boxShadow = '0 4px 18px rgba(109, 1, 26, 0.55)';
-                              e.currentTarget.style.transform = 'translateY(0)';
-                            }
                           }}
                         >
                           {isSubmitting ? (
-                            <LatticeLoader status="working" label="Sending" pattern="orbit" grid={3} shape="round" cellSize={4} gap={2} fontSize={13} step={90} idleOpacity={0.15} showTimer={false} color="#f5f5f5" />
+                            <LatticeLoader status="working" label="Sending" pattern="orbit" grid={3} shape="round" cellSize={4} gap={2} fontSize={13} step={90} idleOpacity={0.15} showTimer={false} color="currentColor" />
                           ) : (
                             <>
                               <span>Send Inquiry</span>
@@ -800,19 +749,19 @@ function StudentSupport() {
               {/* FAQ Accordion Card */}
               <div
                 style={{
-                  background: '#0A0A0A',
+                  background: 'var(--surface)',
                   padding: '24px',
                   borderRadius: '20px',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
-                  boxShadow: '0 20px 40px rgba(0, 0, 0, 0.7)'
+                  border: '1px solid var(--line-subtle)',
+                  boxShadow: 'none'
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '18px' }}>
-                  <div style={{ width: '28px', height: '28px', borderRadius: '8px', background: 'rgba(109, 1, 26, 0.25)', border: '1px solid rgba(109, 1, 26, 0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF' }}>
+                  <div style={{ width: '28px', height: '28px', borderRadius: '8px', background: 'var(--gold-soft)', border: '1px solid var(--gold-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--heading)' }}>
                     <HelpCircle size={15} />
                   </div>
                   <div>
-                    <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#FFFFFF', margin: 0 }}>
+                    <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--heading)', margin: 0 }}>
                       Quick Answers (FAQ)
                     </h3>
                   </div>
@@ -825,8 +774,8 @@ function StudentSupport() {
                       <div
                         key={idx}
                         style={{
-                          background: isOpen ? 'rgba(109, 1, 26, 0.15)' : '#141414',
-                          border: isOpen ? '1px solid rgba(109, 1, 26, 0.45)' : '1px solid rgba(255, 255, 255, 0.06)',
+                          background: isOpen ? 'var(--gold-soft)' : 'var(--bg)',
+                          border: isOpen ? '1px solid var(--gold-soft)' : '1px solid var(--line-subtle)',
                           borderRadius: '12px',
                           overflow: 'hidden',
                           transition: 'all 0.2s ease'
@@ -843,7 +792,7 @@ function StudentSupport() {
                             justifyContent: 'space-between',
                             background: 'transparent',
                             border: 'none',
-                            color: '#FFFFFF',
+                            color: 'var(--heading)',
                             fontWeight: 600,
                             fontSize: '13px',
                             textAlign: 'left',
@@ -851,11 +800,11 @@ function StudentSupport() {
                           }}
                         >
                           <span style={{ paddingRight: '10px' }}>{faq.q}</span>
-                          {isOpen ? <ChevronUp size={15} style={{ color: '#FF4D6D', flexShrink: 0 }} /> : <ChevronDown size={15} style={{ color: '#888', flexShrink: 0 }} />}
+                          {isOpen ? <ChevronUp size={15} style={{ color: 'var(--gold)', flexShrink: 0 }} /> : <ChevronDown size={15} style={{ color: 'var(--muted)', flexShrink: 0 }} />}
                         </button>
 
                         {isOpen && (
-                          <div style={{ padding: '0 14px 12px 14px', fontSize: '12.5px', color: '#C8C8C8', lineHeight: 1.5, borderTop: '1px solid rgba(255, 255, 255, 0.04)', paddingTop: '8px' }}>
+                          <div style={{ padding: '0 14px 12px 14px', fontSize: '12.5px', color: 'var(--text)', lineHeight: 1.5, borderTop: '1px solid var(--line-subtle)', paddingTop: '8px' }}>
                             {faq.a}
                           </div>
                         )}
@@ -868,17 +817,17 @@ function StudentSupport() {
               {/* Guidelines & Tips Card */}
               <div
                 style={{
-                  background: 'linear-gradient(135deg, rgba(109, 1, 26, 0.18) 0%, #0A0A0A 100%)',
+                  background: 'var(--surface-gradient)',
                   padding: '20px',
                   borderRadius: '16px',
-                  border: '1px solid rgba(109, 1, 26, 0.3)'
+                  border: '1px solid var(--gold-soft)'
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', color: '#FFFFFF', fontWeight: 700, fontSize: '13px' }}>
-                  <Sparkles size={15} style={{ color: '#FF4D6D' }} />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', color: 'var(--heading)', fontWeight: 700, fontSize: '13px' }}>
+                  <Sparkles size={15} style={{ color: 'var(--gold)' }} />
                   <span>Pro-Tip for Fast Resolution</span>
                 </div>
-                <p style={{ fontSize: '12.5px', color: '#C8C8C8', lineHeight: 1.5, margin: 0 }}>
+                <p style={{ fontSize: '12.5px', color: 'var(--text)', lineHeight: 1.5, margin: 0 }}>
                   For payment issues, always include the transaction UTR number or upload proof. For recruitment inquiries, ensure your registered student email matches your submission.
                 </p>
               </div>
@@ -890,15 +839,15 @@ function StudentSupport() {
 
         {/* ==================== TAB 2: MY INQUIRIES (COMPACT RESPONSIVE CARD GRID) ==================== */}
         {activeTab === 'inquiries' && (
-          <div style={{ background: '#0A0A0A', borderRadius: '20px', border: '1px solid rgba(255, 255, 255, 0.08)', padding: '28px', boxShadow: '0 20px 40px rgba(0, 0, 0, 0.7)' }}>
+          <div style={{ background: 'var(--surface)', borderRadius: '20px', border: '1px solid var(--line-subtle)', padding: '28px', boxShadow: 'none' }}>
 
             {/* Header & Filter Controls */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', paddingBottom: '14px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', flexWrap: 'wrap', gap: '12px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', paddingBottom: '14px', borderBottom: '1px solid var(--line-subtle)', flexWrap: 'wrap', gap: '12px' }}>
               <div>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#FFFFFF', margin: '0 0 4px 0' }}>
+                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--heading)', margin: '0 0 4px 0' }}>
                   My Support Inquiries
                 </h3>
-                <span style={{ fontSize: '12.5px', color: '#888' }}>
+                <span style={{ fontSize: '12.5px', color: 'var(--muted)' }}>
                   Showing all questions and requests you have asked club organizers.
                 </span>
               </div>
@@ -914,9 +863,9 @@ function StudentSupport() {
                     fontSize: '12px',
                     fontWeight: 700,
                     cursor: 'pointer',
-                    background: inquiryFilter === 'all' ? '#6D011A' : '#141414',
-                    color: '#FFFFFF',
-                    border: `1px solid ${inquiryFilter === 'all' ? '#6D011A' : 'rgba(255, 255, 255, 0.1)'}`
+                    background: inquiryFilter === 'all' ? 'var(--gold)' : 'var(--bg)',
+                    color: inquiryFilter === 'all' ? 'var(--bg)' : 'var(--heading)',
+                    border: `1px solid ${inquiryFilter === 'all' ? 'var(--gold)' : 'var(--line)'}`
                   }}
                 >
                   All ({inquiries.length})
@@ -931,9 +880,9 @@ function StudentSupport() {
                     fontSize: '12px',
                     fontWeight: 700,
                     cursor: 'pointer',
-                    background: inquiryFilter === 'open' ? '#6D011A' : '#141414',
-                    color: '#FFFFFF',
-                    border: `1px solid ${inquiryFilter === 'open' ? '#6D011A' : 'rgba(255, 255, 255, 0.1)'}`
+                    background: inquiryFilter === 'open' ? 'var(--gold)' : 'var(--bg)',
+                    color: inquiryFilter === 'open' ? 'var(--bg)' : 'var(--heading)',
+                    border: `1px solid ${inquiryFilter === 'open' ? 'var(--gold)' : 'var(--line)'}`
                   }}
                 >
                   Open ({inquiries.filter(i => i.status !== 'Resolved').length})
@@ -948,9 +897,9 @@ function StudentSupport() {
                     fontSize: '12px',
                     fontWeight: 700,
                     cursor: 'pointer',
-                    background: inquiryFilter === 'resolved' ? '#6D011A' : '#141414',
-                    color: '#FFFFFF',
-                    border: `1px solid ${inquiryFilter === 'resolved' ? '#6D011A' : 'rgba(255, 255, 255, 0.1)'}`
+                    background: inquiryFilter === 'resolved' ? 'var(--gold)' : 'var(--bg)',
+                    color: inquiryFilter === 'resolved' ? 'var(--bg)' : 'var(--heading)',
+                    border: `1px solid ${inquiryFilter === 'resolved' ? 'var(--gold)' : 'var(--line)'}`
                   }}
                 >
                   Resolved ({inquiries.filter(i => i.status === 'Resolved').length})
@@ -962,9 +911,9 @@ function StudentSupport() {
                   style={{
                     padding: '6px 12px',
                     borderRadius: '8px',
-                    background: '#141414',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
-                    color: '#C8C8C8',
+                    background: 'var(--bg)',
+                    border: '1px solid var(--line)',
+                    color: 'var(--text)',
                     fontSize: '12px',
                     fontWeight: 600,
                     cursor: 'pointer'
@@ -976,18 +925,18 @@ function StudentSupport() {
             </div>
 
             {loadingTickets ? (
-              <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '60px 0', color: '#FFFFFF' }}>
-                <LatticeLoader status="working" label="Loading inquiries" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={13} step={90} idleOpacity={0.15} showTimer color="#f5f5f5" />
+              <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '60px 0', color: 'var(--heading)' }}>
+                <LatticeLoader status="working" label="Loading inquiries" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={13} step={90} idleOpacity={0.15} showTimer color="var(--gold)" />
               </div>
             ) : filteredInquiries.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '50px 20px' }}>
-                <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.08)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#888', marginBottom: '14px' }}>
+                <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'var(--surface-2)', border: '1px solid var(--line-subtle)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: 'var(--muted)', marginBottom: '14px' }}>
                   <Inbox size={24} />
                 </div>
-                <h4 style={{ fontSize: '15px', fontWeight: 700, color: '#FFFFFF', marginBottom: '4px' }}>
+                <h4 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--heading)', marginBottom: '4px' }}>
                   {inquiryFilter === 'all' ? 'No Inquiries Submitted Yet' : `No ${inquiryFilter} inquiries found`}
                 </h4>
-                <p style={{ color: '#888', fontSize: '13px', maxWidth: '360px', margin: '0 auto 18px auto' }}>
+                <p style={{ color: 'var(--muted)', fontSize: '13px', maxWidth: '360px', margin: '0 auto 18px auto' }}>
                   {inquiryFilter === 'all'
                     ? "You haven't submitted any questions or requests. If you need help with an event or club, submit an inquiry."
                     : `You do not have any inquiries currently marked as ${inquiryFilter}.`
@@ -997,14 +946,10 @@ function StudentSupport() {
                   <button
                     type="button"
                     onClick={() => setActiveTab('new')}
+                    className="support-primary-btn"
                     style={{
                       padding: '9px 18px',
                       borderRadius: '10px',
-                      background: '#6D011A',
-                      color: '#FFFFFF',
-                      border: '1px solid #6D011A',
-                      fontWeight: 700,
-                      fontSize: '12.5px',
                       cursor: 'pointer'
                     }}
                   >
@@ -1031,8 +976,8 @@ function StudentSupport() {
                       <div
                         key={ticket._id}
                         style={{
-                          background: '#141414',
-                          border: '1px solid rgba(255, 255, 255, 0.08)',
+                          background: 'var(--bg)',
+                          border: '1px solid var(--line-subtle)',
                           borderRadius: '16px',
                           padding: '18px',
                           display: 'flex',
@@ -1044,12 +989,12 @@ function StudentSupport() {
                         }}
                         onClick={() => setSelectedTicket(ticket)}
                         onMouseEnter={e => {
-                          e.currentTarget.style.borderColor = '#6D011A';
+                          e.currentTarget.style.borderColor = 'var(--gold)';
                           e.currentTarget.style.transform = 'translateY(-2px)';
-                          e.currentTarget.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.5), 0 0 15px rgba(109, 1, 26, 0.2)';
+                          e.currentTarget.style.boxShadow = 'none';
                         }}
                         onMouseLeave={e => {
-                          e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+                          e.currentTarget.style.borderColor = 'var(--line-subtle)';
                           e.currentTarget.style.transform = 'translateY(0)';
                           e.currentTarget.style.boxShadow = 'none';
                         }}
@@ -1058,10 +1003,10 @@ function StudentSupport() {
                           {/* Top ID & Status */}
                           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                              <span style={{ fontSize: '11px', fontFamily: 'monospace', color: '#FF4D6D', fontWeight: 800, background: 'rgba(109, 1, 26, 0.25)', border: '1px solid rgba(109, 1, 26, 0.4)', padding: '2px 6px', borderRadius: '6px' }}>
+                              <span style={{ fontSize: '11px', fontFamily: 'var(--font-label)', color: 'var(--gold)', fontWeight: 800, background: 'var(--gold-soft)', border: '1px solid var(--gold-soft)', padding: '2px 6px', borderRadius: '6px' }}>
                                 #{ticket._id.substring(0, 8)}
                               </span>
-                              <span style={{ fontSize: '11px', color: '#888' }}>
+                              <span style={{ fontSize: '11px', color: 'var(--muted)' }}>
                                 {dateStr}
                               </span>
                             </div>
@@ -1075,16 +1020,16 @@ function StudentSupport() {
                                 textTransform: 'uppercase',
                                 letterSpacing: '0.5px',
                                 background: isResolved
-                                  ? 'rgba(16, 185, 129, 0.15)'
+                                  ? 'var(--success-soft)'
                                   : isInProgress
-                                    ? 'rgba(245, 158, 11, 0.15)'
-                                    : 'rgba(109, 1, 26, 0.35)',
+                                    ? 'var(--warning-soft)'
+                                    : 'var(--gold-soft)',
                                 color: isResolved
-                                  ? '#10b981'
+                                  ? 'var(--success)'
                                   : isInProgress
-                                    ? '#f59e0b'
-                                    : '#FFFFFF',
-                                border: `1px solid ${isResolved ? 'rgba(16, 185, 129, 0.3)' : isInProgress ? 'rgba(245, 158, 11, 0.3)' : '#6D011A'}`
+                                    ? 'var(--warning)'
+                                    : 'var(--heading)',
+                                border: `1px solid ${isResolved ? 'var(--success)' : isInProgress ? 'var(--warning)' : 'var(--gold)'}`
                               }}
                             >
                               {ticket.status}
@@ -1092,36 +1037,36 @@ function StudentSupport() {
                           </div>
 
                           {/* Club Tag */}
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', color: '#A0A0A0', marginBottom: '8px' }}>
-                            <Building2 size={13} style={{ color: '#FF4D6D' }} />
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', color: 'var(--muted)', marginBottom: '8px' }}>
+                            <Building2 size={13} style={{ color: 'var(--gold)' }} />
                             <span style={{ fontWeight: 600 }}>{clubName}</span>
                           </div>
 
                           {/* Subject */}
-                          <h4 style={{ fontSize: '14.5px', fontWeight: 800, color: '#FFFFFF', margin: '0 0 6px 0', lineHeight: 1.35 }}>
+                          <h4 style={{ fontSize: '14.5px', fontWeight: 800, color: 'var(--heading)', margin: '0 0 6px 0', lineHeight: 1.35 }}>
                             {ticket.subject}
                           </h4>
 
                           {/* Description Preview (Cleanly clamped to 2 lines) */}
-                          <p style={{ fontSize: '12.5px', color: '#A0A0A0', margin: 0, lineHeight: 1.5, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                          <p style={{ fontSize: '12.5px', color: 'var(--muted)', margin: 0, lineHeight: 1.5, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
                             {ticket.description}
                           </p>
                         </div>
 
                         {/* Card Footer */}
-                        <div style={{ paddingTop: '10px', borderTop: '1px solid rgba(255, 255, 255, 0.05)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <div style={{ paddingTop: '10px', borderTop: '1px solid var(--line-subtle)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                           {hasReplies ? (
-                            <span style={{ fontSize: '11px', fontWeight: 700, color: '#FF4D6D', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                            <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--gold)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                               <MessageSquare size={12} /> Host Replied
                             </span>
                           ) : (
-                            <span style={{ fontSize: '11px', color: '#777', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                            <span style={{ fontSize: '11px', color: 'var(--muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                               <Clock size={11} /> Awaiting Review
                             </span>
                           )}
 
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11.5px', fontWeight: 700, color: '#FFFFFF' }}>
-                            View Thread <ArrowRight size={12} style={{ color: '#FF4D6D' }} />
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11.5px', fontWeight: 700, color: 'var(--heading)' }}>
+                            View Thread <ArrowRight size={12} style={{ color: 'var(--gold)' }} />
                           </span>
                         </div>
                       </div>
@@ -1134,14 +1079,14 @@ function StudentSupport() {
 
             {/* ==================== TAB 3: SEPARATE SECTION FOR SUBMITTED FEEDBACK ==================== */}
             {activeTab === 'feedback' && (
-              <div style={{ background: '#0A0A0A', borderRadius: '20px', border: '1px solid rgba(255, 255, 255, 0.08)', padding: '28px', boxShadow: '0 20px 40px rgba(0, 0, 0, 0.7)' }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', paddingBottom: '14px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', flexWrap: 'wrap', gap: '12px' }}>
+              <div style={{ background: 'var(--surface)', borderRadius: '20px', border: '1px solid var(--line-subtle)', padding: '28px', boxShadow: 'none' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', paddingBottom: '14px', borderBottom: '1px solid var(--line-subtle)', flexWrap: 'wrap', gap: '12px' }}>
                   <div>
-                    <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#FFFFFF', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <Star size={18} style={{ color: '#FF4D6D' }} />
+                    <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--heading)', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <Star size={18} style={{ color: 'var(--gold)' }} />
                       Submitted Event Feedback & Ratings
                     </h3>
-                    <span style={{ fontSize: '12.5px', color: '#888' }}>
+                    <span style={{ fontSize: '12.5px', color: 'var(--muted)' }}>
                       Archive of reviews, star ratings, and feedback you have submitted for events.
                     </span>
                   </div>
@@ -1149,18 +1094,14 @@ function StudentSupport() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <Link
                       to="/student/feedback"
+                      className="support-primary-btn"
                       style={{
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '6px',
                         padding: '8px 14px',
                         borderRadius: '10px',
-                        background: '#6D011A',
-                        color: '#FFFFFF',
-                        fontSize: '12.5px',
-                        fontWeight: 700,
-                        textDecoration: 'none',
-                        boxShadow: '0 4px 12px rgba(109, 1, 26, 0.4)'
+                        textDecoration: 'none'
                       }}
                     >
                       <span>Rate More Events</span>
@@ -1173,9 +1114,9 @@ function StudentSupport() {
                       style={{
                         padding: '8px 12px',
                         borderRadius: '10px',
-                        background: '#141414',
-                        border: '1px solid rgba(255, 255, 255, 0.1)',
-                        color: '#C8C8C8',
+                        background: 'var(--bg)',
+                        border: '1px solid var(--line)',
+                        color: 'var(--text)',
                         fontSize: '12px',
                         fontWeight: 600,
                         cursor: 'pointer'
@@ -1187,32 +1128,29 @@ function StudentSupport() {
                 </div>
 
                 {loadingTickets ? (
-                  <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '60px 0', color: '#FFFFFF' }}>
-                    <LatticeLoader status="working" label="Loading submitted feedback" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={13} step={90} idleOpacity={0.15} showTimer color="#f5f5f5" />
+                  <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '60px 0', color: 'var(--heading)' }}>
+                    <LatticeLoader status="working" label="Loading submitted feedback" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={13} step={90} idleOpacity={0.15} showTimer color="var(--gold)" />
                   </div>
                 ) : feedbacks.length === 0 ? (
                   <div style={{ textAlign: 'center', padding: '50px 20px' }}>
-                    <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.08)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#888', marginBottom: '14px' }}>
-                      <Star size={24} style={{ color: '#FF4D6D' }} />
+                    <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'var(--surface-2)', border: '1px solid var(--line-subtle)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: 'var(--muted)', marginBottom: '14px' }}>
+                      <Star size={24} style={{ color: 'var(--gold)' }} />
                     </div>
-                    <h4 style={{ fontSize: '15px', fontWeight: 700, color: '#FFFFFF', marginBottom: '4px' }}>
+                    <h4 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--heading)', marginBottom: '4px' }}>
                       No Event Feedback Submitted Yet
                     </h4>
-                    <p style={{ color: '#888', fontSize: '13px', maxWidth: '380px', margin: '0 auto 18px auto' }}>
+                    <p style={{ color: 'var(--muted)', fontSize: '13px', maxWidth: '380px', margin: '0 auto 18px auto' }}>
                       When you attend campus events and submit ratings, your verified reviews will be archived here.
                     </p>
                     <Link
                       to="/student/feedback"
+                      className="support-primary-btn"
                       style={{
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '6px',
                         padding: '9px 18px',
                         borderRadius: '10px',
-                        background: '#6D011A',
-                        color: '#FFFFFF',
-                        fontWeight: 700,
-                        fontSize: '12.5px',
                         textDecoration: 'none'
                       }}
                     >
@@ -1243,8 +1181,8 @@ function StudentSupport() {
                           <div
                             key={ticket._id}
                             style={{
-                              background: '#141414',
-                              border: '1px solid rgba(255, 255, 255, 0.08)',
+                              background: 'var(--bg)',
+                              border: '1px solid var(--line-subtle)',
                               borderRadius: '16px',
                               padding: '20px',
                               display: 'flex',
@@ -1255,26 +1193,26 @@ function StudentSupport() {
                               position: 'relative'
                             }}
                             onMouseEnter={e => {
-                              e.currentTarget.style.borderColor = '#6D011A';
+                              e.currentTarget.style.borderColor = 'var(--gold)';
                               e.currentTarget.style.transform = 'translateY(-2px)';
                             }}
                             onMouseLeave={e => {
-                              e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+                              e.currentTarget.style.borderColor = 'var(--line-subtle)';
                               e.currentTarget.style.transform = 'translateY(0)';
                             }}
                           >
                             <div>
                               {/* Top Metadata */}
                               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-                                <span style={{ fontSize: '11px', color: '#888' }}>
+                                <span style={{ fontSize: '11px', color: 'var(--muted)' }}>
                                   {dateStr}
                                 </span>
                                 <span style={{
                                   fontSize: '10px',
                                   fontWeight: 700,
-                                  color: '#10b981',
-                                  background: 'rgba(16, 185, 129, 0.1)',
-                                  border: '1px solid rgba(16, 185, 129, 0.25)',
+                                  color: 'var(--success)',
+                                  background: 'var(--success-soft)',
+                                  border: '1px solid var(--success)',
                                   padding: '2px 7px',
                                   borderRadius: '10px',
                                   display: 'inline-flex',
@@ -1286,42 +1224,42 @@ function StudentSupport() {
                               </div>
 
                               {/* Event Title */}
-                              <h4 style={{ fontSize: '15px', fontWeight: 800, color: '#FFFFFF', margin: '0 0 4px 0', lineHeight: 1.3 }}>
+                              <h4 style={{ fontSize: '15px', fontWeight: 800, color: 'var(--heading)', margin: '0 0 4px 0', lineHeight: 1.3 }}>
                                 {eventTitle}
                               </h4>
 
                               {/* Associated Club */}
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', color: '#A0A0A0', marginBottom: '12px' }}>
-                                <Building2 size={13} style={{ color: '#FF4D6D' }} />
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', color: 'var(--muted)', marginBottom: '12px' }}>
+                                <Building2 size={13} style={{ color: 'var(--gold)' }} />
                                 <span>{clubName}</span>
                               </div>
 
                               {/* Star Rating Visualization */}
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '12px', background: 'rgba(255, 255, 255, 0.03)', padding: '6px 10px', borderRadius: '8px', width: 'fit-content' }}>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '12px', background: 'var(--surface-2)', padding: '6px 10px', borderRadius: '8px', width: 'fit-content' }}>
                                 <div style={{ display: 'flex', gap: '3px' }}>
                                   {[1, 2, 3, 4, 5].map(star => (
                                     <Star
                                       key={star}
                                       size={14}
-                                      fill={star <= rating ? '#FF4D6D' : 'none'}
-                                      color={star <= rating ? '#FF4D6D' : 'rgba(255,255,255,0.2)'}
+                                      fill={star <= rating ? 'var(--gold)' : 'none'}
+                                      color={star <= rating ? 'var(--gold)' : 'var(--line)'}
                                     />
                                   ))}
                                 </div>
-                                <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#FFFFFF', marginLeft: '2px' }}>
+                                <span style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--heading)', marginLeft: '2px' }}>
                                   {rating} / 5
                                 </span>
                               </div>
 
                               {/* Review text */}
-                              <p style={{ fontSize: '12.5px', color: '#C8C8C8', lineHeight: 1.5, margin: 0, fontStyle: reviewComment === 'No text provided' ? 'italic' : 'normal' }}>
+                              <p style={{ fontSize: '12.5px', color: 'var(--text)', lineHeight: 1.5, margin: 0, fontStyle: reviewComment === 'No text provided' ? 'italic' : 'normal' }}>
                                 "{reviewComment}"
                               </p>
                             </div>
 
-                            <div style={{ paddingTop: '10px', borderTop: '1px solid rgba(255, 255, 255, 0.05)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '10.5px', color: '#888' }}>
+                            <div style={{ paddingTop: '10px', borderTop: '1px solid var(--line-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '10.5px', color: 'var(--muted)' }}>
                               <span>Ref #{ticket._id.substring(0, 8)}</span>
-                              <span style={{ color: '#FF4D6D' }}>Verified Feedback</span>
+                              <span style={{ color: 'var(--gold)' }}>Verified Feedback</span>
                             </div>
                           </div>
                         );
@@ -1339,7 +1277,7 @@ function StudentSupport() {
                 style={{
                   position: 'fixed',
                   inset: 0,
-                  background: 'rgba(0, 0, 0, 0.8)',
+                  background: 'var(--overlay-strong)',
                   backdropFilter: 'blur(8px)',
                   display: 'flex',
                   alignItems: 'center',
@@ -1353,11 +1291,11 @@ function StudentSupport() {
                   style={{
                     width: '100%',
                     maxWidth: '620px',
-                    background: '#0A0A0A',
-                    border: '1px solid rgba(109, 1, 26, 0.6)',
+                    background: 'var(--surface)',
+                    border: '1px solid var(--gold-soft)',
                     borderRadius: '20px',
                     padding: '28px',
-                    boxShadow: '0 24px 60px rgba(0, 0, 0, 0.95), 0 0 30px rgba(109, 1, 26, 0.3)',
+                    boxShadow: 'none',
                     maxHeight: '90vh',
                     overflowY: 'auto',
                     position: 'relative'
@@ -1365,13 +1303,13 @@ function StudentSupport() {
                   onClick={e => e.stopPropagation()}
                 >
                   {/* Modal Top */}
-                  <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '16px', paddingBottom: '14px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                  <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '16px', paddingBottom: '14px', borderBottom: '1px solid var(--line-subtle)' }}>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                        <span style={{ fontSize: '12px', fontFamily: 'monospace', color: '#FF4D6D', fontWeight: 800 }}>
+                        <span style={{ fontSize: '12px', fontFamily: 'var(--font-label)', color: 'var(--gold)', fontWeight: 800 }}>
                           #{selectedTicket._id.substring(0, 8)}
                         </span>
-                        <span style={{ fontSize: '12px', color: '#888' }}>
+                        <span style={{ fontSize: '12px', color: 'var(--muted)' }}>
                           • {new Date(selectedTicket.createdAt).toLocaleDateString()}
                         </span>
                         <span style={{
@@ -1380,21 +1318,21 @@ function StudentSupport() {
                           fontSize: '10px',
                           fontWeight: 700,
                           textTransform: 'uppercase',
-                          background: selectedTicket.status === 'Resolved' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(109, 1, 26, 0.35)',
-                          color: selectedTicket.status === 'Resolved' ? '#10b981' : '#FFFFFF',
-                          border: `1px solid ${selectedTicket.status === 'Resolved' ? 'rgba(16, 185, 129, 0.3)' : '#6D011A'}`
+                          background: selectedTicket.status === 'Resolved' ? 'var(--success-soft)' : 'var(--gold-soft)',
+                          color: selectedTicket.status === 'Resolved' ? 'var(--success)' : 'var(--heading)',
+                          border: `1px solid ${selectedTicket.status === 'Resolved' ? 'var(--success)' : 'var(--gold)'}`
                         }}>
                           {selectedTicket.status}
                         </span>
                       </div>
-                      <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#FFFFFF', margin: 0 }}>
+                      <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--heading)', margin: 0 }}>
                         {selectedTicket.subject}
                       </h3>
                     </div>
                     <button
                       type="button"
                       onClick={() => setSelectedTicket(null)}
-                      style={{ background: 'rgba(255,255,255,0.06)', border: 'none', color: '#FFFFFF', width: '32px', height: '32px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+                      style={{ background: 'var(--surface-2)', border: 'none', color: 'var(--heading)', width: '32px', height: '32px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
                       aria-label="Close"
                     >
                       <X size={16} />
@@ -1402,24 +1340,24 @@ function StudentSupport() {
                   </div>
 
                   {/* Club metadata */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: '#C8C8C8', marginBottom: '16px' }}>
-                    <Building2 size={14} style={{ color: '#FF4D6D' }} />
-                    <span>Assigned Club: <strong style={{ color: '#FFFFFF' }}>{selectedTicket.clubId?.name || (typeof selectedTicket.clubId === 'string' ? selectedTicket.clubId : 'General Campus Support')}</strong></span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: 'var(--text)', marginBottom: '16px' }}>
+                    <Building2 size={14} style={{ color: 'var(--gold)' }} />
+                    <span>Assigned Club: <strong style={{ color: 'var(--heading)' }}>{selectedTicket.clubId?.name || (typeof selectedTicket.clubId === 'string' ? selectedTicket.clubId : 'General Campus Support')}</strong></span>
                   </div>
 
                   {/* Student's Original Message */}
-                  <div style={{ background: '#141414', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '14px', padding: '16px', marginBottom: '20px' }}>
-                    <div style={{ fontSize: '11px', fontWeight: 700, color: '#888', textTransform: 'uppercase', marginBottom: '8px' }}>
+                  <div style={{ background: 'var(--bg)', border: '1px solid var(--line-subtle)', borderRadius: '14px', padding: '16px', marginBottom: '20px' }}>
+                    <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--muted)', textTransform: 'uppercase', marginBottom: '8px' }}>
                       Your Inquiry Message:
                     </div>
-                    <div style={{ fontSize: '13.5px', color: '#FFFFFF', whiteSpace: 'pre-line', lineHeight: 1.6 }}>
+                    <div style={{ fontSize: '13.5px', color: 'var(--heading)', whiteSpace: 'pre-line', lineHeight: 1.6 }}>
                       {selectedTicket.description}
                     </div>
                   </div>
 
                   {/* Conversation Thread / Replies */}
                   <div style={{ marginBottom: '20px' }}>
-                    <div style={{ fontSize: '12px', fontWeight: 700, color: '#FF4D6D', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--gold)', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <MessageSquare size={14} />
                       <span>Host Communication & Responses ({selectedTicket.messages?.length || 0})</span>
                     </div>
@@ -1430,26 +1368,26 @@ function StudentSupport() {
                           <div
                             key={i}
                             style={{
-                              background: msg.role === 'host' ? 'rgba(109, 1, 26, 0.25)' : '#141414',
-                              border: `1px solid ${msg.role === 'host' ? 'rgba(109, 1, 26, 0.5)' : 'rgba(255, 255, 255, 0.08)'}`,
+                              background: msg.role === 'host' ? 'var(--gold-soft)' : 'var(--bg)',
+                              border: `1px solid ${msg.role === 'host' ? 'var(--gold-soft)' : 'var(--line-subtle)'}`,
                               borderRadius: '12px',
                               padding: '12px 16px'
                             }}
                           >
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px', fontSize: '11px', color: '#A0A0A0' }}>
-                              <strong style={{ color: msg.role === 'host' ? '#FF4D6D' : '#FFFFFF' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px', fontSize: '11px', color: 'var(--muted)' }}>
+                              <strong style={{ color: msg.role === 'host' ? 'var(--gold)' : 'var(--heading)' }}>
                                 {msg.sender || (msg.role === 'host' ? 'Club Organizer' : 'You')}
                               </strong>
                               <span>{new Date(msg.timestamp).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })}</span>
                             </div>
-                            <div style={{ fontSize: '13px', color: '#FFFFFF', lineHeight: 1.5 }}>
+                            <div style={{ fontSize: '13px', color: 'var(--heading)', lineHeight: 1.5 }}>
                               {msg.text}
                             </div>
                           </div>
                         ))}
                       </div>
                     ) : (
-                      <div style={{ padding: '16px', background: 'rgba(255, 255, 255, 0.02)', borderRadius: '12px', border: '1px dashed rgba(255, 255, 255, 0.1)', textAlign: 'center', fontSize: '13px', color: '#888' }}>
+                      <div style={{ padding: '16px', background: 'var(--surface-2)', borderRadius: '12px', border: '1px dashed var(--line)', textAlign: 'center', fontSize: '13px', color: 'var(--muted)' }}>
                         No responses yet. Club organizers typically review inquiries within 24 hours.
                       </div>
                     )}
@@ -1459,14 +1397,10 @@ function StudentSupport() {
                     <button
                       type="button"
                       onClick={() => setSelectedTicket(null)}
+                      className="support-primary-btn"
                       style={{
                         padding: '10px 20px',
                         borderRadius: '10px',
-                        background: '#6D011A',
-                        color: '#FFFFFF',
-                        border: '1px solid #6D011A',
-                        fontSize: '13px',
-                        fontWeight: 700,
                         cursor: 'pointer'
                       }}
                     >
@@ -1478,6 +1412,23 @@ function StudentSupport() {
             )}
 
             <style>{`
+        .support-primary-btn {
+          background: transparent !important;
+          color: var(--gold) !important;
+          border: 1px solid var(--gold) !important;
+          font-family: var(--font-label) !important;
+          font-size: 12px !important;
+          font-weight: 300 !important;
+          text-transform: uppercase !important;
+          letter-spacing: 0.25em !important;
+          box-shadow: none !important;
+          transition: background-color 500ms ease, color 500ms ease, border-color 500ms ease, transform 500ms ease !important;
+        }
+        .support-primary-btn:hover:not(:disabled) {
+          background: var(--gold) !important;
+          color: var(--bg) !important;
+          border-color: var(--gold) !important;
+        }
         .spin { animation: spin 1s linear infinite; }
         @keyframes spin { 100% { transform: rotate(360deg); } }
 

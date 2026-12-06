@@ -103,7 +103,7 @@ function StudentDiscover() {
   return (
     <div className="host-dashboard">
       <StudentPageHeader
-        title="Discover Events"
+        title={<>Discover <em>Events</em></>}
         subtitle="Explore and register for upcoming events across the campus ecosystem."
       />
 
@@ -132,7 +132,7 @@ function StudentDiscover() {
 
       {loading ? (
         <div style={{ display: 'flex', justifyContent: 'center', padding: '48px' }}>
-          <LatticeLoader status="working" label="Loading events" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={14} step={90} idleOpacity={0.15} showTimer color="#f5f5f5" />
+          <LatticeLoader status="working" label="Loading events" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={14} step={90} idleOpacity={0.15} showTimer color="var(--gold)" />
         </div>
       ) : (
           <div className="host-dashboard__events-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 290px), 1fr))' }}>
@@ -171,7 +171,7 @@ function StudentDiscover() {
                       </span>
 
                       {registeredEvents[event._id] ? (
-                        <button className="host-modal__btn" style={{ padding: '6px 16px', fontSize: '12px', background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.2)' }} disabled>
+                        <button className="host-modal__btn" style={{ padding: '6px 16px', fontSize: '12px', background: 'var(--success-soft)', color: 'var(--success)', border: '1px solid var(--success)' }} disabled>
                           Registered
                         </button>
                       ) : (
@@ -197,22 +197,22 @@ function StudentDiscover() {
 
           {/* Detail/Registration Modal */}
           {selectedEvent && (
-            <div className="host-modal__overlay" style={{ backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', background: 'rgba(5, 5, 5, 0.6)' }} onClick={() => { setSelectedEvent(null); setIsRegistering(false); }}>
+            <div className="host-modal__overlay" style={{ backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', background: 'var(--overlay)' }} onClick={() => { setSelectedEvent(null); setIsRegistering(false); }}>
               <div className="host-modal" style={{ maxWidth: '560px', padding: 0, overflow: 'hidden', maxHeight: '90vh', display: 'flex', flexDirection: 'column' }} onClick={e => e.stopPropagation()}>
-                {/* Modal Header Gradient */}
-                <div style={{ height: '140px', flexShrink: 0, background: 'linear-gradient(135deg, rgba(109, 1, 26, 0.6) 0%, rgba(0, 0, 0, 0.95) 100%)', position: 'relative', padding: '24px', display: 'flex', alignItems: 'flex-end' }}>
-                  <button onClick={() => { setSelectedEvent(null); setIsRegistering(false); }} style={{ position: 'absolute', top: '16px', right: '16px', width: '32px', height: '32px', borderRadius: '50%', background: 'rgba(0,0,0,0.5)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                {/* Modal Header Surface */}
+                <div style={{ height: '140px', flexShrink: 0, background: 'var(--surface-gradient)', borderBottom: '1px solid var(--line)', position: 'relative', padding: '24px', display: 'flex', alignItems: 'flex-end' }}>
+                  <button onClick={() => { setSelectedEvent(null); setIsRegistering(false); }} style={{ position: 'absolute', top: '16px', right: '16px', width: '32px', height: '32px', borderRadius: '50%', background: 'var(--surface-2)', border: '1px solid var(--line)', color: 'var(--heading)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <X size={18} />
                   </button>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                    <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'var(--bg-tertiary)', border: '2px solid rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '16px', fontWeight: 700, color: 'var(--text-primary)' }}>
+                    <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'var(--surface-2)', border: '1px solid var(--gold)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-heading)', fontSize: '18px', fontWeight: 500, color: 'var(--gold)' }}>
                       {selectedEvent.clubId?.name?.substring(0, 2).toUpperCase() || 'EV'}
                     </div>
                     <div>
-                      <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: 'rgba(255,255,255,0.7)', background: 'rgba(0,0,0,0.3)', padding: '2px 8px', borderRadius: '12px' }}>
+                      <span style={{ fontFamily: 'var(--font-label)', fontSize: '12px', fontWeight: 300, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'var(--gold)', background: 'var(--bg)', border: '1px solid var(--line)', padding: '2px 8px', borderRadius: '12px' }}>
                         {selectedEvent.clubId?.name || 'Category'}
                       </span>
-                      <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#fff', marginTop: '4px', textShadow: '0 2px 4px rgba(0,0,0,0.5)' }}>{selectedEvent.title}</h2>
+                      <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.75rem', fontWeight: 500, color: 'var(--heading)', marginTop: '4px' }}>{selectedEvent.title}</h2>
                     </div>
                   </div>
                 </div>
@@ -289,7 +289,7 @@ function StudentDiscover() {
                         <button type="button" className="host-modal__btn host-modal__btn--secondary" style={{ flex: 1 }} onClick={() => setIsRegistering(false)}>Back</button>
                         <button type="submit" className="host-modal__btn host-modal__btn--primary" style={{ flex: 1 }} disabled={submitting}>
                           {submitting ? (
-                            <LatticeLoader status="working" label="Registering" pattern="orbit" grid={3} shape="round" cellSize={4} gap={2} fontSize={13} step={90} idleOpacity={0.15} showTimer={false} color="#f5f5f5" />
+                            <LatticeLoader status="working" label="Registering" pattern="orbit" grid={3} shape="round" cellSize={4} gap={2} fontSize={13} step={90} idleOpacity={0.15} showTimer={false} color="currentColor" />
                           ) : 'Confirm Registration'}
                         </button>
                       </div>

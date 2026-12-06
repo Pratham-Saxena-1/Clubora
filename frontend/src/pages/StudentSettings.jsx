@@ -123,7 +123,7 @@ function StudentSettings() {
   return (
     <div className="host-settings">
       <StudentPageHeader
-        title="Student Profile & Settings"
+        title={<>Student Profile &amp; <em>Settings</em></>}
         subtitle="Manage your personal details, academic information, and account security."
       />
 
@@ -250,7 +250,7 @@ function StudentSettings() {
 
         {manageTab === 'delete' && (
           <form onSubmit={handleDeleteSubmit} autoComplete="off">
-            <div style={{ background: 'rgba(239, 68, 68, 0.1)', padding: '12px', borderRadius: '4px', marginBottom: '16px' }}>
+            <div style={{ background: 'var(--danger-soft)', border: '1px solid var(--danger)', padding: '12px', borderRadius: '4px', marginBottom: '16px' }}>
               <span style={{ color: 'var(--error)', fontSize: '13px', fontWeight: '500' }}>Warning: This action cannot be undone. All your data will be permanently deleted.</span>
             </div>
             <div className="host-modal__field">
@@ -267,17 +267,17 @@ function StudentSettings() {
             </div>
             <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '24px' }}>
               <button type="submit" className="host-modal__btn" style={{
-                background: '#991b1b',
-                color: '#fff',
-                border: 'none',
+                background: 'transparent',
+                color: 'var(--danger)',
+                border: '1px solid var(--danger)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                transition: 'background 0.2s',
+                transition: 'background-color 500ms ease, color 500ms ease',
                 cursor: 'pointer'
               }}
-                onMouseOver={(e) => e.currentTarget.style.background = '#7f1d1d'}
-                onMouseOut={(e) => e.currentTarget.style.background = '#991b1b'}
+                onMouseOver={(e) => { e.currentTarget.style.background = 'var(--danger)'; e.currentTarget.style.color = 'var(--bg)'; }}
+                onMouseOut={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'var(--danger)'; }}
               >
                 <AlertTriangle size={16} />
                 Permanently Delete Account

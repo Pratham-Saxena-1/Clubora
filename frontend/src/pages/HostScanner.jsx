@@ -178,7 +178,7 @@ export default function HostScanner() {
   return (
     <div className="host-scanner" style={{ maxWidth: '1100px', margin: '0 auto', paddingBottom: '40px' }}>
       <HostPageHeader
-        title="Event Gate Check-in & QR Scanner"
+        title={<>Event Gate Check-in &amp; QR <em>Scanner</em></>}
         subtitle="Scan participant QR tickets to verify access and record attendance in real-time."
         action={
           <button
@@ -250,8 +250,8 @@ export default function HostScanner() {
                     minHeight: '260px',
                     borderRadius: 'var(--radius-md)',
                     overflow: 'hidden',
-                    background: '#000',
-                    border: '2px solid var(--border)',
+                    background: 'var(--bg)',
+                    border: '1px solid var(--line)',
                   }}
                 />
 
@@ -275,7 +275,7 @@ export default function HostScanner() {
                       step={90}
                       idleOpacity={0.15}
                       showTimer
-                      color="#f5f5f5"
+                      color="var(--gold)"
                     />
                   </div>
                 )}
@@ -287,15 +287,15 @@ export default function HostScanner() {
                   <div
                     style={{
                       background: scanResult.status === 'success'
-                        ? 'rgba(16, 185, 129, 0.08)'
+                        ? 'var(--success-soft)'
                         : scanResult.status === 'warning'
-                          ? 'rgba(245, 158, 11, 0.08)'
-                          : 'rgba(239, 68, 68, 0.08)',
-                      border: `1.5px solid ${scanResult.status === 'success'
-                        ? '#10b981'
+                          ? 'var(--warning-soft)'
+                          : 'var(--danger-soft)',
+                      border: `1px solid ${scanResult.status === 'success'
+                        ? 'var(--success)'
                         : scanResult.status === 'warning'
-                          ? '#f59e0b'
-                          : '#ef4444'
+                          ? 'var(--warning)'
+                          : 'var(--danger)'
                         }`,
                       borderRadius: 'var(--radius-lg)',
                       padding: '24px',
@@ -303,9 +303,9 @@ export default function HostScanner() {
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-                      {scanResult.status === 'success' && <CheckCircle2 size={32} style={{ color: '#10b981' }} />}
-                      {scanResult.status === 'warning' && <AlertTriangle size={32} style={{ color: '#f59e0b' }} />}
-                      {scanResult.status === 'error' && <XCircle size={32} style={{ color: '#ef4444' }} />}
+                      {scanResult.status === 'success' && <CheckCircle2 size={32} style={{ color: 'var(--success)' }} />}
+                      {scanResult.status === 'warning' && <AlertTriangle size={32} style={{ color: 'var(--warning)' }} />}
+                      {scanResult.status === 'error' && <XCircle size={32} style={{ color: 'var(--danger)' }} />}
                       <div>
                         <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: 'var(--text-primary)' }}>
                           {scanResult.message}
@@ -319,7 +319,7 @@ export default function HostScanner() {
                     {scanResult.student && (
                       <div style={{ background: 'var(--bg-tertiary)', borderRadius: 'var(--radius-md)', padding: '16px', marginTop: '12px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                          <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: '#6D011A', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '18px' }}>
+                          <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'var(--surface)', border: '1px solid var(--gold)', color: 'var(--gold)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: '20px' }}>
                             {scanResult.student.name ? scanResult.student.name[0].toUpperCase() : 'S'}
                           </div>
                           <div>

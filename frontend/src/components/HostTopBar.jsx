@@ -128,7 +128,7 @@ function HostTopBar() {
             < div className="host-topbar__dropdown host-topbar__dropdown--calendar" style={{
                 position: 'absolute', top: '100%', right: 0, marginTop: '8px', width: '320px',
                 background: 'var(--bg-secondary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)',
-                boxShadow: 'var(--shadow-lg)', zIndex: 100, overflow: 'hidden',
+                boxShadow: 'none', zIndex: 100, overflow: 'hidden',
                 padding: 'var(--space-md)'
               }}>
               <div className="host-calendar" style={{ padding: 0, border: 'none', background: 'transparent', boxShadow: 'none', animation: 'none' }}>
@@ -167,10 +167,10 @@ function HostTopBar() {
                         className={`host-calendar__day`}
                         style={{
                           padding: '4px', minHeight: '30px', justifyContent: 'center', alignItems: 'center', cursor: dayEvents.length > 0 ? 'pointer' : 'default',
-                          border: dayEvents.length > 0 ? (isSelected ? '2px solid var(--primary)' : '2px solid var(--primary)') : '1px solid transparent',
+                          border: dayEvents.length > 0 ? '1px solid var(--gold)' : '1px solid transparent',
                           borderRadius: dayEvents.length > 0 ? '50%' : 'var(--radius-md)',
-                          background: isSelected ? 'var(--primary)' : 'transparent',
-                          color: isSelected ? '#fff' : 'inherit'
+                          background: isSelected ? 'var(--gold)' : 'transparent',
+                          color: isSelected ? 'var(--bg)' : 'inherit'
                         }}
                         title={dayEvents.map(e => e.title).join(', ')}
                         onClick={() => {
@@ -179,7 +179,7 @@ function HostTopBar() {
                           }
                         }}
                       >
-                        <span className="host-calendar__date" style={{ fontSize: '12px', color: isSelected ? '#fff' : 'inherit' }}>{day}</span>
+                        <span className="host-calendar__date" style={{ fontSize: '12px', color: isSelected ? 'var(--bg)' : 'inherit' }}>{day}</span>
                       </div>
                     );
                   })}
@@ -225,7 +225,7 @@ function HostTopBar() {
             < div className="host-topbar__dropdown host-topbar__dropdown--notifs" style={{
                 position: 'absolute', top: '100%', right: 0, marginTop: '8px', width: '300px',
                 background: 'var(--bg-secondary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)',
-                boxShadow: 'var(--shadow-lg)', zIndex: 100, overflow: 'hidden'
+                boxShadow: 'none', zIndex: 100, overflow: 'hidden'
               }}>
               <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--border)', fontWeight: 600, fontSize: 'var(--font-sm)' }}>
                 Notifications

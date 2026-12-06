@@ -125,12 +125,15 @@ function LandingPage() {
 
   return (
     <div className="landing" ref={landingRef} onMouseMove={handleMouseMove}>
-      {/* Base Starting Grid Background */}
-      <div className="landing__bg-grid" />
-
-      {/* Dynamic Ambient Burgundy Glows */}
-      <div className="landing__bg-glow landing__bg-glow--1" />
-      <div className="landing__bg-glow landing__bg-glow--2" />
+      {/* Clean SVG Grid Background */}
+      <svg className="landing__bg-grid" width="100%" height="100%" aria-hidden="true">
+        <defs>
+          <pattern id="landingGridBase" width="60" height="60" patternUnits="userSpaceOnUse">
+            <path d="M 60 0 L 0 0 0 60" fill="none" stroke="var(--line)" strokeWidth="1" opacity="0.35" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#landingGridBase)" />
+      </svg>
 
       {/* 108 Unique Club & Community Logos Dynamic Embedded Banner (Base Layer) */}
       <div className="landing__clubs-banner" aria-hidden="true">
@@ -178,12 +181,17 @@ function LandingPage() {
         ))}
       </div>
 
-      {/* Central Vignette & Gradient Mask for Ultra-Clear Content Visibility */}
-      <div className="landing__bg-vignette" />
-
-      {/* Enhanced Cursor Illumination: Ambient Burgundy Aura & Bright Illuminated Grid Lines */}
-      <div className="landing__bg-grid-glow" />
-      <div className="landing__bg-grid-highlight" />
+      {/* Enhanced Cursor Illumination Grid Lines */}
+      <div className="landing__bg-grid-highlight" aria-hidden="true">
+        <svg width="100%" height="100%">
+          <defs>
+            <pattern id="landingGridGlow" width="60" height="60" patternUnits="userSpaceOnUse">
+              <path d="M 60 0 L 0 0 0 60" fill="none" stroke="var(--gold)" strokeWidth="1" opacity="0.55" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#landingGridGlow)" />
+        </svg>
+      </div>
 
       {/* Rotation Activated Illuminated Club Logo Beacon */}
       {illuminatedClub && (

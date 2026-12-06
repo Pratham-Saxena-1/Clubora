@@ -64,7 +64,7 @@ function HostSupport() {
   return (
       <div className="host-support">
         <HostPageHeader
-          title="Support & Queries"
+          title={<>Support &amp; <em>Queries</em></>}
           subtitle="Manage student inquiries, resolve issues, and provide timely assistance."
           action={
             <div className="host-support__total-badge" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -86,14 +86,17 @@ function HostSupport() {
                         style={{
                           padding: '6px 12px',
                           borderRadius: 'var(--radius-full)',
-                          fontSize: 'var(--font-xs)',
-                          fontWeight: 500,
+                          fontFamily: 'var(--font-label)',
+                          fontSize: '12px',
+                          fontWeight: 300,
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.25em',
                           whiteSpace: 'nowrap',
-                          border: 'none',
+                          border: activeCategory === cat ? '1px solid var(--gold)' : '1px solid var(--line)',
                           cursor: 'pointer',
                           transition: 'all var(--transition-fast)',
-                          background: activeCategory === cat ? 'var(--primary)' : 'var(--bg-hover)',
-                          color: activeCategory === cat ? '#fff' : 'var(--text-secondary)'
+                          background: activeCategory === cat ? 'var(--gold)' : 'var(--bg-hover)',
+                          color: activeCategory === cat ? 'var(--bg)' : 'var(--text-secondary)'
                         }}
                         onClick={() => {
                           setActiveCategory(cat);
@@ -180,9 +183,10 @@ function HostSupport() {
                               padding: '12px 16px',
                               borderRadius: '16px',
                               background: 'var(--bg-tertiary)',
+                              border: '1px solid var(--line)',
                               color: 'var(--text-primary)',
                               borderBottomLeftRadius: '4px',
-                              boxShadow: '0 4px 12px rgba(0,0,0,0.05)'
+                              boxShadow: 'none'
                             }}>
                               <p style={{ margin: 0, fontSize: 'var(--font-sm)', lineHeight: 1.5 }}>{activeTicket.description}</p>
                             </div>
@@ -203,11 +207,12 @@ function HostSupport() {
                             <div style={{
                               padding: '12px 16px',
                               borderRadius: '16px',
-                              background: msg.role === 'host' ? 'linear-gradient(135deg, var(--primary), var(--secondary))' : 'var(--bg-tertiary)',
-                              color: msg.role === 'host' ? '#fff' : 'var(--text-primary)',
+                              background: msg.role === 'host' ? 'var(--surface-2)' : 'var(--bg-tertiary)',
+                              border: '1px solid var(--line)',
+                              color: msg.role === 'host' ? 'var(--heading)' : 'var(--text-primary)',
                               borderBottomRightRadius: msg.role === 'host' ? '4px' : '16px',
                               borderBottomLeftRadius: msg.role === 'host' ? '16px' : '4px',
-                              boxShadow: '0 4px 12px rgba(0,0,0,0.05)'
+                              boxShadow: 'none'
                             }}>
                               <p style={{ margin: 0, fontSize: 'var(--font-sm)', lineHeight: 1.5 }}>{msg.text}</p>
                             </div>
@@ -227,7 +232,7 @@ function HostSupport() {
                               onFocus={e => e.target.style.borderColor = 'var(--primary)'}
                               onBlur={e => e.target.style.borderColor = 'var(--border)'}
                             />
-                            <button type="submit" style={{ position: 'absolute', right: '8px', top: '50%', transform: 'translateY(-50%)', background: 'var(--primary)', color: '#fff', border: 'none', borderRadius: '50%', width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'transform var(--transition-fast)' }} onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-50%) scale(1.05)'} onMouseLeave={e => e.currentTarget.style.transform = 'translateY(-50%) scale(1)'}>
+                            <button type="submit" style={{ position: 'absolute', right: '8px', top: '50%', transform: 'translateY(-50%)', background: 'transparent', color: 'var(--gold)', border: '1px solid var(--gold)', borderRadius: '50%', width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'background-color 500ms ease, color 500ms ease, transform var(--transition-fast)' }} onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-50%) scale(1.05)'; e.currentTarget.style.background = 'var(--gold)'; e.currentTarget.style.color = 'var(--bg)'; }} onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(-50%) scale(1)'; e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'var(--gold)'; }}>
                               <Send size={16} style={{ marginLeft: '-2px' }} />
                             </button>
                           </form>
@@ -256,7 +261,7 @@ function HostSupport() {
                   </div>
                   {activeTicket ? (
                     <div style={{ padding: 'var(--space-xl) var(--space-lg)', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                      <div style={{ width: '80px', height: '80px', borderRadius: 'var(--radius-full)', background: 'linear-gradient(135deg, var(--accent), var(--secondary))', color: '#fff', fontSize: 'var(--font-2xl)', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 'var(--space-md)', boxShadow: '0 8px 16px rgba(0,0,0,0.1)', overflow: 'hidden' }}>
+                      <div style={{ width: '80px', height: '80px', borderRadius: 'var(--radius-full)', background: 'var(--surface-2)', border: '1px solid var(--gold)', color: 'var(--gold)', fontFamily: 'var(--font-heading)', fontSize: 'var(--font-2xl)', fontWeight: 500, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 'var(--space-md)', boxShadow: 'none', overflow: 'hidden' }}>
                         {activeTicket.userId?.profilePic ? (
                           <img src={`http://localhost:5000${activeTicket.userId.profilePic}`} alt="Profile" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                         ) : (

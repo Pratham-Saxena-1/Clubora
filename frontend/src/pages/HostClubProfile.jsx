@@ -228,7 +228,7 @@ function HostClubProfile() {
   if (loading) {
     return (
       <div style={{ display: 'flex', justifyContent: 'center', padding: '48px' }}>
-        <LatticeLoader status="working" label="Loading club profile" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={14} step={90} idleOpacity={0.15} showTimer color="#f5f5f5" />
+        <LatticeLoader status="working" label="Loading club profile" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={14} step={90} idleOpacity={0.15} showTimer color="var(--gold)" />
       </div>
     );
   }
@@ -238,7 +238,7 @@ function HostClubProfile() {
     return (
       <div className="host-club-profile">
         <HostPageHeader
-          title="Register Your Club"
+          title={<>Register Your <em>Club</em></>}
           subtitle="Before you can publish events and vacancies, you must register your club details."
         />
         <section className="host-club-profile__card" style={{ maxWidth: '600px', margin: '32px auto' }}>
@@ -276,7 +276,7 @@ function HostClubProfile() {
   return (
     <div className="host-club-profile">
       <HostPageHeader
-        title="Club Profile"
+        title={<>Club <em>Profile</em></>}
         subtitle="Manage your club's public profile, team hierarchy, and contact information."
       />
 
@@ -318,7 +318,7 @@ function HostClubProfile() {
                           )}
                           <div className="hierarchy-tree__content" style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '10px', textAlign: 'left', width: '100%' }} onClick={() => setMemberDetails({ ...member, photo: member.photoUrl ? `http://localhost:5000${member.photoUrl}` : null })}>
                             <div
-                              style={{ position: 'absolute', top: '-8px', right: '-8px', background: '#000', color: '#fff', borderRadius: '50%', width: '22px', height: '22px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', border: '2px solid var(--bg-primary)', zIndex: 10 }}
+                              style={{ position: 'absolute', top: '-8px', right: '-8px', background: 'var(--bg)', color: 'var(--heading)', borderRadius: '50%', width: '22px', height: '22px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', border: '1px solid var(--line)', zIndex: 10 }}
                               onClick={(e) => handleRemoveMember(member._id, e)}
                               title="Remove Member"
                             >
@@ -379,9 +379,9 @@ function HostClubProfile() {
                     {(evt.thumbnailUrl || (evt.images && evt.images.length > 0)) ? (
                       <>
                         <img src={`http://localhost:5000${evt.thumbnailUrl || evt.images[0]}`} alt={evt.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.8), transparent)', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', padding: 'var(--space-sm)' }}>
-                          <span style={{ fontSize: 'var(--font-xs)', fontWeight: 600, color: '#fff', textShadow: '0 1px 2px rgba(0,0,0,0.8)' }}>{evt.title}</span>
-                          <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.7)' }}>{evt.images.length} Photos</span>
+                        <div style={{ position: 'absolute', inset: 0, background: 'var(--overlay)', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', padding: 'var(--space-sm)' }}>
+                          <span style={{ fontSize: 'var(--font-xs)', fontWeight: 600, color: 'var(--heading)' }}>{evt.title}</span>
+                          <span style={{ fontSize: '10px', color: 'var(--text)' }}>{evt.images.length} Photos</span>
                         </div>
                       </>
                     ) : (
@@ -402,7 +402,7 @@ function HostClubProfile() {
                         position: 'absolute',
                         top: '8px',
                         right: '8px',
-                        background: 'rgba(0,0,0,0.5)',
+                        background: 'var(--overlay)',
                         border: 'none',
                         color: 'var(--danger)',
                         borderRadius: '50%',
@@ -414,8 +414,8 @@ function HostClubProfile() {
                         cursor: 'pointer',
                         transition: 'background 0.2s'
                       }}
-                      onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(0,0,0,0.8)'}
-                      onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(0,0,0,0.5)'}
+                      onMouseEnter={(e) => e.currentTarget.style.background = 'var(--overlay-strong)'}
+                      onMouseLeave={(e) => e.currentTarget.style.background = 'var(--overlay)'}
                       aria-label="Remove Event"
                     >
                       <X size={14} strokeWidth={3} />
@@ -551,17 +551,17 @@ function HostClubProfile() {
                   <img src={`http://localhost:5000${galleryEvent.images[expandedPhotoIndex]}`} alt="Expanded view" className="arc-gallery-expanded-img" style={{ maxHeight: '80vh', maxWidth: '100%', display: 'block', objectFit: 'contain' }} />
 
                   {/* Left Arrow */}
-                  <button className="arc-gallery-nav-btn" onClick={(e) => { e.stopPropagation(); setExpandedPhotoIndex(prev => prev > 0 ? prev - 1 : galleryEvent.images.length - 1); }} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', background: '#6D011A', border: '1px solid #FFFFFF', color: '#FFFFFF', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', cursor: 'pointer', zIndex: 20 }}>
+                  <button className="arc-gallery-nav-btn" onClick={(e) => { e.stopPropagation(); setExpandedPhotoIndex(prev => prev > 0 ? prev - 1 : galleryEvent.images.length - 1); }} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', background: 'var(--surface)', border: '1px solid var(--gold)', color: 'var(--gold)', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', cursor: 'pointer', zIndex: 20 }}>
                     <ChevronLeft size={16} strokeWidth={2.5} />
                   </button>
 
                   {/* Right Arrow */}
-                  <button className="arc-gallery-nav-btn" onClick={(e) => { e.stopPropagation(); setExpandedPhotoIndex(prev => prev < galleryEvent.images.length - 1 ? prev + 1 : 0); }} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: '#6D011A', border: '1px solid #FFFFFF', color: '#FFFFFF', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', cursor: 'pointer', zIndex: 20 }}>
+                  <button className="arc-gallery-nav-btn" onClick={(e) => { e.stopPropagation(); setExpandedPhotoIndex(prev => prev < galleryEvent.images.length - 1 ? prev + 1 : 0); }} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'var(--surface)', border: '1px solid var(--gold)', color: 'var(--gold)', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', cursor: 'pointer', zIndex: 20 }}>
                     <ChevronRight size={16} strokeWidth={2.5} />
                   </button>
 
                   {/* Close Cross */}
-                  <button className="arc-gallery-close-btn" onClick={() => setExpandedPhotoIndex(null)} style={{ position: 'absolute', top: '12px', right: '12px', background: 'transparent', border: 'none', color: '#fff', cursor: 'pointer', zIndex: 30, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <button className="arc-gallery-close-btn" onClick={() => setExpandedPhotoIndex(null)} style={{ position: 'absolute', top: '12px', right: '12px', background: 'transparent', border: 'none', color: 'var(--heading)', cursor: 'pointer', zIndex: 30, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <X size={24} strokeWidth={2.5} />
                   </button>
                 </div>
@@ -586,7 +586,7 @@ function HostClubProfile() {
                         />
                         <button
                           onClick={(e) => { e.stopPropagation(); handleDeletePhoto(img); }}
-                          style={{ position: 'absolute', top: '8px', right: '8px', background: 'rgba(255,255,255,0.8)', border: 'none', color: '#000', borderRadius: '50%', width: '24px', height: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+                          style={{ position: 'absolute', top: '8px', right: '8px', background: 'var(--surface)', border: '1px solid var(--line)', color: 'var(--heading)', borderRadius: '50%', width: '24px', height: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
                           title="Remove Photo"
                         >
                           <X size={14} strokeWidth={2.5} />
@@ -659,7 +659,7 @@ function HostClubProfile() {
                 {eventPhotos.map((file, idx) => (
                   <div key={idx} style={{ position: 'relative', width: '48px', height: '48px', borderRadius: '4px', overflow: 'hidden', border: '1px solid var(--border)' }}>
                     <img src={URL.createObjectURL(file)} alt="Event Photo Preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                    <button type="button" onClick={() => removeEventPhoto(idx)} style={{ position: 'absolute', top: 0, right: 0, background: 'rgba(0,0,0,0.6)', border: 'none', color: '#fff', borderRadius: '0 0 0 4px', cursor: 'pointer', padding: '2px' }}>
+                    <button type="button" onClick={() => removeEventPhoto(idx)} style={{ position: 'absolute', top: 0, right: 0, background: 'var(--overlay)', border: 'none', color: 'var(--heading)', borderRadius: '0 0 0 4px', cursor: 'pointer', padding: '2px' }}>
                       <X size={10} />
                     </button>
                   </div>

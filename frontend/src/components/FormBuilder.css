@@ -1,35 +1,38 @@
 .form-builder {
-  background: #000000;
+  background: var(--bg);
   border-radius: var(--radius-lg);
   padding: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--line);
 }
 
 .form-builder__predefined {
   margin-bottom: 24px;
   padding-bottom: 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--line);
 }
 
 .form-builder__badge-btn {
-  background: #0A0A0A;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #FFFFFF;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
   padding: 6px 12px;
   border-radius: 20px;
-  font-size: 13px;
-  font-weight: 500;
+  font-family: var(--font-label);
+  font-weight: 300;
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
   display: flex;
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 500ms ease;
 }
 
 .form-builder__badge-btn:hover {
-  background: #6D011A;
-  color: #FFFFFF;
-  border-color: #6D011A;
+  background: var(--surface-2);
+  color: var(--gold);
+  border-color: var(--gold);
 }
 
 .form-builder__fields {
@@ -39,8 +42,8 @@
 }
 
 .form-builder__field-card {
-  background: #0A0A0A;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius-md);
   padding: 16px;
   display: flex;
@@ -57,28 +60,29 @@
 }
 
 .form-builder__input {
-  background: #141414;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #FFFFFF;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--heading);
   padding: 8px 12px;
   border-radius: var(--radius-sm);
   outline: none;
+  font-family: var(--font-body);
   font-size: 14px;
-  transition: border-color 0.2s;
+  transition: border-color 500ms ease;
 }
 
 .form-builder__input:focus {
-  border-color: #6D011A;
-  box-shadow: 0 0 0 3px rgba(109, 1, 26, 0.35);
+  border-color: var(--gold);
 }
 
 .form-builder__select {
-  background: #141414;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #FFFFFF;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--heading);
   padding: 8px 12px;
   border-radius: var(--radius-sm);
   outline: none;
+  font-family: var(--font-body);
   font-size: 14px;
   cursor: pointer;
 }
@@ -86,19 +90,19 @@
 .form-builder__icon-btn {
   background: transparent;
   border: none;
-  color: #7E7E7E;
+  color: var(--muted);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 4px;
   border-radius: 4px;
-  transition: all 0.2s;
+  transition: all 500ms ease;
 }
 
 .form-builder__icon-btn:hover {
-  background: #1A1A1A;
-  color: #FFFFFF;
+  background: var(--surface-2);
+  color: var(--gold);
 }
 
 .form-builder__icon-btn.text-error:hover {
@@ -120,50 +124,55 @@
 .form-builder__text-btn {
   background: transparent;
   border: none;
-  color: #FF4D6D;
-  font-size: 14px;
-  font-weight: 600;
+  color: var(--gold);
+  font-family: var(--font-label);
+  font-weight: 300;
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
   display: flex;
   align-items: center;
   gap: 6px;
   cursor: pointer;
   padding: 4px 0;
   align-self: flex-start;
+  transition: color 500ms ease;
 }
 
 .form-builder__text-btn:hover {
-  color: #FFFFFF;
+  color: var(--heading);
   text-decoration: underline;
 }
 
 .form-builder__preview-input {
   margin-top: 8px;
-  border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
-  color: #7E7E7E;
+  border-bottom: 1px dashed var(--line);
+  color: var(--muted);
   padding-bottom: 4px;
   font-size: 14px;
 }
 
 .form-builder__add-btn {
-  background: #6D011A;
-  color: #FFFFFF;
-  border: none;
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
   padding: 8px 18px;
   border-radius: 20px;
-  font-size: 14px;
-  font-weight: 700;
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
   display: flex;
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(109, 1, 26, 0.45);
-  transition: all 0.2s;
+  transition: all 500ms ease;
 }
 
 .form-builder__add-btn:hover {
-  background: #8C0222;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(109, 1, 26, 0.65);
+  background: var(--gold);
+  color: var(--bg);
 }
 
 @media (max-width: 640px) {

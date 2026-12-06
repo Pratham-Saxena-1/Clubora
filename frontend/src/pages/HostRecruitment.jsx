@@ -117,7 +117,7 @@ function HostRecruitment() {
   return (
     <div className="host-recruitment">
       <HostPageHeader
-        title="Recruitment Dashboard"
+        title={<>Recruitment <em>Dashboard</em></>}
         subtitle="Manage vacancies, view recruitment processes, and analyze applicant profiles."
         action={
           <button className="host-recruitment__publish-btn" onClick={() => {
@@ -166,7 +166,7 @@ function HostRecruitment() {
               <div key={vacancy._id} className="host-recruitment__vacancy-card" style={{ position: 'relative' }}>
                 <button 
                   onClick={() => handleDeleteVacancy(vacancy._id)}
-                  style={{ position: 'absolute', top: '16px', right: '16px', background: 'transparent', color: '#fff', border: 'none', width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', opacity: 0.6, transition: 'opacity 0.2s' }}
+                  style={{ position: 'absolute', top: '16px', right: '16px', background: 'transparent', color: 'var(--heading)', border: 'none', width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', opacity: 0.6, transition: 'opacity 0.2s' }}
                   onMouseEnter={(e) => e.currentTarget.style.opacity = 1}
                   onMouseLeave={(e) => e.currentTarget.style.opacity = 0.6}
                   title="Delete Vacancy"
