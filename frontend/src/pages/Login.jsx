@@ -89,9 +89,39 @@ export default function Login() {
         </p>
       </div>
       <style>{`
+        .auth-primary-btn {
+          position: relative;
+          overflow: hidden;
+        }
+        .auth-primary-btn::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -120%;
+          width: 60%;
+          height: 100%;
+          background: var(--btn-shimmer);
+          transform: skewX(-22deg);
+          transition: left 620ms cubic-bezier(0.22, 1, 0.36, 1);
+          pointer-events: none;
+        }
+        .auth-primary-btn:hover:not(:disabled)::before {
+          left: 140%;
+        }
         .auth-primary-btn:hover:not(:disabled) {
           background: var(--gold) !important;
           color: var(--bg) !important;
+          transform: translateY(-2px);
+          box-shadow: var(--btn-glow) !important;
+        }
+        .auth-primary-btn:hover:not(:disabled) svg {
+          transform: translateX(3px);
+        }
+        .auth-primary-btn svg {
+          transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .auth-primary-btn:active:not(:disabled) {
+          transform: translateY(0) scale(0.97) !important;
         }
         .spin { animation: spin 1s linear infinite; }
         @keyframes spin { 100% { transform: rotate(360deg); } }
@@ -165,18 +195,18 @@ const styles = {
   },
   title: {
     fontFamily: 'var(--font-heading)',
-    fontSize: '36px',
-    fontWeight: '500',
-    lineHeight: 1.1,
-    letterSpacing: '-0.01em',
+    fontSize: '28px',
+    fontWeight: '600',
+    lineHeight: 1.15,
+    letterSpacing: '-0.025em',
     color: 'var(--heading)',
-    marginBottom: '8px',
+    marginBottom: '6px',
   },
   subtitle: {
     fontFamily: 'var(--font-body)',
     color: 'var(--text)',
-    fontSize: '16px',
-    lineHeight: 1.7,
+    fontSize: '13.5px',
+    lineHeight: 1.55,
     fontWeight: '400',
   },
   error: {
@@ -209,41 +239,41 @@ const styles = {
     background: 'var(--bg)',
     border: '1px solid var(--line)',
     borderRadius: 'var(--radius-md)',
-    padding: '14px 16px 14px 48px',
+    padding: '12px 16px 12px 46px',
     color: 'var(--heading)',
     fontFamily: 'var(--font-body)',
-    fontSize: '16px',
-    lineHeight: 1.7,
+    fontSize: '13.5px',
+    lineHeight: 1.55,
     outline: 'none',
     transition: 'var(--transition-base)',
   },
   button: {
-    background: 'transparent',
+    background: 'var(--btn-primary-bg)',
     color: 'var(--gold)',
     border: '1px solid var(--gold)',
     borderRadius: 'var(--radius-md)',
-    padding: '16px',
+    padding: '13px',
     fontFamily: 'var(--font-label)',
-    fontSize: '12px',
-    fontWeight: '300',
+    fontSize: '11px',
+    fontWeight: '500',
     textTransform: 'uppercase',
-    letterSpacing: '0.25em',
+    letterSpacing: '0.08em',
     cursor: 'pointer',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     gap: '8px',
     marginTop: '8px',
-    boxShadow: 'none',
-    transition: 'background-color 500ms ease, color 500ms ease, border-color 500ms ease',
+    boxShadow: 'var(--btn-inset)',
+    transition: 'all 280ms cubic-bezier(0.22, 1, 0.36, 1)',
   },
   footerText: {
     textAlign: 'center',
-    marginTop: '32px',
+    marginTop: '28px',
     color: 'var(--muted)',
     fontFamily: 'var(--font-body)',
-    fontSize: '16px',
-    lineHeight: 1.7,
+    fontSize: '13px',
+    lineHeight: 1.55,
   },
   link: {
     color: 'var(--gold)',

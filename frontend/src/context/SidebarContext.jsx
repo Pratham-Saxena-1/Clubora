@@ -9,16 +9,20 @@ export function SidebarProvider({ children }) {
     return saved !== null ? saved === 'true' : true;
   });
 
-  const toggleSidebar = () => {
+  const setSidebarCollapsed = (next) => {
     setIsCollapsed((prev) => {
-      const next = !prev;
-      localStorage.setItem('sidebar_collapsed', String(next));
-      return next;
+      const value = typeof next === 'function' ? next(prev) : next;
+      localStorage.setItem('sidebar_collapsed', String(value));
+      return value;
     });
   };
 
+  const toggleSidebar = () => {
+    setSidebarCollapsed((prev) => !prev);
+  };
+
   return (
-    <SidebarContext.Provider value={{ isCollapsed, setIsCollapsed, toggleSidebar }}>
+    <SidebarContext.Provider value={{ isCollapsed, setIsCollapsed: setSidebarCollapsed, toggleSidebar }}>
       {children}
     </SidebarContext.Provider>
   );

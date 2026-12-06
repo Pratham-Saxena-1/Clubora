@@ -87,10 +87,10 @@ function HostSupport() {
                           padding: '6px 12px',
                           borderRadius: 'var(--radius-full)',
                           fontFamily: 'var(--font-label)',
-                          fontSize: '12px',
-                          fontWeight: 300,
+                          fontSize: '10.5px',
+                          fontWeight: 500,
                           textTransform: 'uppercase',
-                          letterSpacing: '0.25em',
+                          letterSpacing: '0.08em',
                           whiteSpace: 'nowrap',
                           border: activeCategory === cat ? '1px solid var(--gold)' : '1px solid var(--line)',
                           cursor: 'pointer',
@@ -232,7 +232,7 @@ function HostSupport() {
                               onFocus={e => e.target.style.borderColor = 'var(--primary)'}
                               onBlur={e => e.target.style.borderColor = 'var(--border)'}
                             />
-                            <button type="submit" style={{ position: 'absolute', right: '8px', top: '50%', transform: 'translateY(-50%)', background: 'transparent', color: 'var(--gold)', border: '1px solid var(--gold)', borderRadius: '50%', width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'background-color 500ms ease, color 500ms ease, transform var(--transition-fast)' }} onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-50%) scale(1.05)'; e.currentTarget.style.background = 'var(--gold)'; e.currentTarget.style.color = 'var(--bg)'; }} onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(-50%) scale(1)'; e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'var(--gold)'; }}>
+                            <button type="submit" style={{ position: 'absolute', right: '8px', top: '50%', transform: 'translateY(-50%)', background: 'var(--btn-primary-bg)', color: 'var(--gold)', border: '1px solid var(--gold)', borderRadius: '50%', width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'all 260ms cubic-bezier(0.22, 1, 0.36, 1)' }} onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-50%) scale(1.08)'; e.currentTarget.style.background = 'var(--gold)'; e.currentTarget.style.color = 'var(--bg)'; e.currentTarget.style.boxShadow = 'var(--btn-glow)'; }} onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(-50%) scale(1)'; e.currentTarget.style.background = 'var(--btn-primary-bg)'; e.currentTarget.style.color = 'var(--gold)'; e.currentTarget.style.boxShadow = 'none'; }}>
                               <Send size={16} style={{ marginLeft: '-2px' }} />
                             </button>
                           </form>

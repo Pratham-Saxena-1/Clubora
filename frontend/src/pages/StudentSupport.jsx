@@ -225,8 +225,11 @@ function StudentSupport() {
               gap: '8px',
               padding: '10px 20px',
               borderRadius: '12px',
-              fontWeight: 700,
-              fontSize: '13.5px',
+              fontFamily: 'var(--font-label)',
+              fontWeight: 500,
+              fontSize: '11px',
+              textTransform: 'uppercase',
+              letterSpacing: '0.08em',
               cursor: 'pointer',
               transition: 'all 0.2s ease',
               background: activeTab === 'new' ? 'var(--gold)' : 'var(--surface)',
@@ -252,8 +255,11 @@ function StudentSupport() {
               gap: '8px',
               padding: '10px 20px',
               borderRadius: '12px',
-              fontWeight: 700,
-              fontSize: '13.5px',
+              fontFamily: 'var(--font-label)',
+              fontWeight: 500,
+              fontSize: '11px',
+              textTransform: 'uppercase',
+              letterSpacing: '0.08em',
               cursor: 'pointer',
               transition: 'all 0.2s ease',
               background: activeTab === 'inquiries' ? 'var(--gold)' : 'var(--surface)',
@@ -292,8 +298,11 @@ function StudentSupport() {
               gap: '8px',
               padding: '10px 20px',
               borderRadius: '12px',
-              fontWeight: 700,
-              fontSize: '13.5px',
+              fontFamily: 'var(--font-label)',
+              fontWeight: 500,
+              fontSize: '11px',
+              textTransform: 'uppercase',
+              letterSpacing: '0.08em',
               cursor: 'pointer',
               transition: 'all 0.2s ease',
               background: activeTab === 'feedback' ? 'var(--gold)' : 'var(--surface)',
@@ -1413,21 +1422,43 @@ function StudentSupport() {
 
             <style>{`
         .support-primary-btn {
-          background: transparent !important;
+          position: relative;
+          overflow: hidden;
+          background: var(--btn-primary-bg) !important;
           color: var(--gold) !important;
           border: 1px solid var(--gold) !important;
           font-family: var(--font-label) !important;
-          font-size: 12px !important;
-          font-weight: 300 !important;
+          font-size: 11px !important;
+          font-weight: 500 !important;
           text-transform: uppercase !important;
-          letter-spacing: 0.25em !important;
-          box-shadow: none !important;
-          transition: background-color 500ms ease, color 500ms ease, border-color 500ms ease, transform 500ms ease !important;
+          letter-spacing: 0.08em !important;
+          box-shadow: var(--btn-inset) !important;
+          transition: all 280ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+        }
+        .support-primary-btn::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -120%;
+          width: 60%;
+          height: 100%;
+          background: var(--btn-shimmer);
+          transform: skewX(-22deg);
+          transition: left 620ms cubic-bezier(0.22, 1, 0.36, 1);
+          pointer-events: none;
+        }
+        .support-primary-btn:hover:not(:disabled)::before {
+          left: 140%;
         }
         .support-primary-btn:hover:not(:disabled) {
           background: var(--gold) !important;
           color: var(--bg) !important;
           border-color: var(--gold) !important;
+          transform: translateY(-2px);
+          box-shadow: var(--btn-glow) !important;
+        }
+        .support-primary-btn:active:not(:disabled) {
+          transform: translateY(0) scale(0.97) !important;
         }
         .spin { animation: spin 1s linear infinite; }
         @keyframes spin { 100% { transform: rotate(360deg); } }

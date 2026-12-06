@@ -18,9 +18,9 @@
   align-items: center;
   gap: calc(var(--ll-font) * 0.625);
   font-family: var(--font-label);
-  font-weight: 300;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.25em;
+  letter-spacing: 0.08em;
   font-size: var(--ll-font);
   line-height: 1;
 }
@@ -122,7 +122,7 @@
   position: relative;
   display: inline-block;
   font-family: var(--font-label);
-  font-weight: 300;
+  font-weight: 500;
 }
 
 .lattice-loader__text {

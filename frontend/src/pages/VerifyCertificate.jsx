@@ -101,7 +101,7 @@ export default function VerifyCertificate() {
             <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'var(--surface)', border: '1px solid var(--gold)', color: 'var(--gold)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-heading)', fontWeight: 600, boxShadow: 'none' }}>C</div>
             <span style={{ fontWeight: 800, fontSize: '18px', color: 'var(--text-primary)', letterSpacing: '1px' }}>CLUBORA</span>
           </Link>
-          <span style={{ fontSize: '12px', background: 'var(--success-soft)', color: 'var(--success)', border: '1px solid var(--success)', padding: '4px 12px', borderRadius: '16px', fontFamily: 'var(--font-label)', fontWeight: 300, textTransform: 'uppercase', letterSpacing: '0.25em', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+          <span style={{ fontSize: '10.5px', background: 'var(--success-soft)', color: 'var(--success)', border: '1px solid var(--success)', padding: '4px 12px', borderRadius: '16px', fontFamily: 'var(--font-label)', fontWeight: 500, textTransform: 'uppercase', letterSpacing: '0.08em', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
             <ShieldCheck size={14} /> Cryptographically Verified
           </span>
         </header>
@@ -112,8 +112,8 @@ export default function VerifyCertificate() {
           {/* Verified Banner */}
             <div style={{ background: 'var(--surface-gradient)', padding: 'clamp(20px, 4vw, 28px) clamp(20px, 4vw, 32px)', borderBottom: '1px solid var(--border)', display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', justifyContent: 'space-between' }}>
               <div>
-                <span style={{ fontFamily: 'var(--font-label)', fontSize: '12px', fontWeight: 300, color: 'var(--gold)', textTransform: 'uppercase', letterSpacing: '0.25em' }}>Official Credential Verification</span>
-                <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(28px, 5vw, 36px)', fontWeight: 500, lineHeight: 1.1, letterSpacing: '-0.01em', margin: '6px 0 0 0', color: 'var(--heading)' }}>Verified <em>Achievement</em></h1>
+                <span style={{ fontFamily: 'var(--font-label)', fontSize: '10.5px', fontWeight: 500, color: 'var(--gold)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Official Credential Verification</span>
+                <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(22px, 4vw, 28px)', fontWeight: 600, lineHeight: 1.15, letterSpacing: '-0.025em', margin: '6px 0 0 0', color: 'var(--heading)' }}>Verified <em>Achievement</em></h1>
               </div>
                 <div style={{ width: '52px', height: '52px', borderRadius: '50%', background: 'var(--surface)', border: '1px solid var(--gold)', color: 'var(--gold)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: 'none' }}>
                   <Award size={28} />
