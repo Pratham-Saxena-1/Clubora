@@ -144,7 +144,7 @@ function StudentDashboard() {
           glow={false}
           glowColor=""
           showTimer
-          color="var(--gold)"
+          color="var(--silver)"
         />
       </div>
     );
@@ -406,18 +406,16 @@ function StudentDashboard() {
 
         /* Glass Cards */
         .glass-card {
-          background: var(--surface);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
+          background: var(--card-gradient);
           border: 1px solid var(--line);
-          border-radius: 20px;
-          box-shadow: none;
+          border-radius: 2px;
+          box-shadow: var(--card-inset);
         }
         
         .glass-card:hover {
           background: var(--surface-2);
-          border-color: var(--gold);
-          box-shadow: none;
+          border-color: var(--silver-light);
+          box-shadow: var(--card-inset);
         }
 
         /* Stats Component */
@@ -430,37 +428,37 @@ function StudentDashboard() {
         .stat-icon-wrapper {
           width: 28px;
           height: 28px;
-          border-radius: 8px;
+          border-radius: 2px;
           display: flex;
           align-items: center;
           justify-content: center;
-          color: var(--gold);
+          color: var(--silver);
         }
         
         .primary-glow {
           background: var(--surface-2);
-          border: 1px solid var(--gold);
+          border: 1px solid var(--silver);
           box-shadow: none;
         }
 
         .text-gradient {
-          color: var(--gold);
+          color: var(--heading);
         }
 
         /* Badges */
         .badge-glass {
           padding: 4px 10px;
-          border-radius: 12px;
+          border-radius: 2px;
           font-family: var(--font-label);
-          font-size: 11px;
-          font-weight: 500;
-          letter-spacing: 0.08em;
+          font-size: 12px;
+          font-weight: 300;
+          letter-spacing: 0.25em;
           text-transform: uppercase;
           border: 1px solid transparent;
         }
-        .badge-blue { background: var(--gold-soft); color: var(--gold); border-color: var(--line); }
-        .badge-gold { background: var(--surface-2); color: var(--gold); border-color: var(--gold); }
-        .badge-warning { background: var(--warning-soft); color: var(--warning); border-color: var(--warning); }
+        .badge-blue { background: var(--silver-soft); color: var(--silver); border-color: var(--line); }
+        .badge-gold { background: var(--surface-2); color: var(--silver); border-color: var(--silver); }
+        .badge-warning { background: var(--surface-2); color: var(--steel); border-color: var(--line); }
 
         /* Empty State */
         .empty-state-card {
@@ -474,7 +472,7 @@ function StudentDashboard() {
         .empty-icon-ring {
           width: 80px;
           height: 80px;
-          border-radius: 50%;
+          border-radius: 2px;
           background: var(--surface-2);
           border: 1px solid var(--line);
           display: flex;
@@ -488,12 +486,12 @@ function StudentDashboard() {
         .btn-text-glow {
           background: transparent;
           border: none;
-          color: var(--gold);
+          color: var(--silver);
           font-family: var(--font-label);
-          font-size: 11px;
-          font-weight: 500;
+          font-size: 12px;
+          font-weight: 300;
           text-transform: uppercase;
-          letter-spacing: 0.08em;
+          letter-spacing: 0.25em;
           cursor: pointer;
           display: flex;
           align-items: center;
@@ -501,50 +499,29 @@ function StudentDashboard() {
           transition: color 500ms ease;
         }
         .btn-text-glow:hover {
-          color: var(--heading);
+          color: var(--silver-light);
           text-shadow: none;
         }
 
         .btn-primary-glow {
-          position: relative;
-          overflow: hidden;
-          padding: 10px 20px;
-          background: var(--btn-primary-bg);
-          color: var(--gold);
+          padding: 12px 24px;
+          background: transparent;
+          color: var(--silver);
           font-family: var(--font-label);
-          font-weight: 500;
-          font-size: 11px;
+          font-weight: 300;
+          font-size: 12px;
           text-transform: uppercase;
-          letter-spacing: 0.08em;
-          border-radius: 12px;
-          border: 1px solid var(--gold);
-          box-shadow: var(--btn-inset);
-          transition: all 280ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .btn-primary-glow::before {
-          content: '';
-          position: absolute;
-          top: 0;
-          left: -120%;
-          width: 60%;
-          height: 100%;
-          background: var(--btn-shimmer);
-          transform: skewX(-22deg);
-          transition: left 620ms cubic-bezier(0.22, 1, 0.36, 1);
-          pointer-events: none;
-        }
-        .btn-primary-glow:hover::before {
-          left: 140%;
+          letter-spacing: 0.25em;
+          border-radius: 2px;
+          border: 1px solid var(--silver);
+          box-shadow: none;
+          transition: background 500ms ease, color 500ms ease, border-color 500ms ease;
         }
         .btn-primary-glow:hover {
-          background: var(--gold);
+          background: var(--silver-gradient);
           color: var(--bg);
-          border-color: var(--gold);
-          box-shadow: var(--btn-glow);
-          transform: translateY(-2px);
-        }
-        .btn-primary-glow:active {
-          transform: translateY(0) scale(0.97);
+          border-color: var(--silver-light);
+          box-shadow: none;
         }
 
         /* Event Cards */
@@ -554,10 +531,10 @@ function StudentDashboard() {
           flex-direction: column;
           justify-content: space-between;
           padding: 24px;
-          background: var(--surface);
-          backdrop-filter: blur(10px);
+          background: var(--card-gradient);
           border: 1px solid var(--line);
-          border-radius: 20px;
+          border-radius: 2px;
+          box-shadow: var(--card-inset);
           position: relative;
           overflow: hidden;
         }
@@ -565,8 +542,8 @@ function StudentDashboard() {
           display: none;
         }
         .event-glass-card:hover {
-          border-color: var(--gold);
-          box-shadow: none;
+          border-color: var(--silver-light);
+          box-shadow: var(--card-inset);
         }
         .event-card-header {
           display: flex;
@@ -576,16 +553,16 @@ function StudentDashboard() {
         .event-avatar {
           width: 52px;
           height: 52px;
-          border-radius: 16px;
+          border-radius: 2px;
           background: var(--surface-2);
-          border: 1px solid var(--gold);
+          border: 1px solid var(--silver);
           display: flex;
           align-items: center;
           justify-content: center;
           font-family: var(--font-heading);
           font-size: 18px;
           font-weight: 500;
-          color: var(--gold);
+          color: var(--silver);
         }
         .event-date-pill {
           display: flex;
@@ -593,73 +570,52 @@ function StudentDashboard() {
           gap: 6px;
           background: var(--bg);
           padding: 6px 12px;
-          border-radius: 20px;
+          border-radius: 2px;
           font-family: var(--font-label);
-          font-size: 11px;
-          font-weight: 500;
-          letter-spacing: 0.08em;
+          font-size: 12px;
+          font-weight: 300;
+          letter-spacing: 0.25em;
           text-transform: uppercase;
           color: var(--text);
           border: 1px solid var(--line);
         }
         .btn-ticket-active {
-          position: relative;
-          overflow: hidden;
           width: 100%;
-          padding: 10px 12px;
+          padding: 12px;
           font-family: var(--font-label);
-          font-size: 11px;
-          font-weight: 500;
+          font-size: 12px;
+          font-weight: 300;
           text-transform: uppercase;
-          letter-spacing: 0.08em;
-          color: var(--gold);
-          background: var(--btn-primary-bg);
-          border-radius: 12px;
-          border: 1px solid var(--gold);
+          letter-spacing: 0.25em;
+          color: var(--silver);
+          background: transparent;
+          border-radius: 2px;
+          border: 1px solid var(--silver);
           cursor: pointer;
           display: flex;
           align-items: center;
           justify-content: center;
           gap: 8px;
-          transition: all 280ms cubic-bezier(0.22, 1, 0.36, 1);
-          box-shadow: var(--btn-inset);
-        }
-        .btn-ticket-active::before {
-          content: '';
-          position: absolute;
-          top: 0;
-          left: -120%;
-          width: 60%;
-          height: 100%;
-          background: var(--btn-shimmer);
-          transform: skewX(-22deg);
-          transition: left 620ms cubic-bezier(0.22, 1, 0.36, 1);
-          pointer-events: none;
-        }
-        .btn-ticket-active:hover::before {
-          left: 140%;
+          transition: background 500ms ease, color 500ms ease, border-color 500ms ease;
+          box-shadow: none;
         }
         .btn-ticket-active:hover {
-          background: var(--gold);
+          background: var(--silver-gradient);
           color: var(--bg);
-          border-color: var(--gold);
-          box-shadow: var(--btn-glow);
-          transform: translateY(-1px);
-        }
-        .btn-ticket-active:active {
-          transform: translateY(0) scale(0.97);
+          border-color: var(--silver-light);
+          box-shadow: none;
         }
         .btn-ticket-pending {
           width: 100%;
           padding: 12px;
           font-family: var(--font-label);
-          font-size: 11px;
-          font-weight: 500;
+          font-size: 12px;
+          font-weight: 300;
           text-transform: uppercase;
-          letter-spacing: 0.08em;
+          letter-spacing: 0.25em;
           color: var(--muted);
           background: var(--bg);
-          border-radius: 12px;
+          border-radius: 2px;
           border: 1px solid var(--line);
           cursor: not-allowed;
           display: flex;
@@ -671,10 +627,10 @@ function StudentDashboard() {
         /* Certificates */
         .cert-glass-card {
           min-width: 280px;
-          background: var(--surface);
-          backdrop-filter: blur(10px);
+          background: var(--card-gradient);
           border: 1px solid var(--line);
-          border-radius: 20px;
+          border-radius: 2px;
+          box-shadow: var(--card-inset);
           padding: 24px;
           display: flex;
           flex-direction: column;
@@ -690,19 +646,19 @@ function StudentDashboard() {
           pointer-events: none;
         }
         .cert-glass-card:hover {
-          border-color: var(--gold);
-          box-shadow: none;
+          border-color: var(--silver-light);
+          box-shadow: var(--card-inset);
         }
         .cert-icon-wrapper {
           width: 40px;
           height: 40px;
-          border-radius: 50%;
+          border-radius: 2px;
           background: var(--surface-2);
-          border: 1px solid var(--gold);
+          border: 1px solid var(--silver);
           display: flex;
           align-items: center;
           justify-content: center;
-          color: var(--gold);
+          color: var(--silver);
           margin-bottom: 16px;
         }
         .cert-title {
@@ -713,7 +669,7 @@ function StudentDashboard() {
           margin-bottom: 4px;
         }
         .cert-subtitle {
-          font-size: 11px;
+          font-size: 12px;
           color: var(--text);
         }
         .cert-footer {
@@ -733,47 +689,37 @@ function StudentDashboard() {
         .cert-download-btn {
           width: 36px;
           height: 36px;
-          border-radius: 10px;
+          border-radius: 2px;
           background: var(--bg);
           display: flex;
           align-items: center;
           justify-content: center;
-          color: var(--text);
-          transition: background-color 500ms ease, color 500ms ease, border-color 500ms ease;
+          color: var(--silver);
+          transition: background 500ms ease, color 500ms ease, border-color 500ms ease;
           border: 1px solid var(--line);
         }
         .cert-download-btn:hover {
-          background: var(--gold);
+          background: var(--silver-gradient);
           color: var(--bg);
-          border-color: var(--gold);
-          transform: translateY(-2px) scale(1.06);
-          box-shadow: var(--btn-glow);
-        }
-        .cert-download-btn:active {
-          transform: scale(0.94);
+          border-color: var(--silver-light);
         }
         .cert-remove-btn {
           width: 36px;
           height: 36px;
-          border-radius: 10px;
+          border-radius: 2px;
           background: var(--bg);
           display: flex;
           align-items: center;
           justify-content: center;
-          color: var(--text);
-          transition: all 240ms cubic-bezier(0.22, 1, 0.36, 1);
+          color: var(--steel);
+          transition: background 500ms ease, color 500ms ease, border-color 500ms ease;
           border: 1px solid var(--line);
           cursor: pointer;
         }
         .cert-remove-btn:hover:not(:disabled) {
-          background: var(--danger);
-          color: var(--bg);
-          border-color: var(--danger);
-          transform: translateY(-2px) scale(1.06);
-          box-shadow: var(--shadow-danger);
-        }
-        .cert-remove-btn:active:not(:disabled) {
-          transform: scale(0.94);
+          background: var(--surface-2);
+          color: var(--silver-light);
+          border-color: var(--silver-light);
         }
         .cert-remove-btn:disabled {
           opacity: 0.5;
@@ -794,7 +740,7 @@ function StudentDashboard() {
         .app-avatar {
           width: 44px;
           height: 44px;
-          border-radius: 12px;
+          border-radius: 2px;
           background: var(--bg);
           border: 1px solid var(--line);
           display: flex;
@@ -806,15 +752,15 @@ function StudentDashboard() {
         }
         .status-pill {
           padding: 6px 14px;
-          border-radius: 20px;
+          border-radius: 2px;
           font-family: var(--font-label);
-          font-size: 11px;
-          font-weight: 500;
-          letter-spacing: 0.08em;
+          font-size: 12px;
+          font-weight: 300;
+          letter-spacing: 0.25em;
           text-transform: uppercase;
         }
-        .status-success { background: var(--success-soft); color: var(--success); border: 1px solid var(--success); }
-        .status-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger); }
+        .status-success { background: var(--silver-soft); color: var(--silver-light); border: 1px solid var(--silver); }
+        .status-danger { background: var(--surface-2); color: var(--steel); border: 1px solid var(--slate); }
         .status-pending { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
       `}</style>
             </div>

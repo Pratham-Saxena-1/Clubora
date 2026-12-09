@@ -132,7 +132,7 @@ function StudentDiscover() {
 
       {loading ? (
         <div style={{ display: 'flex', justifyContent: 'center', padding: '48px' }}>
-          <LatticeLoader status="working" label="Loading events" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={14} step={90} idleOpacity={0.15} showTimer color="var(--gold)" />
+          <LatticeLoader status="working" label="Loading events" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={14} step={90} idleOpacity={0.15} showTimer color="var(--silver)" />
         </div>
       ) : (
           <div className="host-dashboard__events-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 290px), 1fr))' }}>
@@ -140,7 +140,7 @@ function StudentDiscover() {
               filteredEvents.map((event) => (
                 <div key={event._id} className="host-event-card" style={{ display: 'flex', flexDirection: 'column' }}>
                   <div style={{ padding: '16px', display: 'flex', alignItems: 'center', gap: '12px', borderBottom: '1px solid var(--border)' }}>
-                    <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'var(--bg-tertiary)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)' }}>
+                    <div style={{ width: '32px', height: '32px', borderRadius: '2px', background: 'var(--bg-tertiary)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)' }}>
                       {event.clubId?.name?.substring(0, 2).toUpperCase() || 'EV'}
                     </div>
                     <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)' }}>
@@ -201,15 +201,15 @@ function StudentDiscover() {
               <div className="host-modal" style={{ maxWidth: '560px', padding: 0, overflow: 'hidden', maxHeight: '90vh', display: 'flex', flexDirection: 'column' }} onClick={e => e.stopPropagation()}>
                 {/* Modal Header Surface */}
                 <div style={{ height: '140px', flexShrink: 0, background: 'var(--surface-gradient)', borderBottom: '1px solid var(--line)', position: 'relative', padding: '24px', display: 'flex', alignItems: 'flex-end' }}>
-                  <button onClick={() => { setSelectedEvent(null); setIsRegistering(false); }} style={{ position: 'absolute', top: '16px', right: '16px', width: '32px', height: '32px', borderRadius: '50%', background: 'var(--surface-2)', border: '1px solid var(--line)', color: 'var(--heading)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <button onClick={() => { setSelectedEvent(null); setIsRegistering(false); }} style={{ position: 'absolute', top: '16px', right: '16px', width: '32px', height: '32px', borderRadius: '2px', background: 'var(--surface-2)', border: '1px solid var(--line)', color: 'var(--heading)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <X size={18} />
                   </button>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                    <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'var(--surface-2)', border: '1px solid var(--gold)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-heading)', fontSize: '18px', fontWeight: 500, color: 'var(--gold)' }}>
+                    <div style={{ width: '48px', height: '48px', borderRadius: '2px', background: 'var(--surface-2)', border: '1px solid var(--silver)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-heading)', fontSize: '18px', fontWeight: 500, color: 'var(--silver)' }}>
                       {selectedEvent.clubId?.name?.substring(0, 2).toUpperCase() || 'EV'}
                     </div>
                     <div>
-                      <span style={{ fontFamily: 'var(--font-label)', fontSize: '10.5px', fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--gold)', background: 'var(--bg)', border: '1px solid var(--line)', padding: '2px 8px', borderRadius: '12px' }}>
+                      <span style={{ fontFamily: 'var(--font-label)', fontSize: '12px', fontWeight: 500, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'var(--silver)', background: 'var(--bg)', border: '1px solid var(--line)', padding: '2px 8px', borderRadius: '2px' }}>
                         {selectedEvent.clubId?.name || 'Category'}
                       </span>
                       <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.35rem', fontWeight: 600, color: 'var(--heading)', marginTop: '4px' }}>{selectedEvent.title}</h2>

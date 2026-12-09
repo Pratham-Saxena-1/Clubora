@@ -275,7 +275,7 @@ export default function HostScanner() {
                       step={90}
                       idleOpacity={0.15}
                       showTimer
-                      color="var(--gold)"
+                      color="var(--silver)"
                     />
                   </div>
                 )}
@@ -319,7 +319,7 @@ export default function HostScanner() {
                     {scanResult.student && (
                       <div style={{ background: 'var(--bg-tertiary)', borderRadius: 'var(--radius-md)', padding: '16px', marginTop: '12px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                          <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'var(--surface)', border: '1px solid var(--gold)', color: 'var(--gold)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: '20px' }}>
+                          <div style={{ width: '48px', height: '48px', borderRadius: '2px', background: 'var(--surface)', border: '1px solid var(--silver)', color: 'var(--silver)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: '20px' }}>
                             {scanResult.student.name ? scanResult.student.name[0].toUpperCase() : 'S'}
                           </div>
                           <div>

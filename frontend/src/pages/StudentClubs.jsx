@@ -82,16 +82,16 @@ function StudentClubs() {
             {/* Left Column */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '32px', minWidth: 0 }}>
                 {/* Team Hierarchy */}
-                  <section className="student-clubs__hierarchy-card" style={{ background: 'var(--bg-secondary)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--line)', boxShadow: 'none' }}>
+                  <section className="student-clubs__hierarchy-card" style={{ background: 'var(--card-gradient)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--line)', boxShadow: 'var(--card-inset)' }}>
                     <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '24px', letterSpacing: '-0.5px' }}>Club Team Hierarchy</h2>
                     <div className="hierarchy-tree">
                       <div className="hierarchy-levels" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', overflowX: 'auto', paddingBottom: '16px' }}>
                         <div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
                           <div className="hierarchy-tree__content" onClick={() => setMemberDetails({ _id: selectedClub.hostId?._id, name: selectedClub.hostId?.name || 'President', role: 'President', isHost: true, photo: selectedClub.hostId?.profilePic ? `${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'}${selectedClub.hostId.profilePic}` : null })} style={{ display: 'flex', alignItems: 'center', gap: '12px', textAlign: 'left', minWidth: '180px', cursor: 'pointer' }}>
                             {selectedClub.hostId?.profilePic ? (
-                              <img src={`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'}${selectedClub.hostId.profilePic}`} alt="President" style={{ width: '40px', height: '40px', borderRadius: '50%', objectFit: 'cover' }} />
+                              <img src={`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'}${selectedClub.hostId.profilePic}`} alt="President" style={{ width: '40px', height: '40px', borderRadius: '2px', objectFit: 'cover' }} />
                             ) : (
-                              <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--primary)', color: 'var(--primary-text)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
+                              <div style={{ width: '40px', height: '40px', borderRadius: '2px', background: 'var(--primary)', color: 'var(--primary-text)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
                                 {(selectedClub.hostId?.name || 'P')[0].toUpperCase()}
                               </div>
                             )}
@@ -117,9 +117,9 @@ function StudentClubs() {
                                   )}
                                   <div className="hierarchy-tree__content" style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '10px', textAlign: 'left', width: '100%', cursor: 'pointer' }} onClick={() => setMemberDetails({ ...member, photo: member.photoUrl ? `${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'}${member.photoUrl}` : null })}>
                                     {member.photoUrl ? (
-                                      <img src={`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'}${member.photoUrl}`} alt={member.name} style={{ width: '32px', height: '32px', borderRadius: '50%', objectFit: 'cover' }} />
+                                      <img src={`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'}${member.photoUrl}`} alt={member.name} style={{ width: '32px', height: '32px', borderRadius: '2px', objectFit: 'cover' }} />
                                     ) : (
-                                      <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'var(--bg-tertiary)', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', flexShrink: 0 }}>
+                                      <div style={{ width: '32px', height: '32px', borderRadius: '2px', background: 'var(--bg-tertiary)', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', flexShrink: 0 }}>
                                         {member.name[0].toUpperCase()}
                                       </div>
                                     )}
@@ -138,7 +138,7 @@ function StudentClubs() {
                   </section>
 
                   {/* Past Events Showcase */}
-                  <section style={{ background: 'var(--bg-secondary)', padding: '40px', borderRadius: 'var(--radius-lg)', border: '1px solid var(--line)', boxShadow: 'none' }}>
+                  <section style={{ background: 'var(--card-gradient)', padding: '40px', borderRadius: 'var(--radius-lg)', border: '1px solid var(--line)', boxShadow: 'var(--card-inset)' }}>
                     <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '24px', letterSpacing: '-0.5px' }}>Past Events Showcase</h2>
                     {pastEvents.length > 0 ? (
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 'var(--space-md)' }}>
@@ -177,20 +177,20 @@ function StudentClubs() {
               {/* Right Column */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
                 {/* About Us & Mission */}
-                <section style={{ background: 'var(--bg-secondary)', padding: '40px', borderRadius: 'var(--radius-lg)', border: '1px solid var(--line)', boxShadow: 'none' }}>
+                <section style={{ background: 'var(--card-gradient)', padding: '40px', borderRadius: 'var(--radius-lg)', border: '1px solid var(--line)', boxShadow: 'var(--card-inset)' }}>
                   <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '24px', letterSpacing: '-0.5px' }}>About {selectedClub.name}</h2>
                   <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: '40px' }}>
                     {selectedClub.description || 'No description available for this club.'}
                   </p>
                   {selectedClub.categories && selectedClub.categories.length > 0 && (
-                    <span style={{ fontSize: '12px', fontWeight: 700, padding: '6px 12px', borderRadius: '20px', background: 'var(--surface-2)', color: 'var(--text-tertiary)' }}>
+                    <span style={{ fontSize: '12px', fontWeight: 700, padding: '6px 12px', borderRadius: '2px', background: 'var(--surface-2)', color: 'var(--text-tertiary)' }}>
                       {selectedClub.categories[0]}
                     </span>
                   )}
                 </section>
 
                 {/* Connect Contacts */}
-                <section style={{ background: 'var(--bg-secondary)', padding: '40px', borderRadius: 'var(--radius-lg)', border: '1px solid var(--line)', boxShadow: 'none' }}>
+                <section style={{ background: 'var(--card-gradient)', padding: '40px', borderRadius: 'var(--radius-lg)', border: '1px solid var(--line)', boxShadow: 'var(--card-inset)' }}>
                   <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '24px', letterSpacing: '-0.5px' }}>Connect Contacts</h2>
                   <div style={{ display: 'flex', gap: '16px' }}>
                     {(selectedClub.hostId?.settings?.presidentEmail || selectedClub.hostId?.email || selectedClub.name) && (
@@ -231,12 +231,12 @@ function StudentClubs() {
                         <img src={`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'}${galleryEvent.images[expandedPhotoIndex]}`} alt="Expanded view" className="arc-gallery-expanded-img" style={{ maxHeight: '80vh', maxWidth: '100%', display: 'block', objectFit: 'contain' }} />
 
                         {/* Left Arrow */}
-                        <button className="arc-gallery-nav-btn" onClick={(e) => { e.stopPropagation(); setExpandedPhotoIndex(prev => prev > 0 ? prev - 1 : galleryEvent.images.length - 1); }} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', background: 'var(--surface)', border: '1px solid var(--line)', color: 'var(--heading)', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', cursor: 'pointer', zIndex: 20 }}>
+                        <button className="arc-gallery-nav-btn" onClick={(e) => { e.stopPropagation(); setExpandedPhotoIndex(prev => prev > 0 ? prev - 1 : galleryEvent.images.length - 1); }} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', background: 'var(--surface)', border: '1px solid var(--line)', color: 'var(--heading)', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '2px', cursor: 'pointer', zIndex: 20 }}>
                           <ChevronLeft size={16} strokeWidth={2.5} />
                         </button>
 
                         {/* Right Arrow */}
-                        <button className="arc-gallery-nav-btn" onClick={(e) => { e.stopPropagation(); setExpandedPhotoIndex(prev => prev < galleryEvent.images.length - 1 ? prev + 1 : 0); }} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'var(--surface)', border: '1px solid var(--line)', color: 'var(--heading)', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', cursor: 'pointer', zIndex: 20 }}>
+                        <button className="arc-gallery-nav-btn" onClick={(e) => { e.stopPropagation(); setExpandedPhotoIndex(prev => prev < galleryEvent.images.length - 1 ? prev + 1 : 0); }} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'var(--surface)', border: '1px solid var(--line)', color: 'var(--heading)', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '2px', cursor: 'pointer', zIndex: 20 }}>
                           <ChevronRight size={16} strokeWidth={2.5} />
                         </button>
 
@@ -304,7 +304,7 @@ function StudentClubs() {
                   <h3 className="host-club-profile__member-name" style={{ textAlign: 'center', fontSize: 'var(--font-lg)' }}>{memberDetails.name}</h3>
                   <span className="host-club-profile__role-tag" style={{ display: 'block', width: 'fit-content', margin: '0 auto var(--space-lg)' }}>{memberDetails.role}</span>
 
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', background: 'var(--bg-tertiary)', padding: '16px', borderRadius: '12px', marginTop: '16px', border: '1px solid var(--border)' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', background: 'var(--bg-tertiary)', padding: '16px', borderRadius: '2px', marginTop: '16px', border: '1px solid var(--border)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--text-secondary)', fontSize: '14px' }}>
                       <Mail size={16} />
                       <span>{memberDetails.email ? memberDetails.email : (memberDetails.isHost ? (selectedClub.hostId?.name ? `${selectedClub.hostId.name.split(' ')[0].toLowerCase()}@clubora.com` : 'president@clubora.com') : `${memberDetails.name.split(' ')[0].toLowerCase()}.${memberDetails.name.split(' ')[1] ? memberDetails.name.split(' ')[1].charAt(0).toLowerCase() : ''}@eventx.edu`)}</span>
@@ -340,17 +340,17 @@ function StudentClubs() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 style={{
                   width: '100%', padding: '16px 20px 16px 56px', background: 'var(--surface)',
-                  border: '1px solid var(--line)', borderRadius: '30px', color: 'var(--text-primary)',
+                  border: '1px solid var(--line)', borderRadius: '2px', color: 'var(--text-primary)',
                   fontSize: '15px', outline: 'none', backdropFilter: 'blur(10px)', transition: 'all 0.3s'
                 }}
-                onFocus={e => { e.target.style.borderColor = 'var(--gold)'; e.target.style.boxShadow = 'none'; e.target.style.background = 'var(--surface-2)'; }}
+                onFocus={e => { e.target.style.borderColor = 'var(--silver)'; e.target.style.boxShadow = 'none'; e.target.style.background = 'var(--surface-2)'; }}
                 onBlur={e => { e.target.style.borderColor = 'var(--line)'; e.target.style.boxShadow = 'none'; e.target.style.background = 'var(--line)'; }}
               />
             </div>
 
             {loading ? (
               <div style={{ display: 'flex', justifyContent: 'center', padding: '48px' }}>
-                <LatticeLoader status="working" label="Loading clubs" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={14} step={90} idleOpacity={0.15} showTimer color="var(--gold)" />
+                <LatticeLoader status="working" label="Loading clubs" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={14} step={90} idleOpacity={0.15} showTimer color="var(--silver)" />
               </div>
             ) : filteredClubs.length === 0 ? (
               <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-secondary)' }}>No clubs found.</div>
@@ -432,34 +432,32 @@ function StudentClubs() {
           display: flex;
           flex-direction: column;
           cursor: pointer;
-          background: var(--surface);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
+          background: var(--card-gradient);
           border: 1px solid var(--line);
-          border-radius: 20px;
+          border-radius: 2px;
           overflow: hidden;
-          box-shadow: none;
+          box-shadow: var(--card-inset);
         }
         
         .club-glass-card:hover {
           background: var(--surface-2);
-          border-color: var(--gold);
+          border-color: var(--silver);
           box-shadow: none;
         }
 
         .club-avatar-glow {
           width: 56px;
           height: 56px;
-          border-radius: 16px;
+          border-radius: 2px;
           background: var(--surface-2);
-          border: 1px solid var(--gold);
+          border: 1px solid var(--silver);
           display: flex;
           align-items: center;
           justify-content: center;
           font-family: var(--font-heading);
           font-size: 1.4rem;
           font-weight: 500;
-          color: var(--gold);
+          color: var(--silver);
           box-shadow: none;
         }
 
@@ -468,22 +466,22 @@ function StudentClubs() {
           font-size: 10px;
           font-weight: 500;
           padding: 4px 10px;
-          border-radius: 12px;
+          border-radius: 2px;
           background: var(--bg);
-          color: var(--gold);
+          color: var(--silver);
           border: 1px solid var(--line);
           text-transform: uppercase;
-          letter-spacing: 0.08em;
+          letter-spacing: 0.25em;
           display: inline-block;
         }
 
         .club-view-btn {
           font-family: var(--font-label);
-          font-size: 10.5px;
-          font-weight: 500;
+          font-size: 12px;
+          font-weight: 300;
           text-transform: uppercase;
-          letter-spacing: 0.08em;
-          color: var(--gold);
+          letter-spacing: 0.25em;
+          color: var(--silver);
           display: flex;
           align-items: center;
           gap: 6px;
