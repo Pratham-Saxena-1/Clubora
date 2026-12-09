@@ -68,7 +68,7 @@ function HostSupport() {
           subtitle="Manage student inquiries, resolve issues, and provide timely assistance."
           action={
             <div className="host-support__total-badge" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ width: '8px', height: '8px', background: 'var(--success)', borderRadius: '50%', display: 'inline-block' }}></span>
+              <span style={{ width: '8px', height: '8px', background: 'var(--success)', borderRadius: '2px', display: 'inline-block' }}></span>
               {tickets.filter(t => t.status === 'Open').length} Open Tickets
             </div>
           }
@@ -87,15 +87,15 @@ function HostSupport() {
                           padding: '6px 12px',
                           borderRadius: 'var(--radius-full)',
                           fontFamily: 'var(--font-label)',
-                          fontSize: '10.5px',
+                          fontSize: '12px',
                           fontWeight: 500,
                           textTransform: 'uppercase',
-                          letterSpacing: '0.08em',
+                          letterSpacing: '0.25em',
                           whiteSpace: 'nowrap',
-                          border: activeCategory === cat ? '1px solid var(--gold)' : '1px solid var(--line)',
+                          border: activeCategory === cat ? '1px solid var(--silver)' : '1px solid var(--line)',
                           cursor: 'pointer',
                           transition: 'all var(--transition-fast)',
-                          background: activeCategory === cat ? 'var(--gold)' : 'var(--bg-hover)',
+                          background: activeCategory === cat ? 'var(--silver)' : 'var(--bg-hover)',
                           color: activeCategory === cat ? 'var(--bg)' : 'var(--text-secondary)'
                         }}
                         onClick={() => {
@@ -128,7 +128,7 @@ function HostSupport() {
                       >
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '4px' }}>
                           <h4 style={{ fontSize: 'var(--font-sm)', fontWeight: 600, color: 'var(--text-primary)', margin: 0 }}>{ticket.subject}</h4>
-                          {ticket.status === 'Open' && <span style={{ width: '8px', height: '8px', background: 'var(--primary)', borderRadius: '50%', flexShrink: 0, marginTop: '4px' }}></span>}
+                          {ticket.status === 'Open' && <span style={{ width: '8px', height: '8px', background: 'var(--primary)', borderRadius: '2px', flexShrink: 0, marginTop: '4px' }}></span>}
                         </div>
                         <div style={{ fontSize: 'var(--font-xs)', color: 'var(--text-tertiary)', marginBottom: '8px' }}>
                           {ticket.userId?.name || 'Unknown'} · {new Date(ticket.createdAt).toLocaleDateString()}
@@ -181,7 +181,7 @@ function HostSupport() {
                             </span>
                             <div style={{
                               padding: '12px 16px',
-                              borderRadius: '16px',
+                              borderRadius: '2px',
                               background: 'var(--bg-tertiary)',
                               border: '1px solid var(--line)',
                               color: 'var(--text-primary)',
@@ -206,7 +206,7 @@ function HostSupport() {
                             </span>
                             <div style={{
                               padding: '12px 16px',
-                              borderRadius: '16px',
+                              borderRadius: '2px',
                               background: msg.role === 'host' ? 'var(--surface-2)' : 'var(--bg-tertiary)',
                               border: '1px solid var(--line)',
                               color: msg.role === 'host' ? 'var(--heading)' : 'var(--text-primary)',
@@ -232,7 +232,7 @@ function HostSupport() {
                               onFocus={e => e.target.style.borderColor = 'var(--primary)'}
                               onBlur={e => e.target.style.borderColor = 'var(--border)'}
                             />
-                            <button type="submit" style={{ position: 'absolute', right: '8px', top: '50%', transform: 'translateY(-50%)', background: 'var(--btn-primary-bg)', color: 'var(--gold)', border: '1px solid var(--gold)', borderRadius: '50%', width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'all 260ms cubic-bezier(0.22, 1, 0.36, 1)' }} onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-50%) scale(1.08)'; e.currentTarget.style.background = 'var(--gold)'; e.currentTarget.style.color = 'var(--bg)'; e.currentTarget.style.boxShadow = 'var(--btn-glow)'; }} onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(-50%) scale(1)'; e.currentTarget.style.background = 'var(--btn-primary-bg)'; e.currentTarget.style.color = 'var(--gold)'; e.currentTarget.style.boxShadow = 'none'; }}>
+                            <button type="submit" style={{ position: 'absolute', right: '8px', top: '50%', transform: 'translateY(-50%)', background: 'transparent', color: 'var(--silver)', border: '1px solid var(--silver)', borderRadius: '2px', width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'background 500ms ease, color 500ms ease' }} onMouseEnter={e => { e.currentTarget.style.background = 'var(--silver-gradient)'; e.currentTarget.style.color = 'var(--bg)'; }} onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'var(--silver)'; }}>
                               <Send size={16} style={{ marginLeft: '-2px' }} />
                             </button>
                           </form>
@@ -245,7 +245,7 @@ function HostSupport() {
                     </>
                   ) : (
                     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--text-tertiary)', padding: 'var(--space-2xl)' }}>
-                      <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: 'var(--bg-tertiary)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 'var(--space-lg)' }}>
+                      <div style={{ width: '80px', height: '80px', borderRadius: '2px', background: 'var(--bg-tertiary)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 'var(--space-lg)' }}>
                         <MessageCircle size={40} strokeWidth={1} style={{ opacity: 0.5 }} />
                       </div>
                       <h3 style={{ fontSize: 'var(--font-base)', color: 'var(--text-secondary)', marginBottom: '8px' }}>No Ticket Selected</h3>
@@ -261,7 +261,7 @@ function HostSupport() {
                   </div>
                   {activeTicket ? (
                     <div style={{ padding: 'var(--space-xl) var(--space-lg)', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                      <div style={{ width: '80px', height: '80px', borderRadius: 'var(--radius-full)', background: 'var(--surface-2)', border: '1px solid var(--gold)', color: 'var(--gold)', fontFamily: 'var(--font-heading)', fontSize: 'var(--font-2xl)', fontWeight: 500, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 'var(--space-md)', boxShadow: 'none', overflow: 'hidden' }}>
+                      <div style={{ width: '80px', height: '80px', borderRadius: 'var(--radius-full)', background: 'var(--surface-2)', border: '1px solid var(--silver)', color: 'var(--silver)', fontFamily: 'var(--font-heading)', fontSize: 'var(--font-2xl)', fontWeight: 500, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 'var(--space-md)', boxShadow: 'none', overflow: 'hidden' }}>
                         {activeTicket.userId?.profilePic ? (
                           <img src={`http://localhost:5000${activeTicket.userId.profilePic}`} alt="Profile" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                         ) : (

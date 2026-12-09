@@ -65,7 +65,7 @@ export default function VerifyCertificate() {
           step={90}
           idleOpacity={0.15}
           showTimer
-          color="var(--gold)"
+          color="var(--silver)"
         />
       </div>
     );
@@ -74,7 +74,7 @@ export default function VerifyCertificate() {
   if (error || !certData) {
     return (
       <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg-primary)', padding: '20px' }}>
-        <div style={{ maxWidth: '480px', width: '100%', background: 'var(--bg-secondary)', borderRadius: 'var(--radius-lg)', padding: '40px', textAlign: 'center', border: '1px solid var(--border)' }}>
+        <div style={{ maxWidth: '480px', width: '100%', background: 'var(--card-gradient)', borderRadius: 'var(--radius-lg)', padding: '40px', textAlign: 'center', border: '1px solid var(--line)', boxShadow: 'var(--card-inset)' }}>
           <AlertCircle size={52} style={{ color: 'var(--danger)', margin: '0 auto 16px' }} />
           <h2 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '8px' }}>Unverified Credential</h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.6, marginBottom: '24px' }}>
@@ -98,24 +98,24 @@ export default function VerifyCertificate() {
       {/* Top Navbar */}
         <header style={{ width: '100%', maxWidth: '780px', display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
           <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}>
-            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'var(--surface)', border: '1px solid var(--gold)', color: 'var(--gold)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-heading)', fontWeight: 600, boxShadow: 'none' }}>C</div>
+            <div style={{ width: '32px', height: '32px', borderRadius: '2px', background: 'var(--surface)', border: '1px solid var(--silver)', color: 'var(--silver)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-heading)', fontWeight: 600, boxShadow: 'none' }}>C</div>
             <span style={{ fontWeight: 800, fontSize: '18px', color: 'var(--text-primary)', letterSpacing: '1px' }}>CLUBORA</span>
           </Link>
-          <span style={{ fontSize: '10.5px', background: 'var(--success-soft)', color: 'var(--success)', border: '1px solid var(--success)', padding: '4px 12px', borderRadius: '16px', fontFamily: 'var(--font-label)', fontWeight: 500, textTransform: 'uppercase', letterSpacing: '0.08em', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+          <span style={{ fontSize: '12px', background: 'var(--success-soft)', color: 'var(--success)', border: '1px solid var(--success)', padding: '4px 12px', borderRadius: '2px', fontFamily: 'var(--font-label)', fontWeight: 300, textTransform: 'uppercase', letterSpacing: '0.25em', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
             <ShieldCheck size={14} /> Cryptographically Verified
           </span>
         </header>
 
         {/* Main Verification Card */}
-        <main style={{ width: '100%', maxWidth: '780px', background: 'var(--bg-secondary)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border)', overflow: 'hidden', boxShadow: 'none' }}>
+        <main style={{ width: '100%', maxWidth: '780px', background: 'var(--card-gradient)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--line)', overflow: 'hidden', boxShadow: 'var(--card-inset)' }}>
 
           {/* Verified Banner */}
-            <div style={{ background: 'var(--surface-gradient)', padding: 'clamp(20px, 4vw, 28px) clamp(20px, 4vw, 32px)', borderBottom: '1px solid var(--border)', display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ background: 'var(--surface)', padding: 'clamp(20px, 4vw, 28px) clamp(20px, 4vw, 32px)', borderBottom: '1px solid var(--border)', display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', justifyContent: 'space-between' }}>
               <div>
-                <span style={{ fontFamily: 'var(--font-label)', fontSize: '10.5px', fontWeight: 500, color: 'var(--gold)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Official Credential Verification</span>
-                <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(22px, 4vw, 28px)', fontWeight: 600, lineHeight: 1.15, letterSpacing: '-0.025em', margin: '6px 0 0 0', color: 'var(--heading)' }}>Verified <em>Achievement</em></h1>
+                <span style={{ fontFamily: 'var(--font-label)', fontSize: '12px', fontWeight: 300, color: 'var(--silver)', textTransform: 'uppercase', letterSpacing: '0.25em' }}>Official Credential Verification</span>
+                <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(28px, 5vw, 36px)', fontWeight: 500, lineHeight: 1.1, letterSpacing: '-0.01em', margin: '6px 0 0 0', color: 'var(--heading)' }}>Verified <em>Achievement</em></h1>
               </div>
-                <div style={{ width: '52px', height: '52px', borderRadius: '50%', background: 'var(--surface)', border: '1px solid var(--gold)', color: 'var(--gold)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: 'none' }}>
+                <div style={{ width: '52px', height: '52px', borderRadius: '2px', background: 'var(--surface)', border: '1px solid var(--silver)', color: 'var(--silver)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: 'none' }}>
                   <Award size={28} />
                 </div>
               </div>
