@@ -169,220 +169,220 @@ function StudentDashboard() {
       />
 
       {/* Stats Row */}
-        <div className="student-dashboard__stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))', gap: '16px', marginBottom: '32px' }}>
+      <div className="student-dashboard__stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))', gap: '16px', marginBottom: '32px' }}>
 
-          {/* Stat 1 */}
-          <div className="glass-card stat-card hover-lift" style={{ ...stagger(1) }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
-              <span style={{ fontSize: '9px', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '1px' }}>Registered Events</span>
-              <div className="stat-icon-wrapper primary-glow">
-                <CalendarCheck size={14} strokeWidth={2.5} />
-              </div>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px' }}>
-              <span className="text-gradient" style={{ fontSize: '1.8rem', fontWeight: 800, lineHeight: 1 }}>{String(registrations.length).padStart(2, '0')}</span>
+        {/* Stat 1 */}
+        <div className="glass-card stat-card hover-lift" style={{ ...stagger(1) }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
+            <span style={{ fontSize: '9px', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '1px' }}>Registered Events</span>
+            <div className="stat-icon-wrapper primary-glow">
+              <CalendarCheck size={14} strokeWidth={2.5} />
             </div>
           </div>
-
-          {/* Stat 2 */}
-          <div className="glass-card stat-card hover-lift" style={{ ...stagger(2) }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
-              <span style={{ fontSize: '9px', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '1px' }}>Events Attended</span>
-              <div className="stat-icon-wrapper primary-glow">
-                <UserCheck size={14} strokeWidth={2.5} />
-              </div>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px' }}>
-              <span className="text-gradient" style={{ fontSize: '1.8rem', fontWeight: 800, lineHeight: 1 }}>{String(attendedEventsCount).padStart(2, '0')}</span>
-            </div>
-          </div>
-
-          {/* Stat 3 */}
-          <div className="glass-card stat-card hover-lift" style={{ ...stagger(3) }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
-              <span style={{ fontSize: '9px', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '1px' }}>Certificates</span>
-              <div className="stat-icon-wrapper primary-glow">
-                <Award size={14} strokeWidth={2.5} />
-              </div>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px' }}>
-              <span className="text-gradient" style={{ fontSize: '1.8rem', fontWeight: 800, lineHeight: 1 }}>{String(certificatesCount).padStart(2, '0')}</span>
-              <span className="badge-glass badge-gold" style={{ marginBottom: '4px', fontSize: '9px', padding: '3px 6px' }}>Claimed</span>
-            </div>
-          </div>
-
-          {/* Stat 4 */}
-          <div className="glass-card stat-card hover-lift" style={{ ...stagger(4) }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
-              <span style={{ fontSize: '9px', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '1px' }}>Applications</span>
-              <div className="stat-icon-wrapper primary-glow">
-                <Send size={14} strokeWidth={2.5} />
-              </div>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px' }}>
-              <span className="text-gradient" style={{ fontSize: '1.8rem', fontWeight: 800, lineHeight: 1 }}>{String(applications.length).padStart(2, '0')}</span>
-              <span className="badge-glass badge-warning" style={{ marginBottom: '4px', fontSize: '9px', padding: '3px 6px' }}>{pendingAppsCount} Pending</span>
-            </div>
+          <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px' }}>
+            <span className="text-gradient" style={{ fontSize: '1.8rem', fontWeight: 800, lineHeight: 1 }}>{String(registrations.length).padStart(2, '0')}</span>
           </div>
         </div>
 
-        {/* Main Grid: 2 Columns */}
-          <div className="student-dashboard__main-grid">
+        {/* Stat 2 */}
+        <div className="glass-card stat-card hover-lift" style={{ ...stagger(2) }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
+            <span style={{ fontSize: '9px', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '1px' }}>Events Attended</span>
+            <div className="stat-icon-wrapper primary-glow">
+              <UserCheck size={14} strokeWidth={2.5} />
+            </div>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px' }}>
+            <span className="text-gradient" style={{ fontSize: '1.8rem', fontWeight: 800, lineHeight: 1 }}>{String(attendedEventsCount).padStart(2, '0')}</span>
+          </div>
+        </div>
 
-            {/* Left Column: Upcoming Events & Certificates */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '32px', minWidth: 0 }}>
+        {/* Stat 3 */}
+        <div className="glass-card stat-card hover-lift" style={{ ...stagger(3) }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
+            <span style={{ fontSize: '9px', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '1px' }}>Certificates</span>
+            <div className="stat-icon-wrapper primary-glow">
+              <Award size={14} strokeWidth={2.5} />
+            </div>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px' }}>
+            <span className="text-gradient" style={{ fontSize: '1.8rem', fontWeight: 800, lineHeight: 1 }}>{String(certificatesCount).padStart(2, '0')}</span>
+            <span className="badge-glass badge-gold" style={{ marginBottom: '4px', fontSize: '9px', padding: '3px 6px' }}>Claimed</span>
+          </div>
+        </div>
 
-                {/* Upcoming Events Section */}
-                <section style={{ ...stagger(5) }}>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', marginBottom: '20px' }}>
-                      <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>Upcoming Registered Events</h2>
-                      <button onClick={handleViewAllEvents} className="btn-text-glow">
-                        Browse More Events <ArrowRight size={14} />
-                      </button>
+        {/* Stat 4 */}
+        <div className="glass-card stat-card hover-lift" style={{ ...stagger(4) }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
+            <span style={{ fontSize: '9px', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '1px' }}>Applications</span>
+            <div className="stat-icon-wrapper primary-glow">
+              <Send size={14} strokeWidth={2.5} />
+            </div>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px' }}>
+            <span className="text-gradient" style={{ fontSize: '1.8rem', fontWeight: 800, lineHeight: 1 }}>{String(applications.length).padStart(2, '0')}</span>
+            <span className="badge-glass badge-warning" style={{ marginBottom: '4px', fontSize: '9px', padding: '3px 6px' }}>{pendingAppsCount} Pending</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Grid: 2 Columns */}
+      <div className="student-dashboard__main-grid">
+
+        {/* Left Column: Upcoming Events & Certificates */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '32px', minWidth: 0 }}>
+
+          {/* Upcoming Events Section */}
+          <section style={{ ...stagger(5) }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', marginBottom: '20px' }}>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>Upcoming Registered Events</h2>
+              <button onClick={handleViewAllEvents} className="btn-text-glow">
+                Browse More Events <ArrowRight size={14} />
+              </button>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 240px), 1fr))', gap: '20px' }}>
+              {upcomingEvents.length === 0 ? (
+                <div className="empty-state-card glass-card hover-lift" onClick={handleViewAllEvents} style={{ gridColumn: '1 / -1', cursor: 'pointer' }}>
+                  <div className="empty-icon-ring">
+                    <Telescope size={32} style={{ color: 'var(--primary)' }} />
+                  </div>
+                  <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '8px' }}>Your calendar is wide open!</h3>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: '14px', marginBottom: '24px', maxWidth: '400px', margin: '0 auto 24px auto' }}>
+                    You haven't registered for any upcoming events yet. Discover what's happening on campus and join the fun.
+                  </p>
+                  <div className="btn-primary-glow">Discover Events</div>
+                </div>
+              ) : upcomingEvents.slice(0, 4).map((reg) => {
+                const event = reg.eventId;
+                if (!event) return null;
+
+                return (
+                  <div key={reg._id} className="event-glass-card hover-lift">
+                    <div className="event-card-header">
+                      <div className="event-avatar">
+                        {event.title ? event.title.substring(0, 2).toUpperCase() : 'EV'}
+                      </div>
+                      <div className="event-date-pill">
+                        <CalendarCheck size={12} />
+                        {new Date(event.dateTime).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
+                      </div>
                     </div>
-
-                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 240px), 1fr))', gap: '20px' }}>
-                        {upcomingEvents.length === 0 ? (
-                          <div className="empty-state-card glass-card hover-lift" onClick={handleViewAllEvents} style={{ gridColumn: '1 / -1', cursor: 'pointer' }}>
-                            <div className="empty-icon-ring">
-                              <Telescope size={32} style={{ color: 'var(--primary)' }} />
-                            </div>
-                            <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '8px' }}>Your calendar is wide open!</h3>
-                            <p style={{ color: 'var(--text-secondary)', fontSize: '14px', marginBottom: '24px', maxWidth: '400px', margin: '0 auto 24px auto' }}>
-                              You haven't registered for any upcoming events yet. Discover what's happening on campus and join the fun.
-                            </p>
-                            <div className="btn-primary-glow">Discover Events</div>
-                          </div>
-                        ) : upcomingEvents.slice(0, 4).map((reg) => {
-                          const event = reg.eventId;
-                          if (!event) return null;
-
-                          return (
-                            <div key={reg._id} className="event-glass-card hover-lift">
-                              <div className="event-card-header">
-                                <div className="event-avatar">
-                                  {event.title ? event.title.substring(0, 2).toUpperCase() : 'EV'}
-                                </div>
-                                <div className="event-date-pill">
-                                  <CalendarCheck size={12} />
-                                  {new Date(event.dateTime).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
-                                </div>
-                              </div>
-                              <div style={{ flex: 1, marginTop: '20px', marginBottom: '24px' }}>
-                                <h4 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '8px', lineHeight: 1.3 }}>{event.title}</h4>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: 'var(--text-tertiary)' }}>
-                                  <Building2 size={14} />
-                                  <span>{event.clubId?.name || 'Campus Event'}</span>
-                                </div>
-                              </div>
-                              {reg.qrTicket ? (
-                                <a href={reg.qrTicket.startsWith('data:') ? reg.qrTicket : `${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'}${reg.qrTicket}`} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
-                                  <button className="btn-ticket-active">
-                                    <QrCode size={16} /> View QR Ticket
-                                  </button>
-                                </a>
-                              ) : (
-                                <button className="btn-ticket-pending" disabled>
-                                  QR Pending
-                                </button>
-                              )}
-                            </div>
-                          );
-                        })}
+                    <div style={{ flex: 1, marginTop: '20px', marginBottom: '24px' }}>
+                      <h4 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '8px', lineHeight: 1.3 }}>{event.title}</h4>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: 'var(--text-tertiary)' }}>
+                        <Building2 size={14} />
+                        <span>{event.clubId?.name || 'Campus Event'}</span>
                       </div>
-                    </section>
-
-                    {/* Certificates Panel */}
-                    {
-                      earnedCertificates.length > 0 && (
-                        <section style={{ ...stagger(6) }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
-                            <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>Earned Certificates</h2>
-                            <span className="badge-glass badge-gold" style={{ fontSize: '10px' }}>{certificatesCount} Total</span>
-                          </div>
-                          <div style={{ display: 'flex', gap: '16px', overflowX: 'auto', paddingBottom: '12px' }} className="hide-scrollbar">
-                            {earnedCertificates.map(cert => (
-                              <div key={cert._id} className="cert-glass-card hover-lift">
-                                <div className="cert-bg-pattern"></div>
-                                <div style={{ position: 'relative', zIndex: 1 }}>
-                                  <div className="cert-icon-wrapper">
-                                    <Award size={20} />
-                                  </div>
-                                  <h4 className="cert-title">{cert.title}</h4>
-                                  <span className="cert-subtitle">{cert.clubName}</span>
-                                </div>
-                                <div className="cert-footer">
-                                  <span className="cert-date">{new Date(cert.date).toLocaleDateString()}</span>
-                                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                    {cert.certificate && (
-                                      <a href={cert.certificate.startsWith('http') ? cert.certificate : `${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'}${cert.certificate}`} target="_blank" rel="noopener noreferrer" className="cert-download-btn" title="View / Download PDF">
-                                        <Download size={14} />
-                                      </a>
-                                    )}
-                                    <button
-                                      type="button"
-                                      className="cert-remove-btn"
-                                      title="Remove Certificate"
-                                      aria-label={`Remove ${cert.title}`}
-                                      onClick={() => handleRemoveCertificate(cert)}
-                                      disabled={removingCertId === cert._id}
-                                    >
-                                      <Trash2 size={14} />
-                                    </button>
-                                  </div>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </section>
-                      )}
-
+                    </div>
+                    {reg.qrTicket ? (
+                      <a href={reg.qrTicket.startsWith('data:') ? reg.qrTicket : `${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'}${reg.qrTicket}`} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
+                        <button className="btn-ticket-active">
+                          <QrCode size={16} /> View QR Ticket
+                        </button>
+                      </a>
+                    ) : (
+                      <button className="btn-ticket-pending" disabled>
+                        QR Pending
+                      </button>
+                    )}
                   </div>
+                );
+              })}
+            </div>
+          </section>
 
-                  {/* Right Column: Applications */}
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
-
-                    <section style={{ ...stagger(7) }}>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
-                        <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>My Applications</h2>
+          {/* Certificates Panel */}
+          {
+            earnedCertificates.length > 0 && (
+              <section style={{ ...stagger(6) }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
+                  <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>Earned Certificates</h2>
+                  <span className="badge-glass badge-gold" style={{ fontSize: '10px' }}>{certificatesCount} Total</span>
+                </div>
+                <div style={{ display: 'flex', gap: '16px', overflowX: 'auto', paddingBottom: '12px' }} className="hide-scrollbar">
+                  {earnedCertificates.map(cert => (
+                    <div key={cert._id} className="cert-glass-card hover-lift">
+                      <div className="cert-bg-pattern"></div>
+                      <div style={{ position: 'relative', zIndex: 1 }}>
+                        <div className="cert-icon-wrapper">
+                          <Award size={20} />
+                        </div>
+                        <h4 className="cert-title">{cert.title}</h4>
+                        <span className="cert-subtitle">{cert.clubName}</span>
                       </div>
-
-                      {applications.length === 0 ? (
-                        <div className="glass-card" style={{ padding: '40px 24px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                          <Send size={24} style={{ color: 'var(--text-tertiary)', marginBottom: '16px' }} />
-                          <span style={{ color: 'var(--text-secondary)', fontSize: '14px' }}>No pending applications.</span>
+                      <div className="cert-footer">
+                        <span className="cert-date">{new Date(cert.date).toLocaleDateString()}</span>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          {cert.certificate && (
+                            <a href={cert.certificate.startsWith('http') ? cert.certificate : `${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'}${cert.certificate}`} target="_blank" rel="noopener noreferrer" className="cert-download-btn" title="View / Download PDF">
+                              <Download size={14} />
+                            </a>
+                          )}
+                          <button
+                            type="button"
+                            className="cert-remove-btn"
+                            title="Remove Certificate"
+                            aria-label={`Remove ${cert.title}`}
+                            onClick={() => handleRemoveCertificate(cert)}
+                            disabled={removingCertId === cert._id}
+                          >
+                            <Trash2 size={14} />
+                          </button>
                         </div>
-                      ) : (
-                        <div className="glass-card" style={{ padding: '0' }}>
-                          {applications.map((app, idx) => {
-                            const isAccepted = ['Accepted', 'Hired'].includes(app.status);
-                            const isRejected = ['Rejected', 'Declined'].includes(app.status);
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
 
-                            return (
-                              <div key={app._id} className="app-list-item" style={{ borderBottom: idx !== applications.length - 1 ? '1px solid var(--line)' : 'none' }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                                  <div className="app-avatar">
-                                    {app.recruitmentId?.clubId?.name ? app.recruitmentId.clubId.name.substring(0, 2).toUpperCase() : 'CL'}
-                                  </div>
-                                  <div>
-                                    <h4 style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '4px' }}>{app.recruitmentId?.clubId?.name || 'Unknown Club'}</h4>
-                                    <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>{app.recruitmentId?.title || 'Unknown Role'}</span>
-                                  </div>
-                                </div>
-                                <div className={`status-pill ${isAccepted ? 'status-success' : isRejected ? 'status-danger' : 'status-pending'}`}>
-                                  {app.status}
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </section>
+        </div>
 
-                  </div>
+        {/* Right Column: Applications */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+
+          <section style={{ ...stagger(7) }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>My Applications</h2>
+            </div>
+
+            {applications.length === 0 ? (
+              <div className="glass-card" style={{ padding: '40px 24px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                <Send size={24} style={{ color: 'var(--text-tertiary)', marginBottom: '16px' }} />
+                <span style={{ color: 'var(--text-secondary)', fontSize: '14px' }}>No pending applications.</span>
               </div>
+            ) : (
+              <div className="glass-card" style={{ padding: '0' }}>
+                {applications.map((app, idx) => {
+                  const isAccepted = ['Accepted', 'Hired'].includes(app.status);
+                  const isRejected = ['Rejected', 'Declined'].includes(app.status);
 
-              <style>{`
+                  return (
+                    <div key={app._id} className="app-list-item" style={{ borderBottom: idx !== applications.length - 1 ? '1px solid var(--line)' : 'none' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+                        <div className="app-avatar">
+                          {app.recruitmentId?.clubId?.name ? app.recruitmentId.clubId.name.substring(0, 2).toUpperCase() : 'CL'}
+                        </div>
+                        <div>
+                          <h4 style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '4px' }}>{app.recruitmentId?.clubId?.name || 'Unknown Club'}</h4>
+                          <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>{app.recruitmentId?.title || 'Unknown Role'}</span>
+                        </div>
+                      </div>
+                      <div className={`status-pill ${isAccepted ? 'status-success' : isRejected ? 'status-danger' : 'status-pending'}`}>
+                        {app.status}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+
+        </div>
+      </div>
+
+      <style>{`
         /* Global & Animations */
         @keyframes fadeInUp {
           from { opacity: 0; transform: translateY(20px); }
@@ -763,8 +763,8 @@ function StudentDashboard() {
         .status-danger { background: var(--surface-2); color: var(--steel); border: 1px solid var(--slate); }
         .status-pending { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
       `}</style>
-            </div>
-            );
+    </div>
+  );
 }
 
-            export default StudentDashboard;
+export default StudentDashboard;
