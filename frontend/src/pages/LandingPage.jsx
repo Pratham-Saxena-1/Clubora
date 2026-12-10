@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -9,7 +9,6 @@ import {
   Layers,
   MessageSquareHeart,
   QrCode,
-  Star,
   UserCheck,
   Users
 } from 'lucide-react';
@@ -24,26 +23,19 @@ const BRAND_LETTERS = [
   { char: 'A', rot: '-13deg', drift: '-4px' }
 ];
 
-const HERO_LEDGER = [
-  {
-    index: '01',
-    id: 'hierarchy',
-    title: 'Team Hierarchy',
-    detail: 'Structured office bearers & leads'
-  },
-  {
-    index: '02',
-    id: 'events',
-    title: 'Event Ledger',
-    detail: 'Free & paid ticketing flows'
-  },
-  {
-    index: '03',
-    id: 'scanner',
-    title: 'QR Gate Check-In',
-    detail: 'Real-time venue validation'
-  }
-];
+const HERO_SUBTITLE =
+  'One composed workspace uniting society hierarchies, event ticketing, hiring pipelines, and live QR attendance across hosts and students.';
+
+const HERO_SUBTITLE_WORDS = (() => {
+  let charCounter = 0;
+  return HERO_SUBTITLE.split(' ').map(word => ({
+    word,
+    chars: word.split('').map(char => ({
+      char,
+      idx: charCounter++
+    }))
+  }));
+})();
 
 const PORTAL_WORKFLOWS = {
   host: {
@@ -212,24 +204,6 @@ const FEATURE_MODULES = [
   }
 ];
 
-const HIERARCHY_ROLES = [
-  { id: 'faculty', role: 'Faculty Advisor', holder: 'Dr. R. Kulkarni', scope: 'Policy approval & annual budget sign-off' },
-  { id: 'president', role: 'Club President', holder: 'Aarav Mehta', scope: 'Event publishing, team leads & cohort strategy' },
-  { id: 'lead', role: 'Technical Lead', holder: 'Neha Verma', scope: 'Workshop delivery, hiring drives & QR gate ops' }
-];
-
-const RECRUITMENT_STAGES = [
-  { id: 'pending', label: 'Pending Review', count: '14 Applicants', note: 'Portfolio & interest responses awaiting lead scoring.' },
-  { id: 'shortlisted', label: 'Shortlisted', count: '6 Candidates', note: 'Invited for 15-minute domain interviews with club leads.' },
-  { id: 'selected', label: 'Selected Cohort', count: '3 Inducted', note: 'Onboarded into active executive & volunteer channels.' }
-];
-
-const CERT_TIERS = [
-  { id: 'winner', badge: 'First Place', event: 'Winter Systems Hackathon', issuer: 'ACM Campus Chapter' },
-  { id: 'organizer', badge: 'Core Organizer', event: 'Robotics Build Week', issuer: 'Robotics Guild' },
-  { id: 'participant', badge: 'Verified Attendee', event: 'Cloud Architecture Summit', issuer: 'Open Source Collective' }
-];
-
 export default function LandingPage() {
   const [portalMode, setPortalMode] = useState('host');
   const [activeCategory, setActiveCategory] = useState('all');
@@ -237,16 +211,6 @@ export default function LandingPage() {
   const [activeNavSection, setActiveNavSection] = useState('');
   const [dropOrder, setDropOrder] = useState([]);
   const [isRestoringLogo, setIsRestoringLogo] = useState(false);
-
-  // Interactive per-module stage states
-  const [selectedRoleKey, setSelectedRoleKey] = useState('president');
-  const [eventTier, setEventTier] = useState('free');
-  const [demoSeatsTaken, setDemoSeatsTaken] = useState(42);
-  const [recruitStage, setRecruitStage] = useState('shortlisted');
-  const [gateCheckedIn, setGateCheckedIn] = useState(false);
-  const [certTier, setCertTier] = useState('winner');
-  const [demoRating, setDemoRating] = useState(5);
-  const [supportTopic, setSupportTopic] = useState('Event Inquiry');
 
   // If all letters are dropped, restore quickly after the last falls off-screen.
   // If any partial set of letters is left dropped, automatically restore them after 15s.
@@ -317,220 +281,6 @@ export default function LandingPage() {
 
   const activeWorkflow = PORTAL_WORKFLOWS[portalMode];
   const ActiveStageIcon = activeFeature.icon;
-
-  const renderStageDemo = () => {
-    switch (activeFeature.id) {
-      case 'hierarchy': {
-        const currentRole = HIERARCHY_ROLES.find(r => r.id === selectedRoleKey) || HIERARCHY_ROLES[0];
-        return (
-          <div className="landing__stage-demo">
-            <div className="landing__demo-label">Interactive Role Inspector</div>
-            <div className="landing__demo-pills">
-              {HIERARCHY_ROLES.map(r => (
-                <button
-                  key={r.id}
-                  type="button"
-                  className={`landing__demo-pill ${selectedRoleKey === r.id ? 'is-active' : ''}`}
-                  onClick={() => setSelectedRoleKey(r.id)}
-                >
-                  {r.role}
-                </button>
-              ))}
-            </div>
-            <div className="landing__demo-readout">
-              <div className="landing__demo-readout-top">
-                <span className="landing__demo-emphasis">{currentRole.holder}</span>
-                <span className="landing__demo-meta">{currentRole.role}</span>
-              </div>
-              <p className="landing__demo-desc">{currentRole.scope}</p>
-            </div>
-          </div>
-        );
-      }
-
-      case 'events': {
-        const capacity = 60;
-        const pct = Math.min(100, Math.round((demoSeatsTaken / capacity) * 100));
-        return (
-          <div className="landing__stage-demo">
-            <div className="landing__demo-label">Live Pass & Capacity Simulator</div>
-            <div className="landing__demo-row-split">
-              <div className="landing__demo-pills">
-                <button
-                  type="button"
-                  className={`landing__demo-pill ${eventTier === 'free' ? 'is-active' : ''}`}
-                  onClick={() => setEventTier('free')}
-                >
-                  Free RSVP
-                </button>
-                <button
-                  type="button"
-                  className={`landing__demo-pill ${eventTier === 'paid' ? 'is-active' : ''}`}
-                  onClick={() => setEventTier('paid')}
-                >
-                  Paid Pass
-                </button>
-              </div>
-              <button
-                type="button"
-                className="landing__demo-action"
-                onClick={() => setDemoSeatsTaken(prev => (prev >= capacity ? 38 : prev + 1))}
-              >
-                + Simulate RSVP
-              </button>
-            </div>
-            <div className="landing__demo-readout">
-              <div className="landing__demo-readout-top">
-                <span className="landing__demo-emphasis">
-                  {eventTier === 'free' ? 'Open Campus Entry — ₹0' : 'Workshop Kit Pass — ₹199'}
-                </span>
-                <span className="landing__demo-meta">
-                  {demoSeatsTaken} / {capacity} seats claimed
-                </span>
-              </div>
-              <div className="landing__demo-meter" aria-hidden="true">
-                <span className="landing__demo-meter-fill" style={{ width: `${pct}%` }} />
-              </div>
-            </div>
-          </div>
-        );
-      }
-
-      case 'recruitment': {
-        const currentStage =
-          RECRUITMENT_STAGES.find(s => s.id === recruitStage) || RECRUITMENT_STAGES[0];
-        return (
-          <div className="landing__stage-demo">
-            <div className="landing__demo-label">Cohort Stage Switcher</div>
-            <div className="landing__demo-pills">
-              {RECRUITMENT_STAGES.map(stage => (
-                <button
-                  key={stage.id}
-                  type="button"
-                  className={`landing__demo-pill ${recruitStage === stage.id ? 'is-active' : ''}`}
-                  onClick={() => setRecruitStage(stage.id)}
-                >
-                  {stage.label}
-                </button>
-              ))}
-            </div>
-            <div className="landing__demo-readout">
-              <div className="landing__demo-readout-top">
-                <span className="landing__demo-emphasis">{currentStage.count}</span>
-                <span className="landing__demo-meta">Stage: {currentStage.label}</span>
-              </div>
-              <p className="landing__demo-desc">{currentStage.note}</p>
-            </div>
-          </div>
-        );
-      }
-
-      case 'scanner':
-        return (
-          <div className="landing__stage-demo">
-            <div className="landing__demo-label">Gate Check-In Simulator</div>
-            <div className="landing__demo-row-split">
-              <div className="landing__demo-ticket-id">PASS #CLB-204 • Main Auditorium</div>
-              <button
-                type="button"
-                className="landing__demo-action"
-                onClick={() => setGateCheckedIn(prev => !prev)}
-              >
-                {gateCheckedIn ? 'Reset Pass State' : 'Scan Gate Pass'}
-              </button>
-            </div>
-            <div className="landing__demo-readout">
-              <div className="landing__demo-readout-top">
-                <span className="landing__demo-emphasis">
-                  {gateCheckedIn ? 'Checked In • Seat Confirmed' : 'Valid Pass • Awaiting Gate Scan'}
-                </span>
-                <span className={`landing__demo-status ${gateCheckedIn ? 'is-verified' : ''}`}>
-                  {gateCheckedIn ? 'Verified' : 'Ready'}
-                </span>
-              </div>
-              <p className="landing__demo-desc">
-                {gateCheckedIn
-                  ? 'Duplicate scans blocked automatically. Attendance synced to host analytics.'
-                  : 'Click Scan Gate Pass to test real-time door verification behavior.'}
-              </p>
-            </div>
-          </div>
-        );
-
-      case 'certificates': {
-        const currentCert = CERT_TIERS.find(c => c.id === certTier) || CERT_TIERS[0];
-        return (
-          <div className="landing__stage-demo">
-            <div className="landing__demo-label">Student Milestone Portfolio Preview</div>
-            <div className="landing__demo-pills">
-              {CERT_TIERS.map(c => (
-                <button
-                  key={c.id}
-                  type="button"
-                  className={`landing__demo-pill ${certTier === c.id ? 'is-active' : ''}`}
-                  onClick={() => setCertTier(c.id)}
-                >
-                  {c.badge}
-                </button>
-              ))}
-            </div>
-            <div className="landing__demo-readout">
-              <div className="landing__demo-readout-top">
-                <span className="landing__demo-emphasis">{currentCert.event}</span>
-                <span className="landing__demo-meta">{currentCert.issuer}</span>
-              </div>
-              <p className="landing__demo-desc">
-                Issued directly to your student dashboard after confirmed event attendance.
-              </p>
-            </div>
-          </div>
-        );
-      }
-
-      case 'feedback':
-      default:
-        return (
-          <div className="landing__stage-demo">
-            <div className="landing__demo-label">Interactive Pulse & Support Desk</div>
-            <div className="landing__demo-row-split">
-              <div className="landing__demo-stars" role="group" aria-label="Sample rating selector">
-                {[1, 2, 3, 4, 5].map(starVal => (
-                  <button
-                    key={starVal}
-                    type="button"
-                    aria-label={`Rate ${starVal} out of 5`}
-                    className={`landing__demo-star ${demoRating >= starVal ? 'is-lit' : ''}`}
-                    onClick={() => setDemoRating(starVal)}
-                  >
-                    <Star size={14} fill={demoRating >= starVal ? 'currentColor' : 'none'} />
-                  </button>
-                ))}
-              </div>
-              <div className="landing__demo-pills">
-                {['Event Inquiry', 'Club Help'].map(topic => (
-                  <button
-                    key={topic}
-                    type="button"
-                    className={`landing__demo-pill ${supportTopic === topic ? 'is-active' : ''}`}
-                    onClick={() => setSupportTopic(topic)}
-                  >
-                    {topic}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="landing__demo-readout">
-              <div className="landing__demo-readout-top">
-                <span className="landing__demo-emphasis">
-                  {demoRating}.0 / 5 Rating • {supportTopic}
-                </span>
-                <span className="landing__demo-meta">Routed to Lead Coordinator</span>
-              </div>
-            </div>
-          </div>
-        );
-    }
-  };
 
   return (
     <div className="landing">
@@ -627,49 +377,51 @@ export default function LandingPage() {
       </header>
 
       <main className="landing__main">
-        {/* Hero Spread */}
+        {/* Hero Editorial Broadsheet Spread */}
         <section className="landing__hero">
-          <div className="landing__hero-badge">Campus Community Architecture</div>
-          <h1 className="landing__hero-title">
-            Orchestrate Every Club.
-            <br />
-            <span className="landing__hero-title--accent">Ignite</span> Campus Culture.
-          </h1>
-          <p className="landing__hero-subtitle">
-            One composed workspace uniting society hierarchies, event ticketing, hiring pipelines,
-            and live QR attendance across hosts and students.
-          </p>
+          <div className="landing__hero-spread">
+            <div className="landing__hero-title-col">
+              <h1 className="landing__hero-title">
+                Orchestrate Every Club.
+                <br />
+                <span className="landing__hero-title--accent">Ignite Campus Culture.</span>
+              </h1>
+            </div>
 
-          <div className="landing__cta-group">
-            <Link to="/signup" className="landing__cta landing__cta--host">
-              Launch Workspace
-              <ArrowRight size={14} aria-hidden="true" />
-            </Link>
-            <button
-              type="button"
-              className="landing__cta landing__cta--student"
-              onClick={() => scrollToSection('landing-workflow')}
-            >
-              See Operating Flow
-            </button>
-          </div>
+            <div className="landing__hero-detail-col">
+              <p className="landing__hero-subtitle" aria-label={HERO_SUBTITLE}>
+                {HERO_SUBTITLE_WORDS.map((item, wIdx) => (
+                  <Fragment key={wIdx}>
+                    <span className="landing__wave-word" aria-hidden="true">
+                      {item.chars.map(ch => (
+                        <span
+                          key={ch.idx}
+                          className="landing__wave-char"
+                          style={{ '--char-idx': ch.idx }}
+                        >
+                          {ch.char}
+                        </span>
+                      ))}
+                    </span>
+                    {wIdx < HERO_SUBTITLE_WORDS.length - 1 ? ' ' : null}
+                  </Fragment>
+                ))}
+              </p>
 
-          {/* Borderless 3-Item Architectural Index Rail */}
-          <div className="landing__index-rail" aria-label="Primary Capabilities Index">
-            {HERO_LEDGER.map(item => (
-              <button
-                key={item.id}
-                type="button"
-                className="landing__index-item"
-                onClick={() => jumpToFeature(item.id)}
-              >
-                <span className="landing__index-num">{item.index}</span>
-                <span className="landing__index-content">
-                  <span className="landing__index-title">{item.title}</span>
-                  <span className="landing__index-detail">{item.detail}</span>
-                </span>
-              </button>
-            ))}
+              <div className="landing__cta-group">
+                <Link to="/signup" className="landing__cta landing__cta--host">
+                  Launch Workspace
+                  <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+                <button
+                  type="button"
+                  className="landing__cta landing__cta--student"
+                  onClick={() => scrollToSection('landing-workflow')}
+                >
+                  See Operating Flow
+                </button>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -810,15 +562,6 @@ export default function LandingPage() {
                   </li>
                 ))}
               </ul>
-
-              {renderStageDemo()}
-
-              <div className="landing__stage-footer">
-                <Link to="/signup" className="landing__stage-link">
-                  <span>Start Using {activeFeature.title}</span>
-                  <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
             </div>
           </div>
         </section>
