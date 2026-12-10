@@ -1836,15 +1836,95 @@ img {
   font-weight: 600;
   font-size: var(--font-xl);
   box-shadow: none;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
+}
+
+.landing__logo:hover .landing__logo-icon {
+  transform: rotate(-6deg) scale(1.05);
+  box-shadow: var(--btn-glow);
 }
 
 .landing__logo-text {
+  display: inline-flex;
+  align-items: center;
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: 15px;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--heading);
+}
+
+.landing__logo-letter {
+  display: inline-block;
+  padding: 6px 0.07em;
+  margin: -6px 0;
+  letter-spacing: 0;
+  transform-origin: center top;
+  will-change: transform, opacity;
+  transition: color 180ms ease;
+}
+
+.landing__logo-letter:hover {
+  color: var(--gold);
+}
+
+.landing__logo-letter.is-dropped {
+  position: relative;
+  z-index: 120;
+  pointer-events: none;
+  animation: landingLetterDrop 0.85s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+}
+
+.landing__logo-letter.is-restoring {
+  position: relative;
+  z-index: 120;
+  pointer-events: none;
+  animation: landingLetterRise 0.85s cubic-bezier(0.325, 0.81, 0.45, 0.945) both;
+}
+
+@keyframes landingLetterDrop {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+    color: var(--gold);
+  }
+  18% {
+    transform: translate3d(calc(var(--fall-drift, 0px) * 0.16), 14vh, 0) rotate(calc(var(--fall-rot, 12deg) * 0.25));
+    opacity: 1;
+    color: var(--gold);
+  }
+  90% {
+    transform: translate3d(var(--fall-drift, 0px), 102vh, 0) rotate(var(--fall-rot, 12deg));
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--fall-drift, 0px), 112vh, 0) rotate(var(--fall-rot, 12deg));
+    opacity: 0;
+  }
+}
+
+@keyframes landingLetterRise {
+  0% {
+    transform: translate3d(var(--fall-drift, 0px), 112vh, 0) rotate(var(--fall-rot, 12deg));
+    opacity: 0;
+    color: var(--gold);
+  }
+  10% {
+    transform: translate3d(var(--fall-drift, 0px), 102vh, 0) rotate(var(--fall-rot, 12deg));
+    opacity: 1;
+    color: var(--gold);
+  }
+  82% {
+    transform: translate3d(calc(var(--fall-drift, 0px) * 0.16), 14vh, 0) rotate(calc(var(--fall-rot, 12deg) * 0.25));
+    opacity: 1;
+    color: var(--heading);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+    color: var(--heading);
+  }
 }
 
 .landing__hero {
@@ -1857,7 +1937,6 @@ img {
   width: 100%;
   position: relative;
   z-index: 1;
-  animation: fadeInUp 0.6s ease both;
 }
 
 .landing__hero-badge {
@@ -1873,6 +1952,7 @@ img {
   letter-spacing: 0.08em;
   margin-bottom: var(--space-xl);
   box-shadow: none;
+  animation: fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.02s both;
 }
 
 .landing__hero-title {
@@ -1883,6 +1963,7 @@ img {
   color: var(--heading);
   margin-bottom: var(--space-lg);
   letter-spacing: -0.025em;
+  animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
 }
 
 .landing__hero-title--accent {
@@ -1898,6 +1979,7 @@ img {
   line-height: 1.65;
   max-width: 580px;
   margin-bottom: var(--space-xl);
+  animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
 }
 
 .landing__cta-group {
@@ -1905,6 +1987,7 @@ img {
   gap: var(--space-md);
   flex-wrap: wrap;
   justify-content: center;
+  animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
 }
 
 .landing__cta {
@@ -2080,6 +2163,7 @@ img {
   grid-template-columns: repeat(3, 1fr);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
+  animation: fadeInUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
 }
 
 .landing__index-item {
@@ -2090,7 +2174,7 @@ img {
   text-align: left;
   border-right: 1px solid var(--line-subtle);
   background: transparent;
-  transition: background 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
   text-transform: none;
   letter-spacing: normal;
@@ -2102,6 +2186,7 @@ img {
 
 .landing__index-item:hover {
   background: var(--surface);
+  transform: translateY(-2px);
 }
 
 .landing__index-num {
@@ -2112,6 +2197,11 @@ img {
   color: var(--gold);
   padding-top: 2px;
   flex-shrink: 0;
+  transition: transform 220ms ease;
+}
+
+.landing__index-item:hover .landing__index-num {
+  transform: translateX(2px);
 }
 
 .landing__index-content {
@@ -2248,6 +2338,37 @@ img {
   background: var(--line);
 }
 
+.landing__timeline::after {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 20px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: var(--btn-glow);
+  animation: landingTimelinePulse 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes landingTimelinePulse {
+  0% {
+    top: 24px;
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  82% {
+    opacity: 0.95;
+  }
+  100% {
+    top: calc(100% - 28px);
+    opacity: 0;
+  }
+}
+
 .landing__timeline-step {
   position: relative;
   display: flex;
@@ -2255,6 +2376,7 @@ img {
   gap: 20px;
   padding: 12px 0 24px;
   border-bottom: 1px solid var(--line-subtle);
+  animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -2463,7 +2585,18 @@ img {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
-  animation: fadeInUp var(--transition-slow) ease both;
+  animation: landingStageSwap 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes landingStageSwap {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .landing__stage-top {
@@ -2495,6 +2628,12 @@ img {
   background: var(--bg);
   border: 1px solid var(--line);
   color: var(--gold);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 280ms ease;
+}
+
+.landing__stage-viewport:hover .landing__stage-emblem {
+  transform: scale(1.06) rotate(-4deg);
+  border-color: var(--gold);
 }
 
 .landing__stage-title {
@@ -2527,6 +2666,27 @@ img {
   gap: 9px;
   font-size: var(--font-sm);
   color: var(--text);
+  transition: transform 200ms ease;
+}
+
+.landing__stage-highlight:hover {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing__hero-badge,
+  .landing__hero-title,
+  .landing__hero-subtitle,
+  .landing__cta-group,
+  .landing__index-rail,
+  .landing__timeline-step,
+  .landing__stage-viewport {
+    animation: none;
+  }
+
+  .landing__timeline::after {
+    display: none;
+  }
 }
 
 .landing__stage-highlight svg {

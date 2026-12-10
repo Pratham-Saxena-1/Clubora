@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -13,6 +13,16 @@ import {
   UserCheck,
   Users
 } from 'lucide-react';
+
+const BRAND_LETTERS = [
+  { char: 'C', rot: '-16deg', drift: '-6px' },
+  { char: 'L', rot: '13deg', drift: '4px' },
+  { char: 'U', rot: '-11deg', drift: '-3px' },
+  { char: 'B', rot: '15deg', drift: '5px' },
+  { char: 'O', rot: '-14deg', drift: '-5px' },
+  { char: 'R', rot: '12deg', drift: '6px' },
+  { char: 'A', rot: '-13deg', drift: '-4px' }
+];
 
 const HERO_LEDGER = [
   {
@@ -225,6 +235,8 @@ export default function LandingPage() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [activeFeatureId, setActiveFeatureId] = useState('hierarchy');
   const [activeNavSection, setActiveNavSection] = useState('');
+  const [dropOrder, setDropOrder] = useState([]);
+  const [isRestoringLogo, setIsRestoringLogo] = useState(false);
 
   // Interactive per-module stage states
   const [selectedRoleKey, setSelectedRoleKey] = useState('president');
@@ -235,6 +247,33 @@ export default function LandingPage() {
   const [certTier, setCertTier] = useState('winner');
   const [demoRating, setDemoRating] = useState(5);
   const [supportTopic, setSupportTopic] = useState('Event Inquiry');
+
+  // If all letters are dropped, restore quickly after the last falls off-screen.
+  // If any partial set of letters is left dropped, automatically restore them after 15s.
+  useEffect(() => {
+    if (isRestoringLogo || dropOrder.length === 0) return undefined;
+    const waitMs = dropOrder.length === BRAND_LETTERS.length ? 920 : 15000;
+    const timer = setTimeout(() => setIsRestoringLogo(true), waitMs);
+    return () => clearTimeout(timer);
+  }, [dropOrder, isRestoringLogo]);
+
+  useEffect(() => {
+    if (!isRestoringLogo) return undefined;
+    const restoreDurationMs = 850 + Math.max(0, dropOrder.length - 1) * 60 + 120;
+    const timer = setTimeout(() => {
+      setDropOrder([]);
+      setIsRestoringLogo(false);
+    }, restoreDurationMs);
+    return () => clearTimeout(timer);
+  }, [isRestoringLogo, dropOrder.length]);
+
+  const handleLetterHover = useCallback(
+    letterIdx => {
+      if (isRestoringLogo) return;
+      setDropOrder(prev => (prev.includes(letterIdx) ? prev : [...prev, letterIdx]));
+    },
+    [isRestoringLogo]
+  );
 
   const scrollToSection = useCallback(sectionId => {
     setActiveNavSection(sectionId);
@@ -515,7 +554,37 @@ export default function LandingPage() {
           }}
         >
           <div className="landing__logo-icon">C</div>
-          <span className="landing__logo-text">CLUBORA</span>
+          <span className="landing__logo-text" aria-label="CLUBORA">
+            {BRAND_LETTERS.map((item, idx) => {
+              const dropPos = dropOrder.indexOf(idx);
+              const isDropped = dropPos !== -1;
+              const reverseDelay =
+                isRestoringLogo && isDropped
+                  ? `${(dropOrder.length - 1 - dropPos) * 60}ms`
+                  : '0ms';
+              const letterClass =
+                isRestoringLogo && isDropped
+                  ? 'landing__logo-letter is-restoring'
+                  : isDropped
+                    ? 'landing__logo-letter is-dropped'
+                    : 'landing__logo-letter';
+              return (
+                <span
+                  key={item.char + idx}
+                  aria-hidden="true"
+                  className={letterClass}
+                  style={{
+                    '--fall-rot': item.rot,
+                    '--fall-drift': item.drift,
+                    animationDelay: reverseDelay
+                  }}
+                  onMouseEnter={() => handleLetterHover(idx)}
+                >
+                  {item.char}
+                </span>
+              );
+            })}
+          </span>
         </Link>
 
         <nav className="landing__header-nav" aria-label="Primary Header Navigation">
@@ -643,9 +712,13 @@ export default function LandingPage() {
               </div>
             </div>
 
-            <ol className="landing__timeline" aria-label="Portal workflow sequence">
-              {activeWorkflow.steps.map(step => (
-                <li key={step.num} className="landing__timeline-step">
+            <ol key={portalMode} className="landing__timeline" aria-label="Portal workflow sequence">
+              {activeWorkflow.steps.map((step, stepIdx) => (
+                <li
+                  key={step.num}
+                  className="landing__timeline-step"
+                  style={{ animationDelay: `${stepIdx * 75}ms` }}
+                >
                   <span className="landing__timeline-node" aria-hidden="true">
                     {step.num}
                   </span>
@@ -714,7 +787,7 @@ export default function LandingPage() {
             </div>
 
             {/* Right Live Interactive Preview Stage */}
-            <div className="landing__stage-viewport" role="tabpanel">
+            <div key={activeFeature.id} className="landing__stage-viewport" role="tabpanel">
               <div className="landing__stage-top">
                 <div className="landing__stage-kicker">
                   <span>SYSTEM {activeFeature.index}</span>
