@@ -250,39 +250,39 @@ function StudentSettings() {
 
         {manageTab === 'delete' && (
           <form onSubmit={handleDeleteSubmit} autoComplete="off">
-            <div style={{ background: 'var(--danger-soft)', border: '1px solid var(--danger)', padding: '12px', borderRadius: '4px', marginBottom: '16px' }}>
-              <span style={{ color: 'var(--error)', fontSize: '13px', fontWeight: '500' }}>Warning: This action cannot be undone. All your data will be permanently deleted.</span>
-            </div>
-            <div className="host-modal__field">
-              <label className="host-modal__label">Username (Email)</label>
-              <input type="email" className="host-modal__input" value={delEmail} onChange={e => setDelEmail(e.target.value)} required autoComplete="off" />
-            </div>
-            <div className="host-modal__field">
-              <label className="host-modal__label">Password</label>
-              <input type="password" className="host-modal__input" value={delPassword} onChange={e => setDelPassword(e.target.value)} required autoComplete="new-password" />
-            </div>
-            <div className="host-modal__field">
-              <label className="host-modal__label">To confirm, type "DELETE THIS ACCOUNT FOR ME"</label>
-              <input type="text" className="host-modal__input" value={delConfirm} onChange={e => setDelConfirm(e.target.value)} required autoComplete="off" />
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '24px' }}>
-              <button type="submit" className="host-modal__btn" style={{
-                background: 'transparent',
-                color: 'var(--danger)',
-                border: '1px solid var(--danger)',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                transition: 'background-color 500ms ease, color 500ms ease',
-                cursor: 'pointer'
-              }}
-                onMouseOver={(e) => { e.currentTarget.style.background = 'var(--danger)'; e.currentTarget.style.color = 'var(--bg)'; }}
-                onMouseOut={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'var(--danger)'; }}
-              >
-                <AlertTriangle size={16} />
-                Permanently Delete Account
-              </button>
-            </div>
+              <div style={{ background: 'var(--danger-soft)', border: '1px solid var(--danger)', padding: '12px', borderRadius: 'var(--radius-md)', marginBottom: '16px' }}>
+                <span style={{ color: 'var(--error)', fontSize: '13px', fontWeight: '500' }}>Warning: This action cannot be undone. All your data will be permanently deleted.</span>
+              </div>
+              <div className="host-modal__field">
+                <label className="host-modal__label">Username (Email)</label>
+                <input type="email" className="host-modal__input" value={delEmail} onChange={e => setDelEmail(e.target.value)} required autoComplete="off" />
+              </div>
+              <div className="host-modal__field">
+                <label className="host-modal__label">Password</label>
+                <input type="password" className="host-modal__input" value={delPassword} onChange={e => setDelPassword(e.target.value)} required autoComplete="new-password" />
+              </div>
+              <div className="host-modal__field">
+                <label className="host-modal__label">To confirm, type "DELETE THIS ACCOUNT FOR ME"</label>
+                <input type="text" className="host-modal__input" value={delConfirm} onChange={e => setDelConfirm(e.target.value)} required autoComplete="off" />
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '24px' }}>
+                <button type="submit" className="host-modal__btn" style={{
+                  background: 'transparent',
+                  color: 'var(--danger)',
+                  border: '1px solid var(--danger)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  transition: 'background-color 500ms ease, color 500ms ease',
+                  cursor: 'pointer'
+                }}
+                  onMouseOver={(e) => { e.currentTarget.style.background = 'var(--danger)'; e.currentTarget.style.color = 'var(--bg)'; }}
+                  onMouseOut={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'var(--danger)'; }}
+                >
+                  <AlertTriangle size={16} />
+                  Permanently Delete Account
+                </button>
+              </div>
           </form>
         )}
       </HostModal>

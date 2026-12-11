@@ -144,7 +144,7 @@ function StudentDashboard() {
           glow={false}
           glowColor=""
           showTimer
-          color="var(--silver)"
+          color="var(--gold)"
         />
       </div>
     );
@@ -404,40 +404,40 @@ function StudentDashboard() {
           scrollbar-width: none;
         }
 
-        /* Glass Cards */
+        /* Host-Aligned Surface Cards */
         .glass-card {
-          background: var(--card-gradient);
-          border: 1px solid var(--line);
-          border-radius: 2px;
-          box-shadow: var(--card-inset);
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-lg);
+          box-shadow: none;
         }
         
         .glass-card:hover {
-          background: var(--surface-2);
-          border-color: var(--silver-light);
-          box-shadow: var(--card-inset);
+          background: var(--surface);
+          border-color: var(--gold);
+          box-shadow: none;
         }
 
         /* Stats Component */
         .stat-card {
-          padding: 12px 16px;
+          padding: 16px 20px;
           display: flex;
           flex-direction: column;
         }
         
         .stat-icon-wrapper {
-          width: 28px;
-          height: 28px;
-          border-radius: 2px;
+          width: 34px;
+          height: 34px;
+          border-radius: var(--radius-md);
           display: flex;
           align-items: center;
           justify-content: center;
-          color: var(--silver);
+          color: var(--gold);
         }
         
         .primary-glow {
-          background: var(--surface-2);
-          border: 1px solid var(--silver);
+          background: var(--gold-soft);
+          border: 1px solid var(--line);
           box-shadow: none;
         }
 
@@ -448,32 +448,33 @@ function StudentDashboard() {
         /* Badges */
         .badge-glass {
           padding: 4px 10px;
-          border-radius: 2px;
+          border-radius: var(--radius-full);
           font-family: var(--font-label);
-          font-size: 12px;
-          font-weight: 300;
-          letter-spacing: 0.25em;
+          font-size: 10.5px;
+          font-weight: 500;
+          letter-spacing: 0.08em;
           text-transform: uppercase;
           border: 1px solid transparent;
         }
-        .badge-blue { background: var(--silver-soft); color: var(--silver); border-color: var(--line); }
-        .badge-gold { background: var(--surface-2); color: var(--silver); border-color: var(--silver); }
-        .badge-warning { background: var(--surface-2); color: var(--steel); border-color: var(--line); }
+        .badge-blue { background: var(--gold-soft); color: var(--gold); border-color: var(--line); }
+        .badge-gold { background: var(--gold-soft); color: var(--gold); border-color: var(--line); }
+        .badge-warning { background: var(--warning-soft); color: var(--warning); border-color: var(--warning); }
 
         /* Empty State */
         .empty-state-card {
           padding: 48px 32px;
           text-align: center;
           border: 1px dashed var(--line);
+          border-radius: var(--radius-lg);
           display: flex;
           flex-direction: column;
           align-items: center;
         }
         .empty-icon-ring {
-          width: 80px;
-          height: 80px;
-          border-radius: 2px;
-          background: var(--surface-2);
+          width: 72px;
+          height: 72px;
+          border-radius: 50%;
+          background: var(--gold-soft);
           border: 1px solid var(--line);
           display: flex;
           align-items: center;
@@ -486,55 +487,55 @@ function StudentDashboard() {
         .btn-text-glow {
           background: transparent;
           border: none;
-          color: var(--silver);
+          color: var(--gold);
           font-family: var(--font-label);
-          font-size: 12px;
-          font-weight: 300;
+          font-size: 11px;
+          font-weight: 500;
           text-transform: uppercase;
-          letter-spacing: 0.25em;
+          letter-spacing: 0.08em;
           cursor: pointer;
           display: flex;
           align-items: center;
           gap: 6px;
-          transition: color 500ms ease;
+          transition: color 220ms ease, transform 220ms ease;
         }
         .btn-text-glow:hover {
-          color: var(--silver-light);
-          text-shadow: none;
+          color: var(--heading);
+          transform: translateX(2px);
         }
 
         .btn-primary-glow {
-          padding: 12px 24px;
-          background: transparent;
-          color: var(--silver);
+          padding: 10px 22px;
+          background: var(--btn-primary-bg);
+          color: var(--gold);
           font-family: var(--font-label);
-          font-weight: 300;
-          font-size: 12px;
+          font-weight: 500;
+          font-size: 11px;
           text-transform: uppercase;
-          letter-spacing: 0.25em;
-          border-radius: 2px;
-          border: 1px solid var(--silver);
-          box-shadow: none;
-          transition: background 500ms ease, color 500ms ease, border-color 500ms ease;
+          letter-spacing: 0.08em;
+          border-radius: var(--radius-md);
+          border: 1px solid var(--gold);
+          box-shadow: var(--btn-inset);
+          transition: all 280ms cubic-bezier(0.22, 1, 0.36, 1);
         }
         .btn-primary-glow:hover {
-          background: var(--silver-gradient);
+          background: var(--gold);
           color: var(--bg);
-          border-color: var(--silver-light);
-          box-shadow: none;
+          border-color: var(--gold);
+          box-shadow: var(--btn-glow);
         }
 
         /* Event Cards */
         .event-glass-card {
-          aspect-ratio: 1 / 1;
           display: flex;
           flex-direction: column;
           justify-content: space-between;
-          padding: 24px;
-          background: var(--card-gradient);
-          border: 1px solid var(--line);
-          border-radius: 2px;
-          box-shadow: var(--card-inset);
+          min-height: 220px;
+          padding: var(--space-lg);
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-lg);
+          box-shadow: none;
           position: relative;
           overflow: hidden;
         }
@@ -542,81 +543,82 @@ function StudentDashboard() {
           display: none;
         }
         .event-glass-card:hover {
-          border-color: var(--silver-light);
-          box-shadow: var(--card-inset);
+          border-color: var(--gold);
+          box-shadow: none;
         }
         .event-card-header {
           display: flex;
           justify-content: space-between;
           align-items: flex-start;
+          gap: 12px;
         }
         .event-avatar {
-          width: 52px;
-          height: 52px;
-          border-radius: 2px;
-          background: var(--surface-2);
-          border: 1px solid var(--silver);
+          width: 46px;
+          height: 46px;
+          border-radius: var(--radius-md);
+          background: var(--gold-soft);
+          border: 1px solid var(--line);
           display: flex;
           align-items: center;
           justify-content: center;
           font-family: var(--font-heading);
-          font-size: 18px;
-          font-weight: 500;
-          color: var(--silver);
+          font-size: 16px;
+          font-weight: 600;
+          color: var(--gold);
         }
         .event-date-pill {
           display: flex;
           align-items: center;
           gap: 6px;
           background: var(--bg);
-          padding: 6px 12px;
-          border-radius: 2px;
+          padding: 5px 12px;
+          border-radius: var(--radius-full);
           font-family: var(--font-label);
-          font-size: 12px;
-          font-weight: 300;
-          letter-spacing: 0.25em;
+          font-size: 10.5px;
+          font-weight: 500;
+          letter-spacing: 0.08em;
           text-transform: uppercase;
           color: var(--text);
-          border: 1px solid var(--line);
+          border: 1px solid var(--border);
         }
         .btn-ticket-active {
           width: 100%;
-          padding: 12px;
+          padding: 11px 16px;
           font-family: var(--font-label);
-          font-size: 12px;
-          font-weight: 300;
+          font-size: 11px;
+          font-weight: 500;
           text-transform: uppercase;
-          letter-spacing: 0.25em;
-          color: var(--silver);
-          background: transparent;
-          border-radius: 2px;
-          border: 1px solid var(--silver);
+          letter-spacing: 0.08em;
+          color: var(--gold);
+          background: var(--btn-primary-bg);
+          border-radius: var(--radius-md);
+          border: 1px solid var(--gold);
           cursor: pointer;
           display: flex;
           align-items: center;
           justify-content: center;
           gap: 8px;
-          transition: background 500ms ease, color 500ms ease, border-color 500ms ease;
-          box-shadow: none;
+          transition: all 280ms cubic-bezier(0.22, 1, 0.36, 1);
+          box-shadow: var(--btn-inset);
         }
         .btn-ticket-active:hover {
-          background: var(--silver-gradient);
+          background: var(--gold);
           color: var(--bg);
-          border-color: var(--silver-light);
-          box-shadow: none;
+          border-color: var(--gold);
+          box-shadow: var(--btn-glow);
         }
         .btn-ticket-pending {
           width: 100%;
-          padding: 12px;
+          padding: 11px 16px;
           font-family: var(--font-label);
-          font-size: 12px;
-          font-weight: 300;
+          font-size: 11px;
+          font-weight: 500;
           text-transform: uppercase;
-          letter-spacing: 0.25em;
+          letter-spacing: 0.08em;
           color: var(--muted);
           background: var(--bg);
-          border-radius: 2px;
-          border: 1px solid var(--line);
+          border-radius: var(--radius-md);
+          border: 1px solid var(--border);
           cursor: not-allowed;
           display: flex;
           align-items: center;
@@ -627,11 +629,11 @@ function StudentDashboard() {
         /* Certificates */
         .cert-glass-card {
           min-width: 280px;
-          background: var(--card-gradient);
-          border: 1px solid var(--line);
-          border-radius: 2px;
-          box-shadow: var(--card-inset);
-          padding: 24px;
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-lg);
+          box-shadow: none;
+          padding: var(--space-lg);
           display: flex;
           flex-direction: column;
           justify-content: space-between;
@@ -639,87 +641,85 @@ function StudentDashboard() {
           overflow: hidden;
         }
         .cert-bg-pattern {
-          position: absolute;
-          top: 0; right: 0; bottom: 0; left: 0;
-          background: transparent;
-          opacity: 0.3;
-          pointer-events: none;
+          display: none;
         }
         .cert-glass-card:hover {
-          border-color: var(--silver-light);
-          box-shadow: var(--card-inset);
+          border-color: var(--gold);
+          box-shadow: none;
         }
         .cert-icon-wrapper {
-          width: 40px;
-          height: 40px;
-          border-radius: 2px;
-          background: var(--surface-2);
-          border: 1px solid var(--silver);
+          width: 42px;
+          height: 42px;
+          border-radius: var(--radius-md);
+          background: var(--gold-soft);
+          border: 1px solid var(--line);
           display: flex;
           align-items: center;
           justify-content: center;
-          color: var(--silver);
+          color: var(--gold);
           margin-bottom: 16px;
         }
         .cert-title {
           font-family: var(--font-heading);
-          font-size: 18px;
-          font-weight: 500;
+          font-size: 17px;
+          font-weight: 600;
           color: var(--heading);
           margin-bottom: 4px;
         }
         .cert-subtitle {
-          font-size: 12px;
-          color: var(--text);
+          font-size: 12.5px;
+          color: var(--text-secondary);
         }
         .cert-footer {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          margin-top: 32px;
+          margin-top: 24px;
+          padding-top: 14px;
+          border-top: 1px solid var(--border);
           position: relative;
           z-index: 1;
         }
         .cert-date {
-          font-size: 11px;
+          font-size: 11.5px;
           font-weight: 500;
           color: var(--muted);
-          letter-spacing: 0.5px;
+          letter-spacing: 0.4px;
         }
         .cert-download-btn {
-          width: 36px;
-          height: 36px;
-          border-radius: 2px;
+          width: 34px;
+          height: 34px;
+          border-radius: var(--radius-md);
           background: var(--bg);
           display: flex;
           align-items: center;
           justify-content: center;
-          color: var(--silver);
-          transition: background 500ms ease, color 500ms ease, border-color 500ms ease;
-          border: 1px solid var(--line);
+          color: var(--gold);
+          transition: all 220ms ease;
+          border: 1px solid var(--border);
         }
         .cert-download-btn:hover {
-          background: var(--silver-gradient);
+          background: var(--gold);
           color: var(--bg);
-          border-color: var(--silver-light);
+          border-color: var(--gold);
         }
         .cert-remove-btn {
-          width: 36px;
-          height: 36px;
-          border-radius: 2px;
+          width: 34px;
+          height: 34px;
+          border-radius: var(--radius-md);
           background: var(--bg);
           display: flex;
           align-items: center;
           justify-content: center;
-          color: var(--steel);
-          transition: background 500ms ease, color 500ms ease, border-color 500ms ease;
-          border: 1px solid var(--line);
+          color: var(--muted);
+          transition: all 220ms ease;
+          border: 1px solid var(--border);
           cursor: pointer;
         }
         .cert-remove-btn:hover:not(:disabled) {
-          background: var(--surface-2);
-          color: var(--silver-light);
-          border-color: var(--silver-light);
+          background: var(--danger-soft);
+          color: var(--danger);
+          border-color: var(--danger);
         }
         .cert-remove-btn:disabled {
           opacity: 0.5;
@@ -731,37 +731,39 @@ function StudentDashboard() {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding: 20px 24px;
+          gap: 12px;
+          padding: 18px 22px;
           transition: background 0.2s;
         }
         .app-list-item:hover {
           background: var(--surface-2);
         }
         .app-avatar {
-          width: 44px;
-          height: 44px;
-          border-radius: 2px;
-          background: var(--bg);
+          width: 40px;
+          height: 40px;
+          border-radius: var(--radius-full);
+          background: var(--gold-soft);
           border: 1px solid var(--line);
           display: flex;
           align-items: center;
           justify-content: center;
-          font-size: 14px;
+          font-size: 13px;
           font-weight: 600;
-          color: var(--text);
+          color: var(--gold);
+          flex-shrink: 0;
         }
         .status-pill {
-          padding: 6px 14px;
-          border-radius: 2px;
+          padding: 5px 12px;
+          border-radius: var(--radius-full);
           font-family: var(--font-label);
-          font-size: 12px;
-          font-weight: 300;
-          letter-spacing: 0.25em;
+          font-size: 10.5px;
+          font-weight: 500;
+          letter-spacing: 0.08em;
           text-transform: uppercase;
         }
-        .status-success { background: var(--silver-soft); color: var(--silver-light); border: 1px solid var(--silver); }
-        .status-danger { background: var(--surface-2); color: var(--steel); border: 1px solid var(--slate); }
-        .status-pending { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
+        .status-success { background: var(--success-soft); color: var(--success); border: 1px solid var(--success); }
+        .status-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger); }
+        .status-pending { background: var(--warning-soft); color: var(--warning); border: 1px solid var(--line); }
       `}</style>
     </div>
   );
