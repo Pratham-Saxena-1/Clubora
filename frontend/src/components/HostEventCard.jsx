@@ -42,7 +42,7 @@ function HostEventCard({ event, onEdit, onDelete }) {
         {onDelete && (
           <button
             onClick={handleDelete}
-            style={{ position: 'absolute', top: '8px', right: '8px', background: 'var(--bg)', color: 'var(--heading)', border: '1px solid var(--line)', borderRadius: '50%', width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 10 }}
+            style={{ position: 'absolute', top: '8px', right: '8px', background: 'var(--card-2)', color: 'var(--text)', border: '1px solid var(--border-strong)', borderRadius: '50%', width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 10 }}
             aria-label="Delete event"
           >
             <span style={{ fontSize: '16px', lineHeight: 1 }}>&times;</span>
@@ -53,8 +53,8 @@ function HostEventCard({ event, onEdit, onDelete }) {
       <div className="host-event-card__body">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <h3 className="host-event-card__title" style={{ flex: 1, paddingRight: '8px' }}>{event.title}</h3>
-          <span style={{ background: 'transparent', border: `1px solid ${event.isPaid ? 'var(--warning)' : 'var(--success)'}`, color: event.isPaid ? 'var(--warning)' : 'var(--success)', fontFamily: 'var(--font-label)', fontSize: '10.5px', fontWeight: '500', letterSpacing: '0.08em', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '12px', whiteSpace: 'nowrap' }}>
-            {event.isPaid && event.fee > 0 ? `₹${event.fee}` : 'Free'}
+          <span style={{ background: 'var(--card-3)', border: '1px solid var(--border-strong)', color: 'var(--text)', fontFamily: 'var(--font-label)', fontSize: '0.75rem', fontWeight: 600, padding: '3px 10px', borderRadius: '9999px', whiteSpace: 'nowrap' }}>
+            {event.isPaid && event.fee > 0 ? `Paid · ₹${event.fee}` : 'Free'}
           </span>
         </div>
         <div className="host-event-card__date">

@@ -7,12 +7,21 @@ function HostToast({ message, type = 'info', exiting, onDismiss }) {
     info: <Info size={20} strokeWidth={2} />
   };
 
+  const labels = {
+    success: 'Success',
+    error: 'Error',
+    info: 'Notice'
+  };
+
   return (
-    <div className={`host-toast host-toast--${type} ${exiting ? 'host-toast--exiting' : ''}`}>
-      <div className="host-toast__icon">
-        {icons[type]}
+    <div className={`host-toast host-toast--${type} ${exiting ? 'host-toast--exiting' : ''}`} role="status">
+      <div className="host-toast__icon" aria-hidden="true">
+        {icons[type] || icons.info}
       </div>
-      <p className="host-toast__message">{message}</p>
+      <div className="host-toast__content">
+        <span className="host-toast__type-label">{labels[type] || labels.info}</span>
+        <p className="host-toast__message">{message}</p>
+      </div>
       <button className="host-toast__dismiss" onClick={onDismiss} aria-label="Dismiss">
         <X size={16} strokeWidth={2} />
       </button>

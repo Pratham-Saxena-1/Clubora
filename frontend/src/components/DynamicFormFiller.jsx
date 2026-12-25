@@ -32,7 +32,7 @@ function DynamicFormFiller({ form, answers, setAnswers }) {
         return (
           <div key={field.id} className="host-modal__field" style={{ marginBottom: '20px' }}>
             <label className="host-modal__label">
-              {field.label} {field.required && <span className="text-error">*</span>}
+              {field.label} {field.required && <span style={{ color: 'var(--accent)', fontWeight: 700 }} aria-label="required">*</span>}
             </label>
             
             {field.type === 'short_answer' && (

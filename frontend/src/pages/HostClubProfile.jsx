@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Plus, Camera, Pencil, Image as ImageIcon, X, Phone, Mail, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Plus, Camera, Pencil, Image as ImageIcon, X, Phone, Mail, ChevronLeft, ChevronRight, AlertCircle } from 'lucide-react';
 import HostPageHeader from '../components/HostPageHeader';
 import LatticeLoader from '../components/LatticeLoader';
 import HostModal from '../components/HostModal';
@@ -228,7 +228,7 @@ function HostClubProfile() {
   if (loading) {
     return (
       <div style={{ display: 'flex', justifyContent: 'center', padding: '48px' }}>
-        <LatticeLoader status="working" label="Loading club profile" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={14} step={90} idleOpacity={0.15} showTimer color="var(--gold)" />
+        <LatticeLoader status="working" label="Loading club profile" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={14} step={90} idleOpacity={0.15} showTimer color="var(--text)" />
       </div>
     );
   }
@@ -292,7 +292,7 @@ function HostClubProfile() {
                     {clubInfo.hostId?.profilePic ? (
                       <img src={`http://localhost:5000${clubInfo.hostId.profilePic}`} alt="President" style={{ width: '40px', height: '40px', borderRadius: '50%', objectFit: 'cover' }} />
                     ) : (
-                      <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--primary)', color: 'var(--primary-text)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
+                      <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--card-3)', color: 'var(--ink)', border: '1px solid var(--border-strong)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
                         {(clubInfo.hostId?.name || 'Y')[0].toUpperCase()}
                       </div>
                     )}
@@ -318,7 +318,7 @@ function HostClubProfile() {
                           )}
                           <div className="hierarchy-tree__content" style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '10px', textAlign: 'left', width: '100%' }} onClick={() => setMemberDetails({ ...member, photo: member.photoUrl ? `http://localhost:5000${member.photoUrl}` : null })}>
                             <div
-                              style={{ position: 'absolute', top: '-8px', right: '-8px', background: 'var(--bg)', color: 'var(--heading)', borderRadius: '50%', width: '22px', height: '22px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', border: '1px solid var(--line)', zIndex: 10 }}
+                              style={{ position: 'absolute', top: '-8px', right: '-8px', background: 'var(--card-2)', color: 'var(--text)', borderRadius: '50%', width: '22px', height: '22px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', border: '1px solid var(--border-strong)', zIndex: 10 }}
                               onClick={(e) => handleRemoveMember(member._id, e)}
                               title="Remove Member"
                             >
@@ -373,7 +373,7 @@ function HostClubProfile() {
                       transition: 'all var(--transition-fast)'
                     }}
                     onClick={() => openGallery(evt)}
-                    onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--primary)'}
+                    onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--border-strong)'}
                     onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border)'}
                   >
                     {(evt.thumbnailUrl || (evt.images && evt.images.length > 0)) ? (
@@ -402,9 +402,9 @@ function HostClubProfile() {
                         position: 'absolute',
                         top: '8px',
                         right: '8px',
-                        background: 'var(--overlay)',
-                        border: 'none',
-                        color: 'var(--danger)',
+                        background: 'var(--card-2)',
+                        border: '1px solid var(--border-strong)',
+                        color: 'var(--ink)',
                         borderRadius: '50%',
                         width: '24px',
                         height: '24px',
@@ -412,7 +412,7 @@ function HostClubProfile() {
                         alignItems: 'center',
                         justifyContent: 'center',
                         cursor: 'pointer',
-                        transition: 'background 0.2s'
+                        transition: 'background 200ms ease'
                       }}
                       onMouseEnter={(e) => e.currentTarget.style.background = 'var(--overlay-strong)'}
                       onMouseLeave={(e) => e.currentTarget.style.background = 'var(--overlay)'}
@@ -530,7 +530,12 @@ function HostClubProfile() {
                   onChange={handlePhotoChange}
                   style={{ padding: '8px' }}
                 />
-                {photoError && <div style={{ color: 'var(--danger)', fontSize: 'var(--font-xs)', marginTop: '4px' }}>{photoError}</div>}
+                {photoError && (
+                  <div className="rc-status-banner" style={{ marginTop: '6px', padding: '8px 10px', fontSize: '12px' }}>
+                    <AlertCircle size={14} style={{ flexShrink: 0 }} />
+                    <span><strong>Error:</strong> {photoError}</span>
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -551,12 +556,12 @@ function HostClubProfile() {
                   <img src={`http://localhost:5000${galleryEvent.images[expandedPhotoIndex]}`} alt="Expanded view" className="arc-gallery-expanded-img" style={{ maxHeight: '80vh', maxWidth: '100%', display: 'block', objectFit: 'contain' }} />
 
                   {/* Left Arrow */}
-                  <button className="arc-gallery-nav-btn" onClick={(e) => { e.stopPropagation(); setExpandedPhotoIndex(prev => prev > 0 ? prev - 1 : galleryEvent.images.length - 1); }} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', background: 'var(--surface)', border: '1px solid var(--gold)', color: 'var(--gold)', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', cursor: 'pointer', zIndex: 20 }}>
+                  <button className="arc-gallery-nav-btn" onClick={(e) => { e.stopPropagation(); setExpandedPhotoIndex(prev => prev > 0 ? prev - 1 : galleryEvent.images.length - 1); }} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', background: 'var(--card-2)', border: '1px solid var(--border-strong)', color: 'var(--ink)', width: '34px', height: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', cursor: 'pointer', zIndex: 20 }}>
                     <ChevronLeft size={16} strokeWidth={2.5} />
                   </button>
 
                   {/* Right Arrow */}
-                  <button className="arc-gallery-nav-btn" onClick={(e) => { e.stopPropagation(); setExpandedPhotoIndex(prev => prev < galleryEvent.images.length - 1 ? prev + 1 : 0); }} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'var(--surface)', border: '1px solid var(--gold)', color: 'var(--gold)', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', cursor: 'pointer', zIndex: 20 }}>
+                  <button className="arc-gallery-nav-btn" onClick={(e) => { e.stopPropagation(); setExpandedPhotoIndex(prev => prev < galleryEvent.images.length - 1 ? prev + 1 : 0); }} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'var(--card-2)', border: '1px solid var(--border-strong)', color: 'var(--ink)', width: '34px', height: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', cursor: 'pointer', zIndex: 20 }}>
                     <ChevronRight size={16} strokeWidth={2.5} />
                   </button>
 
@@ -577,7 +582,7 @@ function HostClubProfile() {
                 {(galleryEvent.images?.length > 0) ? (
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: '16px', padding: '16px', overflowY: 'auto', flex: 1, minHeight: '300px' }}>
                     {(galleryEvent.images || []).filter(Boolean).map((img, idx) => (
-                      <div key={idx} style={{ position: 'relative', width: '100%', aspectRatio: '1', borderRadius: '8px', overflow: 'hidden', border: '1px solid var(--border)', cursor: 'pointer', background: 'var(--bg-secondary)' }}>
+                      <div key={idx} style={{ position: 'relative', width: '100%', aspectRatio: '1', borderRadius: '8px', overflow: 'hidden', border: '1px solid var(--border)', cursor: 'pointer', background: 'var(--card-3)' }}>
                         <img
                           src={`http://localhost:5000${img}`}
                           alt={`Event photo ${idx + 1}`}
@@ -586,7 +591,7 @@ function HostClubProfile() {
                         />
                         <button
                           onClick={(e) => { e.stopPropagation(); handleDeletePhoto(img); }}
-                          style={{ position: 'absolute', top: '8px', right: '8px', background: 'var(--surface)', border: '1px solid var(--line)', color: 'var(--heading)', borderRadius: '50%', width: '24px', height: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+                          style={{ position: 'absolute', top: '8px', right: '8px', background: 'var(--card-2)', border: '1px solid var(--border-strong)', color: 'var(--ink)', borderRadius: '50%', width: '24px', height: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
                           title="Remove Photo"
                         >
                           <X size={14} strokeWidth={2.5} />
@@ -595,7 +600,7 @@ function HostClubProfile() {
                     ))}
                   </div>
                 ) : (
-                  <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-tertiary)', minHeight: '200px' }}>
+                  <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)', minHeight: '200px' }}>
                     No photos uploaded yet.
                   </div>
                 )}

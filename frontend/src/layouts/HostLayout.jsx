@@ -7,7 +7,7 @@ function HostLayout() {
   const { isCollapsed, setIsCollapsed } = useSidebar();
 
   return (
-    <div className={`host-layout ${isCollapsed ? 'host-layout--collapsed' : ''}`}>
+    <div className={`host-layout ink-landscape ${isCollapsed ? 'host-layout--collapsed' : ''}`}>
       {!isCollapsed && (
         <div
           className="host-sidebar__backdrop"

@@ -1,0 +1,188 @@
+.club-listing { position: relative; transition: border-color 200ms, box-shadow 200ms; }
+.club-masthead, .club-banner, .club-member-summary {
+  background: linear-gradient(100deg, #fffe 5%, #fff1), url('../assets/mountains.webp') center bottom / cover;
+}
+
+.club-masthead {
+  height: 106px;
+  padding: 0 var(--space-card);
+  display: flex;
+  align-items: end;
+  border-radius: 19px 19px 0 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.club-listing:nth-child(3n + 2) .club-masthead { background-position: right bottom; }
+.club-listing:nth-child(3n) .club-masthead { background-position: left bottom; }
+.club-listing .club-mark, .club-banner .club-mark {
+  background: var(--card-1);
+  font-size: 1.9rem;
+  border: 4px solid white;
+  box-shadow: 0 0 0 1px var(--line), 0 4px 15px #0001;
+  width: 76px;
+}
+
+.club-listing .club-mark { transform: translateY(22px); }
+.club-listing .collection-content { padding-top: 42px; }
+.club-categories, .club-contacts > div { display: flex; gap: 7px; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted); }
+.club-stats {
+  border-block: 1px solid var(--line);
+  margin-top: auto;
+  padding: 18px 0;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1fr;
+}
+
+.club-stats > div { display: flex; flex-direction: column-reverse; justify-content: end; gap: 4px; text-align: center; }
+.club-stats > div + div { border-left: 1px solid var(--line); }
+.club-stats dt { font-size: 0.755rem; color: var(--muted); }
+.club-stats dd { font: 1.65rem/1 var(--serif); letter-spacing: -0.04em; }
+.club-open, .club-back, .club-contacts a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.club-open { justify-content: space-between; padding-top: 3px; }
+.club-open::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-xl); }
+.club-open svg { box-sizing: content-box; padding: 9px; border-radius: 50%; background: var(--ink); color: white; }
+.club-listing:hover, .club-listing:focus-within, .club-album:hover { border-color: var(--line-strong); box-shadow: 0 8px 22px #0001; }
+.club-back { color: var(--muted); padding: 5px 0; width: fit-content; }
+.club-back:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.club-profile { display: grid; gap: var(--collection-gap); }
+.club-banner {
+  padding: clamp(24px, 3.6cqw, 52px);
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-card);
+  background-image: linear-gradient(100deg, white 15%, #ffffffcb 49%, #ffffff04), url('../assets/mountains.webp');
+}
+
+.club-banner h1 { font-size: clamp(2.3rem, 4.8cqw, 4.3rem); line-height: 1.05; margin-bottom: 14px; }
+.club-banner .club-mark { width: clamp(76px, 9cqw, 118px); font-size: clamp(2rem, 3.6cqw, 3.25rem); }
+.club-layout { display: grid; gap: var(--collection-gap); grid-template-columns: minmax(300px, 1fr) minmax(0, 1.7fr); }
+.club-about, .club-team { padding: var(--space-card); gap: 20px; }
+.club-about .collection-copy { margin-bottom: 6px; }
+.club-contacts h3 { margin-bottom: 12px; }
+.club-contacts a { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-full); padding: 9px 13px; font-size: 0.8rem; }
+.club-contacts a:hover { border-color: var(--ink); }
+.club-tree { display: grid; align-content: center; flex: 1; padding-block: 6px; }
+.club-level { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; position: relative; }
+.club-level + .club-level { padding-top: 30px; }
+.club-level + .club-level::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 30px;
+  border-left: 1px solid var(--line-strong);
+}
+
+.club-person {
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: 12px;
+  flex: 0 1 212px;
+  padding: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  min-width: 0;
+}
+
+.club-person:hover { border-color: var(--ink); }
+.club-level:first-child .club-person { color: white; background: var(--ink); }
+.club-level:first-child .club-person small { color: var(--card-3); }
+.club-portrait {
+  width: 44px;
+  aspect-ratio: 1;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  font: 1.1rem/1 var(--serif);
+  letter-spacing: -0.04em;
+  overflow: hidden;
+}
+
+.club-portrait img { width: 100%; height: 100%; object-fit: cover; }
+.club-person strong, .club-album strong { font-size: 0.91rem; font-weight: 600; line-height: 1.4; }
+.club-person small, .club-album small { display: block; color: var(--muted); font-size: 0.78rem; margin-top: 3px; }
+.club-member-modal .host-modal { max-width: 470px; }
+.club-member-modal .host-modal__body { padding: 0; }
+.club-member-summary { display: flex; align-items: center; gap: 20px; padding: 32px 24px; }
+.club-member-summary .club-portrait { width: 98px; border: 4px solid white; box-shadow: 0 0 0 1px var(--line); font-size: 2.15rem; }
+.club-member-summary h3 { margin: 5px 0 12px; }
+.club-member-summary .collection-tag { background: var(--ink); color: white; }
+.club-member-details { padding: 6px 24px; }
+.club-member-details div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; font-size: 0.86rem; padding: 18px 0; }
+.club-member-details > div + div { border-top: 1px solid var(--line); }
+.club-member-details dt { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+
+.club-showcase h2 { margin: 12px 0 20px; }
+.club-showcase .collection-grid { grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); }
+.club-album { text-align: left; overflow: hidden; }
+.club-thumbnail { display: grid; place-items: center; width: 100%; aspect-ratio: 1.7; background: var(--card-2); overflow: hidden; }
+.club-thumbnail img { width: 100%; height: 100%; object-fit: cover; min-height: 0; }
+.club-album-info { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px; }
+.club-album-info .collection-tag { flex-shrink: 0; }
+.club-gallery .host-modal { width: min(94vw, 1060px); max-width: none; max-height: 94dvh; }
+.club-gallery .host-modal__body { padding: 0; }
+.club-gallery .host-modal__header { gap: 12px; }
+.club-gallery .host-modal__close { flex-shrink: 0; }
+.club-gallery .collection-copy { padding: 28px; }
+.club-ring { position: relative; height: clamp(275px, min(64dvh, 70vw), 560px); display: grid; place-items: center; }
+.club-ring .circular-carousel__title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 1.4rem/1.2 var(--serif);
+  letter-spacing: -0.035em;
+}
+
+.club-expanded img, .club-single img { width: 100%; height: min(63dvh, 620px); object-fit: contain; }
+.club-single { display: grid; width: 100%; gap: 16px; padding: 16px; font-size: 0.84rem; color: var(--muted); }
+.club-gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  gap: 14px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.club-gallery-controls button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.club-gallery-controls button:hover { background: var(--card-2); }
+@container collection (max-width: 870px) {
+  .club-layout { grid-template-columns: minmax(0, 1fr); }
+  .club-banner { flex-direction: column; align-items: start; }
+}
+
+@media (max-width: 520px) {
+  .club-member-summary { flex-direction: column; align-items: start; }
+  .club-member-summary .club-portrait { width: 80px; }
+  .club-gallery .host-modal__header { padding: 14px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .club-gallery-controls .club-motion { display: none; }
+}

@@ -1,5 +1,6 @@
-import { useState, useEffect, useRef } from 'react';
-import { FileText, Clock, Briefcase, CheckCircle, X, Upload } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { CalendarDays, X } from 'lucide-react';
+import { ClubMark, Collection, CollectionAction } from '../components/StudentCollection';
 import StudentPageHeader from '../components/StudentPageHeader';
 import LatticeLoader from '../components/LatticeLoader';
 import DynamicFormFiller from '../components/DynamicFormFiller';
@@ -17,7 +18,6 @@ function StudentRecruitments() {
   const [selectedVacancy, setSelectedVacancy] = useState(null);
   const [answers, setAnswers] = useState({});
   const [submitting, setSubmitting] = useState(false);
-  const fileInputRef = useRef(null);
 
   const { addToast } = useToast();
 
@@ -100,76 +100,57 @@ function StudentRecruitments() {
   };
 
   return (
-    <div className="host-dashboard">
+    <div className="student-collection">
       <StudentPageHeader
         title={<>Club <em>Recruitments</em></>}
-        subtitle="Browse active club vacancies and apply for roles within campus organizations."
+        subtitle="Browse open roles and apply to campus clubs."
       />
-
-      {loading ? (
-        <div style={{ display: 'flex', justifyContent: 'center', padding: '48px' }}>
-          <LatticeLoader status="working" label="Loading vacancies" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={14} step={90} idleOpacity={0.15} showTimer color="var(--gold)" />
-        </div>
-      ) : (
-        <div className="host-dashboard__events-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 290px), 1fr))', gap: '24px' }}>
-          {vacancies.length > 0 ? vacancies.map((vacancy) => (
-            <div key={vacancy._id} className="host-event-card hover-lift" style={{ display: 'flex', flexDirection: 'column', padding: '24px', gap: '20px', transition: 'transform 0.2s, border-color 0.2s', cursor: 'default', background: 'var(--bg-secondary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' }}>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'var(--accent-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: 'var(--primary)' }}>
-                  <Briefcase size={20} />
+      <Collection loading={loading} label="Loading vacancies" empty="No active vacancies found. Check back later!">
+        {vacancies.map(vacancy => (
+          <article key={vacancy._id} className="collection-card">
+            <div className="collection-content">
+              <div className="vacancy-header">
+                <div className="collection-byline">
+                  <ClubMark club={vacancy.clubId} />
+                  {vacancy.clubId?.name || vacancy.type || 'Role'}
                 </div>
-                <div style={{ flex: 1 }}>
-                  <h3 className="host-event-card__title" style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700, marginBottom: '4px' }}>{vacancy.title}</h3>
-                    <span style={{ fontFamily: 'var(--font-label)', fontSize: '10px', fontWeight: 500, padding: '4px 10px', borderRadius: 'var(--radius-full)', background: 'var(--gold-soft)', border: '1px solid var(--line)', color: 'var(--gold)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                      {vacancy.type || 'Role'}
-                    </span>
+                {vacancy.status && <span className="collection-tag">{vacancy.status}</span>}
+              </div>
+              <div>
+                {vacancy.type && vacancy.clubId?.name && <p className="collection-label">{vacancy.type}</p>}
+                <h2>{vacancy.title}</h2>
+              </div>
+              {vacancy.description && <p className="collection-copy">{vacancy.description}</p>}
+              <footer className="collection-footer">
+                <div className="vacancy-deadline">
+                  <CalendarDays size={17} />
+                  <div>
+                    <span className="collection-label">Deadline</span>
+                    <p>{vacancy.deadline ? new Date(vacancy.deadline).toLocaleDateString('en', {
+                      month: 'short', day: 'numeric', year: 'numeric'
+                    }) : 'Not specified'}</p>
+                  </div>
                 </div>
-              </div>
-
-              <div style={{ flex: 1 }}>
-                <p className="host-event-card__desc" style={{ fontSize: '14px', lineHeight: 1.6, marginBottom: '16px', color: 'var(--text-secondary)' }}>{vacancy.description}</p>
-
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--text-tertiary)', fontSize: '12px', fontWeight: 500 }}>
-                  <Clock size={14} style={{ color: 'var(--text-secondary)' }} />
-                  <span>Deadline: {new Date(vacancy.deadline).toLocaleDateString()}</span>
-                </div>
-              </div>
-
-              <div style={{ marginTop: 'auto', paddingTop: '16px', borderTop: '1px solid var(--border)' }}>
-                {applied[vacancy._id] ? (
-                  <button className="host-modal__btn" style={{ width: '100%', background: 'var(--success-soft)', color: 'var(--success)', border: '1px solid var(--success)', cursor: 'default', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px' }} disabled>
-                    <CheckCircle size={16} /> Applied
-                  </button>
-                ) : (
-                  <button
-                    className="host-modal__btn host-modal__btn--primary"
-                    style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '12px' }}
-                    onClick={() => handleOpenApplication(vacancy)}
-                  >
-                    <FileText size={14} style={{ marginRight: '8px' }} /> Apply Now
-                  </button>
-                )}
-              </div>
+                <CollectionAction done={applied[vacancy._id]} completedLabel="Applied"
+                  onClick={() => handleOpenApplication(vacancy)}>
+                  Apply Now
+                </CollectionAction>
+              </footer>
             </div>
-          )) : (
-            <div style={{ gridColumn: '1 / -1', padding: '40px', textAlign: 'center', background: 'var(--bg-secondary)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border)', color: 'var(--text-secondary)' }}>
-              No active vacancies found. Check back later!
-            </div>
-          )}
-        </div>
-      )}
+          </article>
+        ))}
+      </Collection>
 
       {/* Application Form Modal */}
       {selectedVacancy && (
-        <div className="host-modal__overlay" style={{ backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', background: 'var(--overlay)', padding: '12px' }} onClick={() => setSelectedVacancy(null)}>
-          <div className="host-modal" style={{ maxWidth: '600px', padding: 'clamp(20px, 4vw, 32px)' }} onClick={e => e.stopPropagation()}>
+        <div className="host-modal__overlay" style={{ backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', background: 'var(--scrim)', padding: '12px' }} onClick={() => setSelectedVacancy(null)}>
+          <div className="host-modal" role="dialog" aria-modal="true" aria-label={selectedVacancy.title} style={{ maxWidth: '600px', padding: 'clamp(20px, 4vw, 32px)' }} onClick={e => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '24px' }}>
               <div>
                 <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '8px' }}>Apply for {selectedVacancy.title}</h2>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '14px' }}>Fill out the application form carefully.</p>
               </div>
-              <button onClick={() => setSelectedVacancy(null)} style={{ background: 'var(--bg-tertiary)', border: 'none', width: '32px', height: '32px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-secondary)', cursor: 'pointer' }}>
+              <button aria-label="Close application" onClick={() => setSelectedVacancy(null)} style={{ background: 'var(--bg-tertiary)', border: 'none', width: '32px', height: '32px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-secondary)', cursor: 'pointer' }}>
                 <X size={16} />
               </button>
             </div>
@@ -195,16 +176,6 @@ function StudentRecruitments() {
           </div>
         </div>
       )}
-
-      <style>{`
-        .hover-lift:hover {
-          transform: translateY(-4px);
-          box-shadow: none;
-          border-color: var(--gold) !important;
-        }
-        .spin { animation: spin 1s linear infinite; }
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-      `}</style>
     </div>
   );
 }

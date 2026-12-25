@@ -177,7 +177,7 @@ function HostTicketsCerts() {
                 </label>
                 <button
                   onClick={() => handleDeleteQR(ticket._id, student.name)}
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--danger)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}
                   title="Remove QR Pass"
                 >
                   <Trash2 size={14} />
@@ -209,7 +209,7 @@ function HostTicketsCerts() {
                 </a>
                 <button
                   onClick={() => handleDeleteCertificate(ticket._id, student.name)}
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--danger)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}
                   title="Remove Certificate"
                 >
                   <Trash2 size={14} />
@@ -217,23 +217,14 @@ function HostTicketsCerts() {
               </div>
             ) : (
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span className="host-data-table__status-badge" style={{ background: 'var(--bg-tertiary)', color: 'var(--text-tertiary)' }}>
+                <span className="host-data-table__status-badge host-data-table__status-badge--not-issued">
                   Not Issued
                 </span>
                 <button
                   onClick={() => handleIssueSingleCertificate(ticket._id, student.name)}
                   disabled={issuingCertId === ticket._id}
+                  className="host-tickets__upload-btn"
                   style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    padding: '3px 8px',
-                    fontSize: '11px',
-                    fontWeight: 600,
-                    borderRadius: '6px',
-                    border: '1px solid var(--gold)',
-                    background: 'var(--gold-soft)',
-                    color: 'var(--gold)',
                     cursor: issuingCertId === ticket._id ? 'not-allowed' : 'pointer'
                   }}
                   title="Generate & Issue Certificate"
@@ -327,7 +318,7 @@ function HostTicketsCerts() {
             step={90}
             idleOpacity={0.15}
             showTimer
-            color="var(--gold)"
+            color="var(--text)"
           />
         </div>
       ) : (

@@ -4,10 +4,10 @@
   --ll-gap: 2px;
   --ll-font: 12px;
   --ll-color: currentColor;
-  --ll-mark: var(--success);
+  --ll-mark: var(--text);
   --ll-idle: 0.15;
   --ll-glow: currentColor;
-  --ll-mark-glow: var(--success);
+  --ll-mark-glow: var(--text);
   --ll-peak: 1;
   --ll-cycle: 864ms;
   --ll-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -19,8 +19,6 @@
   gap: calc(var(--ll-font) * 0.625);
   font-family: var(--font-label);
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   font-size: var(--ll-font);
   line-height: 1;
 }

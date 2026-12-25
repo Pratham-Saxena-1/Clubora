@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Eye, Check, X, FileText, Download, Calendar } from 'lucide-react';
+import { Eye, Check, X, FileText, Download, Calendar, Clock } from 'lucide-react';
 import * as XLSX from 'xlsx';
 import HostModal from '../components/HostModal';
 import HostPageHeader from '../components/HostPageHeader';
@@ -138,13 +138,24 @@ function HostApplicants() {
               displayStatus = 'Shortlisted';
             }
             if (displayStatus !== 'Pending') {
+              const Icon = displayStatus === 'Shortlisted' || displayStatus === 'Hired' || displayStatus === 'Accepted'
+                ? Check
+                : displayStatus === 'Interviewed'
+                  ? Calendar
+                  : X;
               return (
                 <span className={`host-applicants__status-label host-applicants__status-label--${displayStatus.toLowerCase().replace(/\s+/g, '-')}`}>
+                  <Icon size={12} strokeWidth={2.2} />
                   {displayStatus}
                 </span>
               );
             }
-            return <span style={{ color: 'var(--text-tertiary)', fontSize: 'var(--font-xs)' }}>Pending</span>;
+            return (
+              <span className="host-applicants__status-label" style={{ color: 'var(--text-muted)' }}>
+                <Clock size={12} strokeWidth={2} />
+                Pending
+              </span>
+            );
           })()}
         </td>
         <td>
@@ -163,15 +174,16 @@ function HostApplicants() {
               <>
                 {applicant.status === 'Pending' && (
                   <>
-                    <button 
-                      className="host-data-table__action-btn host-data-table__action-btn--success" 
+                    <button
+                      className="host-data-table__action-btn host-data-table__action-btn--success"
                       aria-label="Shortlist"
                       onClick={() => handleStatusChange(applicant._id, 'Shortlisted', student.name)}
                     >
+                      <Check size={14} strokeWidth={2} />
                       Shortlist
                     </button>
-                    <button 
-                      className="host-data-table__action-btn host-data-table__action-btn--danger" 
+                    <button
+                      className="host-data-table__action-btn"
                       aria-label="Not Shortlisted"
                       onClick={() => handleStatusChange(applicant._id, 'Not Shortlisted', student.name)}
                     >
@@ -194,10 +206,9 @@ function HostApplicants() {
               {/* Update Details button removed as requested */}
             </div>
           ) : (
-            <button 
-              className="host-data-table__action-btn" 
+            <button
+              className="host-data-table__action-btn"
               onClick={() => setInterviewModal(applicant)}
-              style={{ padding: '6px 12px', background: 'var(--primary-soft)', color: 'var(--primary)', border: 'none', borderRadius: 'var(--radius-sm)', cursor: 'pointer', fontSize: '12px' }}
             >
               Schedule Interview
             </button>
@@ -209,21 +220,24 @@ function HostApplicants() {
               <button
                 onClick={() => handleStatusChange(applicant._id, applicant.status === 'Hired' ? 'Shortlisted' : 'Hired', student.name)}
                 style={{
-                  padding: '4px 10px',
-                  borderRadius: '16px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  padding: '5px 10px',
+                  borderRadius: '9999px',
                   border: '1px solid',
-                  borderColor: applicant.status === 'Hired' ? 'var(--success)' : 'var(--border)',
+                  borderColor: applicant.status === 'Hired' ? 'var(--ink)' : 'var(--border-strong)',
                   cursor: 'pointer',
-                  fontSize: '11px',
+                  fontSize: '12px',
                   fontWeight: '600',
                   whiteSpace: 'nowrap',
                   width: 'fit-content',
-                  background: applicant.status === 'Hired' ? 'var(--success-soft)' : 'var(--bg-tertiary)',
-                  color: applicant.status === 'Hired' ? 'var(--success)' : 'var(--text-primary)',
-                  transition: 'all 0.2s ease-in-out',
-                  boxShadow: 'none'
+                  background: applicant.status === 'Hired' ? 'var(--card-3)' : 'transparent',
+                  color: applicant.status === 'Hired' ? 'var(--ink)' : 'var(--text-muted)',
+                  transition: 'all 200ms ease'
                 }}
               >
+                <Check size={12} strokeWidth={2.2} />
                 Hired
               </button>
             )}
@@ -231,21 +245,24 @@ function HostApplicants() {
               <button
                 onClick={() => handleStatusChange(applicant._id, applicant.status === 'Not Hired' ? 'Shortlisted' : 'Not Hired', student.name)}
                 style={{
-                  padding: '4px 10px',
-                  borderRadius: '16px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  padding: '5px 10px',
+                  borderRadius: '9999px',
                   border: '1px solid',
-                  borderColor: applicant.status === 'Not Hired' ? 'var(--danger)' : 'var(--border)',
+                  borderColor: applicant.status === 'Not Hired' ? 'var(--ink)' : 'var(--border-strong)',
                   cursor: 'pointer',
-                  fontSize: '11px',
+                  fontSize: '12px',
                   fontWeight: '600',
                   whiteSpace: 'nowrap',
                   width: 'fit-content',
-                  background: applicant.status === 'Not Hired' ? 'var(--danger-soft)' : 'var(--bg-tertiary)',
-                  color: applicant.status === 'Not Hired' ? 'var(--danger)' : 'var(--text-primary)',
-                  transition: 'all 0.2s ease-in-out',
-                  boxShadow: 'none'
+                  background: applicant.status === 'Not Hired' ? 'var(--card-3)' : 'transparent',
+                  color: applicant.status === 'Not Hired' ? 'var(--ink)' : 'var(--text-muted)',
+                  transition: 'all 200ms ease'
                 }}
               >
+                <X size={12} strokeWidth={2.2} />
                 Not Hired
               </button>
             )}
@@ -333,13 +350,13 @@ function HostApplicants() {
               answersModal.formResponseId.answers.map((ans, idx) => {
                 const fieldDef = answersModal.formResponseId.formId?.fields?.find(f => f.id === ans.fieldId);
                 return (
-                  <div key={idx} style={{ background: 'var(--bg-tertiary)', padding: '16px', borderRadius: 'var(--radius-md)' }}>
-                    <span style={{ display: 'block', fontSize: '12px', color: 'var(--text-tertiary)', marginBottom: '8px' }}>{fieldDef ? fieldDef.label : `Field ID: ${ans.fieldId}`}</span>
-                    <span style={{ display: 'block', fontSize: '14px', color: 'var(--text-secondary)', background: 'var(--bg-secondary)', padding: '12px', borderRadius: '4px' }}>
+                  <div key={idx} className="card-2">
+                    <span style={{ display: 'block', fontSize: '12px', color: 'var(--text-muted)', marginBottom: '8px' }}>{fieldDef ? fieldDef.label : `Field ID: ${ans.fieldId}`}</span>
+                    <span className="card-3" style={{ display: 'block', fontSize: '14px', color: 'var(--text)' }}>
                       {Array.isArray(ans.value) ? ans.value.join(', ') : (
                         typeof ans.value === 'string' && ans.value.startsWith('/uploads/') ? (
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '8px' }}>
-                            <a href={`http://localhost:5000${ans.value}`} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--primary)', textDecoration: 'underline' }}>
+                            <a href={`http://localhost:5000${ans.value}`} target="_blank" rel="noopener noreferrer" className="body-link">
                               View Resume
                             </a>
                             {/* Resume embedded preview removed as requested */}
@@ -357,8 +374,8 @@ function HostApplicants() {
             )}
             
             {answersModal.resume && (
-              <div style={{ background: 'var(--bg-tertiary)', padding: '16px', borderRadius: 'var(--radius-md)' }}>
-                <span style={{ display: 'block', fontSize: '12px', color: 'var(--text-tertiary)', marginBottom: '8px' }}>Resume</span>
+              <div className="card-2">
+                <span style={{ display: 'block', fontSize: '12px', color: 'var(--text-muted)', marginBottom: '8px' }}>Resume</span>
                 <a href={`http://localhost:5000${answersModal.resume}`} target="_blank" rel="noopener noreferrer" className="host-modal__btn host-modal__btn--primary" style={{ display: 'inline-flex', padding: '8px 16px', textDecoration: 'none' }}>
                   View Resume (PDF)
                 </a>

@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import CluboraMark from './CluboraMark';
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useSidebar } from '../context/SidebarContext';
@@ -79,8 +80,8 @@ function StudentSidebar() {
         {
           !isCollapsed && (
             <div className="host-sidebar__brand-title">
-              <div className="host-sidebar__logo">C</div>
-              <span className="host-sidebar__brand-text">CLUBORA</span>
+              <CluboraMark />
+              <span className="host-sidebar__brand-text">Clubora</span>
             </div>
           )
         }

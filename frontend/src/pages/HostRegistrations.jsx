@@ -117,15 +117,15 @@ function HostRegistrations() {
         <td className="host-registrations__date">{regDate}</td>
         <td>
           {reg.paymentVerified ? (
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--success)', fontSize: '13px', fontWeight: 600 }}>
-              <CheckCircle size={16} /> Verified
+            <span className="rc-status-pill" style={{ color: 'var(--ink)' }}>
+              <CheckCircle size={14} /> Verified
             </span>
           ) : reg.eventId?.isPaid ? (
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--warning)', fontSize: '13px', fontWeight: 600 }}>
-              <Clock size={16} /> Pending
+            <span className="rc-status-pill" style={{ color: 'var(--text-muted)' }}>
+              <Clock size={14} /> Pending
             </span>
           ) : (
-            <span style={{ color: 'var(--text-tertiary)', fontSize: '13px' }}>N/A (Free)</span>
+            <span style={{ color: 'var(--text-muted)', fontSize: '13px' }}>N/A (Free)</span>
           )}
         </td>
         <td>
@@ -170,10 +170,10 @@ function HostRegistrations() {
                       className="host-data-table__action-btn"
                       aria-label="Verify Payment"
                       title="Verify Payment"
-                      style={{ color: 'var(--success)' }}
                       onClick={() => handleVerifyPayment(reg._id)}
                     >
                       <CheckCircle size={14} strokeWidth={2} />
+                      Verify
                     </button>
                   )}
                 </>
@@ -251,7 +251,7 @@ function HostRegistrations() {
           <>
             <button type="button" className="host-modal__btn host-modal__btn--secondary" onClick={() => setModalData(null)}>Close</button>
             {modalData?.eventId?.isPaid && !modalData?.paymentVerified && (
-              <button type="button" className="host-modal__btn host-modal__btn--primary" style={{ background: 'var(--success)', color: 'var(--bg-primary)' }} onClick={() => handleVerifyPayment(modalData._id)}>Confirm Payment</button>
+              <button type="button" className="host-modal__btn host-modal__btn--primary" onClick={() => handleVerifyPayment(modalData._id)}>Confirm Payment</button>
             )}
           </>
         }
@@ -267,9 +267,9 @@ function HostRegistrations() {
                     .map((ans, idx) => {
                       const fieldDef = modalData.formResponseId.formId?.fields?.find(f => f.id === ans.fieldId);
                       return (
-                        <div key={idx} style={{ background: 'var(--bg-tertiary)', padding: '16px', borderRadius: 'var(--radius-md)' }}>
-                          <span style={{ display: 'block', fontSize: '12px', color: 'var(--text-tertiary)', marginBottom: '8px' }}>{fieldDef ? fieldDef.label : `Field ID: ${ans.fieldId}`}</span>
-                          <span style={{ display: 'block', fontSize: '14px', color: 'var(--text-secondary)', background: 'var(--bg-secondary)', padding: '12px', borderRadius: '4px' }}>
+                        <div key={idx} className="card-2">
+                          <span style={{ display: 'block', fontSize: '12px', color: 'var(--text-muted)', marginBottom: '8px' }}>{fieldDef ? fieldDef.label : `Field ID: ${ans.fieldId}`}</span>
+                          <span className="card-3" style={{ display: 'block', fontSize: '14px', color: 'var(--text)' }}>
                             {Array.isArray(ans.value) ? ans.value.join(', ') : (typeof ans.value === 'object' ? JSON.stringify(ans.value) : String(ans.value))}
                           </span>
                         </div>
@@ -282,16 +282,16 @@ function HostRegistrations() {
             )}
 
             {modalData.eventId?.isPaid && modalData.eventId?.fee > 0 && (
-              <div style={{ background: 'var(--bg-tertiary)', padding: '16px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border)' }}>
-                <h4 style={{ marginBottom: '12px', fontSize: '14px', color: 'var(--text-primary)' }}>Payment Verification Details</h4>
+              <div className="card-2">
+                <h4 style={{ marginBottom: '12px', fontSize: '14px', color: 'var(--ink)' }}>Payment Verification Details</h4>
                 <div style={{ marginBottom: '8px' }}>
-                  <span style={{ display: 'block', fontSize: '12px', color: 'var(--text-tertiary)', marginBottom: '4px' }}>Event Fee</span>
-                  <span style={{ fontSize: '14px', color: 'var(--text-secondary)', fontWeight: 600 }}>${modalData.eventId.fee}</span>
+                  <span style={{ display: 'block', fontSize: '12px', color: 'var(--text-muted)', marginBottom: '4px' }}>Event Fee</span>
+                  <span style={{ fontSize: '14px', color: 'var(--text)', fontWeight: 600 }}>${modalData.eventId.fee}</span>
                 </div>
                 {modalData.paymentScreenshot && (
                   <div style={{ marginTop: '16px' }}>
-                    <span style={{ display: 'block', fontSize: '12px', color: 'var(--text-tertiary)', marginBottom: '8px' }}>Student Uploaded Screenshot</span>
-                    <a href={`http://localhost:5000${modalData.paymentScreenshot}`} target="_blank" rel="noopener noreferrer" style={{ display: 'block', padding: '8px', background: 'var(--bg-secondary)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border)', transition: 'transform 0.2s, border-color 0.2s', textDecoration: 'none' }} onMouseOver={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.borderColor = 'var(--gold)'; }} onMouseOut={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.borderColor = 'var(--border)'; }}>
+                    <span style={{ display: 'block', fontSize: '12px', color: 'var(--text-muted)', marginBottom: '8px' }}>Student Uploaded Screenshot</span>
+                    <a href={`http://localhost:5000${modalData.paymentScreenshot}`} target="_blank" rel="noopener noreferrer" className="card-3" style={{ display: 'block', transition: 'transform 200ms ease, border-color 200ms ease', textDecoration: 'none' }} onMouseOver={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.borderColor = 'var(--border-strong)'; }} onMouseOut={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.borderColor = 'var(--border)'; }}>
                       <img src={`http://localhost:5000${modalData.paymentScreenshot}`} alt="Payment Proof" style={{ width: '100%', height: '200px', objectFit: 'contain', borderRadius: 'var(--radius-sm)' }} />
                       <div style={{ padding: '8px', textAlign: 'center', color: 'var(--text-secondary)', fontSize: '12px', fontWeight: 500, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
                         <FileText size={14} /> View Full Image

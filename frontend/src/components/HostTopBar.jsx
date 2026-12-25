@@ -114,11 +114,11 @@ function HostTopBar() {
           </button>
 
           {showCalendar && (
-            < div className="host-topbar__dropdown host-topbar__dropdown--calendar" style={{
+            <div className="host-topbar__dropdown host-topbar__dropdown--calendar card-1" style={{
               position: 'absolute', top: '100%', right: 0, marginTop: '8px', width: '320px',
-              background: 'var(--bg-secondary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)',
-              boxShadow: 'none', zIndex: 100, overflow: 'hidden',
-              padding: 'var(--space-md)'
+              background: 'var(--card-1)', border: '1px solid var(--border)', borderRadius: '16px',
+              boxShadow: 'var(--shadow-outer)', zIndex: 100, overflow: 'hidden',
+              padding: '24px'
             }}>
               <div className="host-calendar" style={{ padding: 0, border: 'none', background: 'transparent', boxShadow: 'none', animation: 'none' }}>
                 <div className="host-calendar__header" style={{ marginBottom: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -156,10 +156,10 @@ function HostTopBar() {
                         className={`host-calendar__day`}
                         style={{
                           padding: '4px', minHeight: '30px', justifyContent: 'center', alignItems: 'center', cursor: dayEvents.length > 0 ? 'pointer' : 'default',
-                          border: dayEvents.length > 0 ? '1px solid var(--gold)' : '1px solid transparent',
-                          borderRadius: dayEvents.length > 0 ? '50%' : 'var(--radius-md)',
-                          background: isSelected ? 'var(--gold)' : 'transparent',
-                          color: isSelected ? 'var(--bg)' : 'inherit'
+                          border: dayEvents.length > 0 ? '1px solid var(--border-strong)' : '1px solid transparent',
+                          borderRadius: dayEvents.length > 0 ? '50%' : '8px',
+                          background: isSelected ? 'var(--accent-gradient)' : 'transparent',
+                          color: isSelected ? 'var(--on-accent)' : 'var(--text)'
                         }}
                         title={dayEvents.map(e => e.title).join(', ')}
                         onClick={() => {
@@ -168,7 +168,7 @@ function HostTopBar() {
                           }
                         }}
                       >
-                        <span className="host-calendar__date" style={{ fontSize: '12px', color: isSelected ? 'var(--bg)' : 'inherit' }}>{day}</span>
+                        <span className="host-calendar__date" style={{ fontSize: '12px', color: isSelected ? 'var(--on-accent)' : 'var(--text)', fontWeight: isSelected ? 700 : 500 }}>{day}</span>
                       </div>
                     );
                   })}
@@ -187,8 +187,8 @@ function HostTopBar() {
                       }
                       return displayEvents.map(evt => (
                         <div key={evt.id} style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                          <span style={{ fontSize: 'var(--font-sm)', fontWeight: 600, color: 'var(--text-primary)' }}>{evt.title}</span>
-                          <span style={{ fontSize: '10px', color: 'var(--text-tertiary)' }}>{evt.time}{evt.venue ? ` • ${evt.venue}` : ''}</span>
+                          <span style={{ fontSize: 'var(--font-sm)', fontWeight: 600, color: 'var(--text)' }}>{evt.title}</span>
+                          <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{evt.time}{evt.venue ? ` • ${evt.venue}` : ''}</span>
                         </div>
                       ));
                     })()}
@@ -211,12 +211,12 @@ function HostTopBar() {
           </button>
 
           {showNotifs && (
-            < div className="host-topbar__dropdown host-topbar__dropdown--notifs" style={{
-              position: 'absolute', top: '100%', right: 0, marginTop: '8px', width: '300px',
-              background: 'var(--bg-secondary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)',
-              boxShadow: 'none', zIndex: 100, overflow: 'hidden'
+            <div className="host-topbar__dropdown host-topbar__dropdown--notifs card-1" style={{
+              position: 'absolute', top: '100%', right: 0, marginTop: '8px', width: '320px',
+              background: 'var(--card-1)', border: '1px solid var(--border)', borderRadius: '16px',
+              boxShadow: 'var(--shadow-outer)', zIndex: 100, overflow: 'hidden', padding: 0
             }}>
-              <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--border)', fontWeight: 600, fontSize: 'var(--font-sm)' }}>
+              <div style={{ padding: '16px', borderBottom: '1px solid var(--border)', background: 'var(--card-2)', fontWeight: 600, fontSize: 'var(--font-sm)', color: 'var(--ink)' }}>
                 Notifications
               </div>
               <div style={{ maxHeight: '300px', overflowY: 'auto' }}>
@@ -227,12 +227,12 @@ function HostTopBar() {
                       navigate(n.link);
                       setShowNotifs(false);
                     }
-                  }} style={{ padding: '12px 16px', borderBottom: '1px solid var(--border)', background: n.read ? 'transparent' : 'var(--bg-tertiary)', cursor: 'pointer' }}>
-                    <div style={{ fontSize: 'var(--font-sm)', color: 'var(--text-primary)', marginBottom: '4px' }}>{n.text}</div>
-                    <div style={{ fontSize: 'var(--font-xs)', color: 'var(--text-tertiary)' }}>{new Date(n.createdAt).toLocaleString()}</div>
+                  }} style={{ padding: '12px 16px', borderBottom: '1px solid var(--border)', background: n.read ? 'transparent' : 'var(--card-2)', cursor: 'pointer' }}>
+                    <div style={{ fontSize: 'var(--font-sm)', color: 'var(--text)', marginBottom: '4px' }}>{n.text}</div>
+                    <div style={{ fontSize: 'var(--font-xs)', color: 'var(--text-muted)' }}>{new Date(n.createdAt).toLocaleString()}</div>
                   </div>
                 ))}
-                {notifications.length === 0 && <div style={{ padding: '16px', textAlign: 'center', color: 'var(--text-secondary)' }}>No notifications</div>}
+                {notifications.length === 0 && <div style={{ padding: '16px', textAlign: 'center', color: 'var(--text-muted)' }}>No notifications</div>}
               </div>
             </div>
           )}
@@ -241,7 +241,7 @@ function HostTopBar() {
         <button
           className="host-topbar__user"
           onClick={() => navigate('/host/settings')}
-          style={{ cursor: 'pointer', border: 'none', background: 'var(--bg-tertiary)' }}
+          style={{ cursor: 'pointer', background: 'var(--card-2)' }}
           aria-label="Go to settings"
         >
           <div className="host-topbar__avatar" style={{ padding: 0, overflow: 'hidden' }}>

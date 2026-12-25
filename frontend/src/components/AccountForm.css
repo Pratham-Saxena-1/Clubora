@@ -1,0 +1,185 @@
+.account {
+  isolation: isolate;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.5 Inter, Arial, sans-serif;
+  letter-spacing: -0.015em;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  padding: 76px 24px 56px;
+}
+
+.account :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.account__home, .account__submit, .account__input, .account__error,
+.account__password-label, .account .account__roles label {
+  display: flex;
+  align-items: center;
+}
+
+.account__home {
+  position: absolute;
+  top: 22px;
+  left: clamp(24px, 3.5vw, 56px);
+  min-height: 42px;
+  gap: 9px;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.account__home:hover { color: var(--ink); }
+.account__content { width: min(100%, 426px); min-width: 0; }
+.account header { text-align: center; margin-bottom: 28px; }
+.account h1 {
+  color: var(--ink);
+  font: 400 clamp(2rem, 10.8vw, 3.3rem)/1.05 var(--serif);
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.account header p {
+  color: var(--muted);
+  margin-top: 10px;
+  font-size: 0.96rem;
+}
+
+.account form { display: grid; gap: 19px; }
+.account label {
+  display: block;
+  color: var(--ink);
+  font: 500 0.875rem/1.4 Inter, Arial, sans-serif;
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+.account__roles {
+  display: flex;
+  min-width: 0;
+  padding: 4px;
+  gap: 4px;
+  border: 0;
+  background: var(--card-3);
+  border-radius: var(--radius-full);
+  margin-bottom: 4px;
+}
+
+.account__roles legend, .account__roles input {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.account .account__roles label {
+  position: relative;
+  justify-content: center;
+  gap: 9px;
+  flex: 1;
+  min-height: 44px;
+  color: var(--muted);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.account__roles label:hover { color: var(--ink); }
+.account__roles label:has(:checked) {
+  color: var(--ink);
+  background: var(--card-1);
+  box-shadow: 0 1px 4px #0002;
+}
+
+.account__roles label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+.account__password-label { justify-content: space-between; }
+.account #password-hint { font-size: 0.775rem; color: var(--muted); }
+.account__input {
+  margin-top: 7px;
+  background: var(--card-1);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  transition: box-shadow 150ms, border-color 150ms;
+}
+
+.account__input input {
+  min-width: 0;
+  width: 100%;
+  padding: 13px 15px;
+  font-size: 1rem;
+  line-height: 1.5;
+  outline: none;
+  border-radius: inherit;
+}
+
+.account__input input::placeholder { color: #707070; font-size: 0.91rem; }
+.account__input input::-ms-reveal { display: none; }
+.account__input:focus-within {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.account__input button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 46px;
+  height: 44px;
+  color: var(--muted);
+  border-radius: 8px;
+}
+
+.account__input button:focus-visible { outline-offset: -4px; }
+.account__input button:hover { color: var(--ink); }
+.account__error {
+  gap: 9px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.account__error svg { flex-shrink: 0; }
+.account__submit {
+  margin-top: 6px;
+  min-height: 52px;
+  justify-content: center;
+  gap: 12px;
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  color: var(--on-accent);
+  border: 1px solid var(--ink);
+  font-size: 0.96rem;
+  font-weight: 500;
+}
+
+.account__submit:hover:not(:disabled) { background: var(--paper); color: var(--ink); }
+.account__submit:disabled { opacity: 0.75; cursor: wait; }
+.account__switch { margin-top: 23px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+.account__link { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.account__link:hover { color: var(--muted); }
+
+@media (max-height: 740px) {
+  .account { padding-block: 62px 25px; }
+  .account__home { top: 10px; }
+  .account header { margin-bottom: 20px; }
+  .account form { gap: 14px; }
+  .account__switch { margin-top: 18px; }
+}
+
+@media (max-width: 370px) {
+  .account { padding-inline: 18px; }
+  .account__home { left: 18px; }
+  .account__switch, .account header p { font-size: 0.85rem; }
+}
+
+@media (max-width: 800px) {
+  .account.ink-landscape::before {
+    height: 32%;
+    opacity: 0.42;
+    background-size: 150% 100%;
+  }
+}

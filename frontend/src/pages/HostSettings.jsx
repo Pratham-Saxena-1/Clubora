@@ -183,7 +183,7 @@ function HostSettings() {
               <label className="host-settings__label">President / Club Email ID</label>
               <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)' }}>
                 <input type="email" className="host-settings__input" style={{ flex: 1 }} value={formData.presidentEmail} onChange={(e) => setFormData({ ...formData, presidentEmail: e.target.value })} />
-                <a href={`mailto:${formData.presidentEmail}`} style={{ color: 'var(--primary)', textDecoration: 'underline', fontSize: 'var(--font-sm)' }}>Email Link</a>
+                <a href={`mailto:${formData.presidentEmail}`} className="body-link" style={{ fontSize: 'var(--font-sm)' }}>Email Link</a>
               </div>
             </div>
             <div className="host-settings__field">
@@ -200,7 +200,7 @@ function HostSettings() {
             </div>
             <div className="host-settings__field">
               <label className="host-settings__label">Gender</label>
-              <select className="host-settings__input" value={formData.gender} onChange={(e) => setFormData({ ...formData, gender: e.target.value })} style={{ background: 'var(--bg-tertiary)' }}>
+              <select className="host-settings__input" value={formData.gender} onChange={(e) => setFormData({ ...formData, gender: e.target.value })}>
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
                 <option value="Other">Other</option>
@@ -223,8 +223,8 @@ function HostSettings() {
         borderTop: '1px solid var(--border)'
       }}>
         <div style={{ textAlign: 'right' }}>
-          <span style={{ fontSize: '11px', color: 'var(--text-tertiary)' }}>
-            To update account click on <button type="button" onClick={() => setManageModalOpen(true)} style={{ background: 'none', border: 'none', color: 'var(--error)', textDecoration: 'underline', cursor: 'pointer', padding: 0, fontSize: '11px' }}>Manage Account</button>.
+          <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+            To update account click on <button type="button" onClick={() => setManageModalOpen(true)} className="body-link" style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, fontSize: '12px' }}>Manage Account</button>.
           </span>
         </div>
       </div>
@@ -238,14 +238,14 @@ function HostSettings() {
           <button
             type="button"
             onClick={() => setManageTab('password')}
-            style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '14px', fontWeight: manageTab === 'password' ? '600' : '400', color: manageTab === 'password' ? 'var(--primary)' : 'var(--text-secondary)' }}
+            style={{ background: 'none', border: 'none', borderBottom: manageTab === 'password' ? '2px solid var(--accent)' : '2px solid transparent', paddingBottom: '6px', cursor: 'pointer', fontSize: '14px', fontWeight: manageTab === 'password' ? '600' : '400', color: manageTab === 'password' ? 'var(--ink)' : 'var(--text-muted)' }}
           >
             Change Password
           </button>
           <button
             type="button"
             onClick={() => setManageTab('delete')}
-            style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '14px', fontWeight: manageTab === 'delete' ? '600' : '400', color: manageTab === 'delete' ? 'var(--error)' : 'var(--text-secondary)' }}
+            style={{ background: 'none', border: 'none', borderBottom: manageTab === 'delete' ? '2px solid var(--accent)' : '2px solid transparent', paddingBottom: '6px', cursor: 'pointer', fontSize: '14px', fontWeight: manageTab === 'delete' ? '600' : '400', color: manageTab === 'delete' ? 'var(--ink)' : 'var(--text-muted)' }}
           >
             Delete Account
           </button>
@@ -269,8 +269,9 @@ function HostSettings() {
 
         {manageTab === 'delete' && (
           <form onSubmit={handleDeleteSubmit} autoComplete="off">
-            <div style={{ background: 'var(--danger-soft)', border: '1px solid var(--danger)', padding: '12px', borderRadius: '4px', marginBottom: '16px' }}>
-              <span style={{ color: 'var(--error)', fontSize: '13px', fontWeight: '500' }}>Warning: This action cannot be undone. All your data will be permanently deleted.</span>
+            <div className="rc-status-banner" style={{ marginBottom: '16px' }}>
+              <AlertTriangle size={16} style={{ flexShrink: 0 }} />
+              <span style={{ color: 'var(--text)', fontSize: '13px', fontWeight: '500' }}><strong>Warning:</strong> This action cannot be undone. All your data will be permanently deleted.</span>
             </div>
             <div className="host-modal__field">
               <label className="host-modal__label">Username (Email)</label>
@@ -285,18 +286,7 @@ function HostSettings() {
               <input type="text" className="host-modal__input" value={delConfirm} onChange={e => setDelConfirm(e.target.value)} required autoComplete="off" />
             </div>
             <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '24px' }}>
-              <button type="submit" className="host-modal__btn" style={{
-                background: 'transparent',
-                color: 'var(--danger)',
-                border: '1px solid var(--danger)',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                transition: 'background-color 500ms ease, color 500ms ease'
-              }}
-                onMouseOver={(e) => { e.currentTarget.style.background = 'var(--danger)'; e.currentTarget.style.color = 'var(--bg)'; }}
-                onMouseOut={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'var(--danger)'; }}
-              >
+              <button type="submit" className="host-modal__btn host-modal__btn--secondary">
                 <AlertTriangle size={16} />
                 Permanently Delete Account
               </button>

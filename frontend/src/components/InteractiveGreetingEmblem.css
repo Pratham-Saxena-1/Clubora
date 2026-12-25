@@ -11,25 +11,24 @@
   width: 34px;
   height: 34px;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--gold);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--card-2);
+  color: var(--ink);
   cursor: pointer;
-  outline: none;
   transform: perspective(180px) translate3d(var(--mag-x), var(--mag-y), 0) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
   transition:
-    transform 500ms ease,
-    background-color 500ms ease,
-    border-color 500ms ease,
-    color 500ms ease;
+    transform 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
 }
 
 .greeting-emblem:hover,
 .greeting-emblem:focus-visible {
-  background: var(--surface-2);
-  border-color: var(--gold);
-  color: var(--gold);
+  background: var(--hover);
+  border-color: var(--border-strong);
+  color: var(--ink);
 }
 
 .greeting-emblem__svg {
@@ -45,7 +44,7 @@
 }
 
 .greeting-emblem.is-hovered .greeting-emblem__main-star {
-  fill: var(--line);
+  fill: var(--accent-soft);
   transform: scale(1.06);
 }
 
@@ -69,8 +68,8 @@
 .greeting-emblem__ring {
   position: absolute;
   inset: -2px;
-  border-radius: 12px;
-  border: 1px solid var(--gold);
+  border-radius: 10px;
+  border: 1px solid var(--accent);
   opacity: 0;
   pointer-events: none;
 }
@@ -92,7 +91,7 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--ink);
   opacity: 0;
   transform: translate(-50%, -50%) rotate(var(--angle)) translateY(0);
 }
@@ -108,14 +107,12 @@
   transform: translateY(-50%) translateX(-6px);
   padding: 5px 11px;
   border-radius: 9999px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  color: var(--heading);
+  background: var(--card-1);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
   font-family: var(--font-label);
-  font-size: 10.5px;
+  font-size: 0.75rem;
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
