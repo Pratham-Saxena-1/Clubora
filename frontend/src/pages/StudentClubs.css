@@ -1,5 +1,5 @@
 .club-listing { position: relative; transition: border-color 200ms, box-shadow 200ms; }
-.club-masthead, .club-banner {
+.club-masthead, .club-banner, .club-member-summary {
   background: linear-gradient(100deg, #fffef9de 5%, #fffef910), var(--mountains) center bottom / cover;
 }
 
@@ -115,11 +115,37 @@
 .club-person strong, .club-album strong { font-size: 0.91rem; font-weight: 600; line-height: 1.4; }
 .club-person small, .club-album small { display: block; color: var(--muted); font-size: 0.78rem; margin-top: 3px; }
 .club-member-modal .host-modal { max-width: 470px; }
-.club-member-detail { display: grid; justify-items: center; gap: 16px; text-align: center; }
-.club-member-detail .club-portrait { width: 86px; border: 1px solid var(--line); background: var(--paper); font-size: 2rem; }
-.club-member-detail .collection-tag { margin: 8px auto 0; background: var(--paper); color: var(--muted); border: 1px solid var(--line); }
-.club-member-detail p { width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--paper); border-radius: 12px; font-size: 0.9rem; color: var(--ink); text-align: left; word-break: break-word; }
-.club-member-detail svg { flex-shrink: 0; color: var(--muted); }
+.club-member-modal .host-modal__body { padding: 0; }
+.club-member-summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 32px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.club-member-summary .club-portrait {
+  width: 98px;
+  border: 4px solid white;
+  box-shadow: 0 0 0 1px var(--line);
+  font-size: 2.15rem;
+}
+.club-member-summary h3 { margin: 5px 0 12px; }
+.club-member-summary .collection-tag { background: var(--ink); border-color: var(--ink); color: white; }
+.club-member-details { padding: 6px 24px; }
+.club-member-details div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 0.86rem;
+  padding: 18px 0;
+}
+.club-member-details > div + div { border-top: 1px solid var(--line); }
+.club-member-details dt { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.club-member-details dd { font-weight: 500; color: var(--ink); word-break: break-word; }
+.club-member-details a { color: inherit; text-decoration: none; }
+.club-member-details a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .club-showcase h2 { margin: 12px 0 20px; }
 .club-showcase .collection-grid { grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); }
@@ -174,6 +200,9 @@
 }
 
 @media (max-width: 520px) {
+  .club-member-summary { flex-direction: column; align-items: start; padding: 24px 20px; }
+  .club-member-summary .club-portrait { width: 80px; font-size: 1.75rem; }
+  .club-member-details { padding: 4px 20px; }
   .club-gallery .host-modal__header { padding: 14px 18px; }
 }
 

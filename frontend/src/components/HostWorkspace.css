@@ -256,7 +256,7 @@
 }
 .organizer-member:hover { border-color: var(--line-strong); }
 .organizer-level:first-child .organizer-member { background: var(--ink); color: white; padding: 5px 20px; }
-.organizer-member button:first-child, .organizer-person-detail p {
+.organizer-member button:first-child {
   display: flex;
   gap: 12px;
   align-items: center;
@@ -268,9 +268,52 @@
 }
 .organizer-member small { display: block; margin-top: 4px; opacity: 0.75; }
 .organizer-member .organizer-portrait { width: 42px; font-size: 1.2rem; }
-.organizer-person-detail { display: grid; justify-items: center; gap: 16px; text-align: center; }
-.organizer-person-detail .workspace-pill { margin: 8px auto 0; }
-.organizer-person-detail p { width: 100%; background: var(--paper); border-radius: 12px; }
+.host-workspace .organizer-member-modal .host-modal { max-width: 470px; }
+.host-workspace .organizer-member-modal .host-modal__body { padding: 0; }
+.organizer-person-summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 32px 24px;
+  background: linear-gradient(100deg, #fffef9de 5%, #fffef910), var(--mountains) center bottom / cover;
+  border-bottom: 1px solid var(--line);
+}
+.organizer-person-summary .organizer-portrait {
+  width: 98px;
+  border: 4px solid white;
+  box-shadow: 0 0 0 1px var(--line);
+  font-size: 2.15rem;
+}
+.organizer-person-summary .workspace-title {
+  margin: 5px 0 12px;
+  font: 400 clamp(1.75rem, 2.6cqw, 2.18rem)/1.07 var(--serif);
+  letter-spacing: -0.045em;
+}
+.organizer-person-summary .workspace-pill {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: white;
+}
+.organizer-person-details { padding: 6px 24px; }
+.organizer-person-details div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 0.86rem;
+  padding: 18px 0;
+}
+.organizer-person-details > div + div { border-top: 1px solid var(--line); }
+.organizer-person-details dt { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.organizer-person-details dd { font-weight: 500; color: var(--ink); word-break: break-word; }
+.organizer-person-details a { color: inherit; text-decoration: none; }
+.organizer-person-details a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 520px) {
+  .organizer-person-summary { flex-direction: column; align-items: start; padding: 24px 20px; }
+  .organizer-person-summary .organizer-portrait { width: 80px; font-size: 1.75rem; }
+  .organizer-person-details { padding: 4px 20px; }
+}
 .organizer-showcase { margin-top: 36px; }
 .organizer-album { position: relative; padding: 0; overflow: hidden; }
 .organizer-album-open { width: 100%; text-align: left; }

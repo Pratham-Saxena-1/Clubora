@@ -563,24 +563,44 @@ function HostClubProfile() {
       </HostModal>
 
       {/* Member Details Modal */}
-      <HostModal
-        isOpen={!!memberDetails}
-        onClose={() => setMemberDetails(null)}
-        title="Member Details"
-      >
-        {memberDetails && (
-          <div className="organizer-person-detail">
-            <MemberPortrait member={memberDetails} />
-            <div>
-              <h3 className="workspace-title">{memberDetails.name}</h3>
-              <span className="workspace-pill">{memberDetails.role}</span>
-            </div>
-            <p><Mail size={16} />{memberDetails.email || 'No email provided'}</p>
-            <p><Phone size={16} />{memberDetails.contactNumber || 'No contact number provided'}</p>
-          </div>
-        )}
-      </HostModal>
-    </div>
+              {memberDetails && (
+                <div className="organizer-member-modal">
+                  <HostModal
+                    isOpen
+                    onClose={() => setMemberDetails(null)}
+                    title="Member Details"
+                  >
+                    <div className="organizer-person-summary">
+                      <MemberPortrait member={memberDetails} />
+                      <div>
+                        <span className="workspace-label">{clubInfo.name}</span>
+                        <h3 className="workspace-title">{memberDetails.name}</h3>
+                        <span className="workspace-pill">{memberDetails.role}</span>
+                      </div>
+                    </div>
+            <dl className="organizer-person-details">
+              <div>
+                <dt><Mail size={16} />Email</dt>
+                <dd>
+                  {memberDetails.email ? (
+                    <a href={`mailto:${memberDetails.email}`}>{memberDetails.email}</a>
+                  ) : 'No email provided'}
+                </dd>
+              </div>
+              <div>
+                <dt><Phone size={16} />Phone</dt>
+                <dd>
+                  {memberDetails.contactNumber ? (
+                    <a href={`tel:${memberDetails.contactNumber}`}>{memberDetails.contactNumber}</a>
+                  ) : 'No contact number provided'}
+                </dd>
+              </div>
+            </dl>
+          </HostModal>
+        </div>
+  )
+}
+    </div >
   );
 }
 

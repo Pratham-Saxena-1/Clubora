@@ -137,15 +137,32 @@ function StudentClubs() {
         {memberDetails && (
           <div className="club-member-modal">
             <HostModal isOpen onClose={() => setMemberDetails(null)} title="Member Details">
-                <div className="club-member-detail">
+                <div className="club-member-summary">
                   <MemberPhoto member={memberDetails} />
                   <div>
+                    <span className="collection-label">{selectedClub.name}</span>
                     <h3 className="collection-title">{memberDetails.name}</h3>
                     <span className="collection-tag">{memberDetails.role}</span>
                   </div>
-                  <p><Mail size={16} />{memberDetails.email || 'No email provided'}</p>
-                  <p><Phone size={16} />{memberDetails.contactNumber || 'No contact number provided'}</p>
                 </div>
+                <dl className="club-member-details">
+                  <div>
+                    <dt><Mail size={16} />Email</dt>
+                    <dd>
+                      {memberDetails.email ? (
+                        <a href={`mailto:${memberDetails.email}`}>{memberDetails.email}</a>
+                      ) : 'No email provided'}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt><Phone size={16} />Phone</dt>
+                    <dd>
+                      {memberDetails.contactNumber ? (
+                        <a href={`tel:${memberDetails.contactNumber}`}>{memberDetails.contactNumber}</a>
+                      ) : 'No contact number provided'}
+                    </dd>
+                  </div>
+                </dl>
             </HostModal>
           </div>
         )}
