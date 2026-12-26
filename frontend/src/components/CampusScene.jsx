@@ -7,11 +7,11 @@ import './CampusScene.css';
 // Coordinates use the original illustration's 2172 × 724 viewBox.
 const flock = [
   { x: 1323, y: 171, left: 0.11, top: 0.17, delay: 0 },
-  { x: 1382, y: 148, left: 0.36, top: 0.36, delay: 280 },
-  { x: 1434, y: 164, left: 0.65, top: 0.36, delay: 740 },
-  { x: 1481, y: 139, left: 0.92, top: 0.36, delay: 970 },
+  { x: 1382, y: 148, left: 0.36, top: 0.36, delay: 360 },
+  { x: 1434, y: 164, left: 0.65, top: 0.36, delay: 920 },
+  { x: 1481, y: 139, left: 0.92, top: 0.36, delay: 1220 },
 ];
-const flightDuration = 3800;
+const flightDuration = 5400;
 
 function ClockFace({ transform, hour, minute, second }) {
   return (
@@ -63,7 +63,7 @@ function TowerClock() {
 }
 
 function Bird({ index, perched }) {
-  const beat = 0.32 + index * 0.029;
+  const beat = 0.46 + index * 0.036;
   return (
     <svg viewBox="0 0 32 25" fill="currentColor" aria-hidden="true">
       {!perched && <g className="campus-bird__flight">
