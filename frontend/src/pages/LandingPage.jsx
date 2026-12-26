@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Award, CalendarDays,
+  ArrowDown, ArrowRight, ArrowUpRight, Award, CalendarDays,
   Menu, MessageSquareHeart, QrCode, UserCheck, Users, X
 } from 'lucide-react';
 import TempleCurtain from '../components/TempleCurtain';
@@ -247,7 +247,6 @@ export default function LandingPage() {
               ))}
             </div>
           </div>
-          <button className="landing__link" onClick={() => scrollToSection('landing-hero')}>Back to top <ArrowUp size={15} /></button>
         </div>
       </footer>
     </div>

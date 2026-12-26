@@ -7,6 +7,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 
 import HostLayout from './layouts/HostLayout';
 import LandingPage from './pages/LandingPage';
+import NotFound from './pages/NotFound';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import HostDashboard from './pages/HostDashboard';
@@ -37,45 +38,45 @@ function App() {
           <SidebarProvider>
             <HashRouter>
               <Routes>
-              {/* Public Routes */}
-              <Route path="/" element={<LandingPage />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/signup" element={<Signup />} />
-              <Route path="/verify/certificate/:id" element={<VerifyCertificate />} />
-              
-              {/* Host Protected Routes */}
-              <Route element={<ProtectedRoute allowedRoles={['Host']} />}>
-                <Route path="/host" element={<HostLayout />}>
-                  <Route index element={<Navigate to="dashboard" replace />} />
-                  <Route path="dashboard" element={<HostDashboard />} />
-                  <Route path="club-profile" element={<HostClubProfile />} />
-                  <Route path="recruitment" element={<HostRecruitment />} />
-                  <Route path="applicants" element={<HostApplicants />} />
-                  <Route path="registrations" element={<HostRegistrations />} />
-                  <Route path="tickets-certs" element={<HostTicketsCerts />} />
-                  <Route path="scanner" element={<HostScanner />} />
-                  <Route path="support" element={<HostSupport />} />
-                  <Route path="settings" element={<HostSettings />} />
-                </Route>
-              </Route>
+                {/* Public Routes */}
+                <Route path="/" element={<LandingPage />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/signup" element={<Signup />} />
+                <Route path="/verify/certificate/:id" element={<VerifyCertificate />} />
 
-              {/* Student Protected Routes */}
-              <Route element={<ProtectedRoute allowedRoles={['Student']} />}>
-                <Route path="/student" element={<StudentLayout />}>
-                  <Route index element={<Navigate to="dashboard" replace />} />
-                  <Route path="dashboard" element={<StudentDashboard />} />
-                  <Route path="discover" element={<StudentDiscover />} />
-                  <Route path="clubs" element={<StudentClubs />} />
-                  <Route path="recruitments" element={<StudentRecruitments />} />
-                  <Route path="feedback" element={<StudentFeedback />} />
-                  <Route path="support" element={<StudentSupport />} />
-                  <Route path="settings" element={<StudentSettings />} />
+                {/* Host Protected Routes */}
+                <Route element={<ProtectedRoute allowedRoles={['Host']} />}>
+                  <Route path="/host" element={<HostLayout />}>
+                    <Route index element={<Navigate to="dashboard" replace />} />
+                    <Route path="dashboard" element={<HostDashboard />} />
+                    <Route path="club-profile" element={<HostClubProfile />} />
+                    <Route path="recruitment" element={<HostRecruitment />} />
+                    <Route path="applicants" element={<HostApplicants />} />
+                    <Route path="registrations" element={<HostRegistrations />} />
+                    <Route path="tickets-certs" element={<HostTicketsCerts />} />
+                    <Route path="scanner" element={<HostScanner />} />
+                    <Route path="support" element={<HostSupport />} />
+                    <Route path="settings" element={<HostSettings />} />
+                  </Route>
                 </Route>
-              </Route>
 
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </HashRouter>
+                {/* Student Protected Routes */}
+                <Route element={<ProtectedRoute allowedRoles={['Student']} />}>
+                  <Route path="/student" element={<StudentLayout />}>
+                    <Route index element={<Navigate to="dashboard" replace />} />
+                    <Route path="dashboard" element={<StudentDashboard />} />
+                    <Route path="discover" element={<StudentDiscover />} />
+                    <Route path="clubs" element={<StudentClubs />} />
+                    <Route path="recruitments" element={<StudentRecruitments />} />
+                    <Route path="feedback" element={<StudentFeedback />} />
+                    <Route path="support" element={<StudentSupport />} />
+                    <Route path="settings" element={<StudentSettings />} />
+                  </Route>
+                </Route>
+
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </HashRouter>
           </SidebarProvider>
         </AuthProvider>
       </ToastProvider>

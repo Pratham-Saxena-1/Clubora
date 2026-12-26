@@ -137,24 +137,15 @@ function StudentClubs() {
         {memberDetails && (
           <div className="club-member-modal">
             <HostModal isOpen onClose={() => setMemberDetails(null)} title="Member Details">
-              <div className="club-member-summary">
-                <MemberPhoto member={memberDetails} />
-                <div>
-                  <span className="collection-label">{selectedClub.name}</span>
-                  <h3 className="collection-title">{memberDetails.name}</h3>
-                  <span className="collection-tag">{memberDetails.role}</span>
+                <div className="club-member-detail">
+                  <MemberPhoto member={memberDetails} />
+                  <div>
+                    <h3 className="collection-title">{memberDetails.name}</h3>
+                    <span className="collection-tag">{memberDetails.role}</span>
+                  </div>
+                  <p><Mail size={16} />{memberDetails.email || 'No email provided'}</p>
+                  <p><Phone size={16} />{memberDetails.contactNumber || 'No contact number provided'}</p>
                 </div>
-              </div>
-              <dl className="club-member-details">
-                <div>
-                  <dt><Mail size={16} />Email</dt>
-                  <dd>{memberDetails.email || 'No email provided'}</dd>
-                </div>
-                <div>
-                  <dt><Phone size={16} />Phone</dt>
-                  <dd>{memberDetails.contactNumber || 'No contact number provided'}</dd>
-                </div>
-              </dl>
             </HostModal>
           </div>
         )}
@@ -176,7 +167,6 @@ function StudentClubs() {
             <div className="collection-content">
               <h2>{club.name}</h2>
               <ClubCategories club={club} />
-              <ClubStats club={club} />
               <button type="button" className="club-open" onClick={() => setSelectedClub(club)}>
                 View Profile <ArrowUpRight size={19} />
               </button>
