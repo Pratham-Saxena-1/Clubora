@@ -117,7 +117,7 @@ function HostApplicants() {
 
     return (
       <tr key={applicant._id} className={applicant.status !== 'Pending' ? `host-applicants__status--${applicant.status.toLowerCase().replace(/\s+/g, '-')}` : ''}>
-        <td>
+        <td data-label={columns[0]}>
           <div className="host-data-table__participant">
             <div className="host-data-table__participant-avatar">{student.name ? student.name.substring(0, 2).toUpperCase() : 'ST'}</div>
             <div className="host-data-table__participant-info">
@@ -126,11 +126,11 @@ function HostApplicants() {
             </div>
           </div>
         </td>
-        <td>
+        <td data-label={columns[1]}>
           <span className="host-applicants__role-badge">{roleTitle}</span>
         </td>
-        <td className="host-applicants__date">{subDate}</td>
-        <td>
+        <td data-label={columns[2]} className="host-applicants__date">{subDate}</td>
+        <td data-label={columns[3]}>
           {(() => {
             let displayStatus = applicant.status;
             // Map advanced statuses back to 'Shortlisted' for the main Status column
@@ -158,15 +158,16 @@ function HostApplicants() {
             );
           })()}
         </td>
-        <td>
+        <td data-label={columns[4]}>
           <div className="host-applicants__actions">
             {(applicant.formResponseId?.answers && applicant.formResponseId.answers.length > 0) && (
               <button 
                 className="host-data-table__action-btn" 
-                aria-label="View Application" 
+                aria-label="View Application"
+                title="View Application"
                 onClick={() => setAnswersModal(applicant)}
               >
-                <FileText size={14} strokeWidth={2} />
+                <FileText size={15} />
               </button>
             )}
 
@@ -185,25 +186,23 @@ function HostApplicants() {
                     <button
                       className="host-data-table__action-btn"
                       aria-label="Not Shortlisted"
+                      title="Not Shortlisted"
                       onClick={() => handleStatusChange(applicant._id, 'Not Shortlisted', student.name)}
                     >
-                      <X size={14} strokeWidth={2} />
+                      <X size={15} />
                     </button>
                   </>
                 )}
-
-
               </>
             )}
           </div>
         </td>
-        <td>
+        <td data-label={columns[5]}>
           {applicant.interview ? (
-            <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
+            <div className="workspace-interview">
               <strong>Date:</strong> {new Date(applicant.interview.date).toLocaleDateString()}<br/>
               <strong>Time:</strong> {applicant.interview.time}<br/>
-              <strong>Link/Loc:</strong> {applicant.interview.link}<br/>
-              {/* Update Details button removed as requested */}
+              <strong>Link or location</strong> {applicant.interview.link}
             </div>
           ) : (
             <button
@@ -214,28 +213,13 @@ function HostApplicants() {
             </button>
           )}
         </td>
-        <td>
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+        <td data-label={columns[6]}>
+          <div className="workspace-inline">
             {applicant.status !== 'Not Hired' && (
               <button
                 onClick={() => handleStatusChange(applicant._id, applicant.status === 'Hired' ? 'Shortlisted' : 'Hired', student.name)}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '5px',
-                  padding: '5px 10px',
-                  borderRadius: '9999px',
-                  border: '1px solid',
-                  borderColor: applicant.status === 'Hired' ? 'var(--ink)' : 'var(--border-strong)',
-                  cursor: 'pointer',
-                  fontSize: '12px',
-                  fontWeight: '600',
-                  whiteSpace: 'nowrap',
-                  width: 'fit-content',
-                  background: applicant.status === 'Hired' ? 'var(--card-3)' : 'transparent',
-                  color: applicant.status === 'Hired' ? 'var(--ink)' : 'var(--text-muted)',
-                  transition: 'all 200ms ease'
-                }}
+                className="host-data-table__action-btn"
+                aria-pressed={applicant.status === 'Hired'}
               >
                 <Check size={12} strokeWidth={2.2} />
                 Hired
@@ -244,23 +228,8 @@ function HostApplicants() {
             {applicant.status !== 'Hired' && (
               <button
                 onClick={() => handleStatusChange(applicant._id, applicant.status === 'Not Hired' ? 'Shortlisted' : 'Not Hired', student.name)}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '5px',
-                  padding: '5px 10px',
-                  borderRadius: '9999px',
-                  border: '1px solid',
-                  borderColor: applicant.status === 'Not Hired' ? 'var(--ink)' : 'var(--border-strong)',
-                  cursor: 'pointer',
-                  fontSize: '12px',
-                  fontWeight: '600',
-                  whiteSpace: 'nowrap',
-                  width: 'fit-content',
-                  background: applicant.status === 'Not Hired' ? 'var(--card-3)' : 'transparent',
-                  color: applicant.status === 'Not Hired' ? 'var(--ink)' : 'var(--text-muted)',
-                  transition: 'all 200ms ease'
-                }}
+                className="host-data-table__action-btn"
+                aria-pressed={applicant.status === 'Not Hired'}
               >
                 <X size={12} strokeWidth={2.2} />
                 Not Hired
@@ -273,48 +242,48 @@ function HostApplicants() {
   };
 
   return (
-    <div className="host-applicants">
+    <div className="host-workspace host-records host-applicants">
       <HostPageHeader
         title={<>Recruitment <em>Applicants</em></>}
-        subtitle="Review applicant profiles, evaluate answers, and inspect student CV portfolios."
+        subtitle="Review applications, schedule interviews and track hiring decisions."
+        action={
+          <button onClick={exportToExcel} className="host-modal__btn host-modal__btn--primary">
+            <Download size={16} /> Export Excel
+          </button>
+        }
       />
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-md)' }}>
+      <div className="workspace-tools">
         <HostSearchBar
           placeholder="Search applicants or roles…"
           value={search}
           onChange={(e) => { setSearch(e.target.value); setCurrentPage(1); }}
           id="applicants-search"
         />
-        <div style={{ display: 'flex', gap: 'var(--space-sm)' }}>
-          <select 
-            value={roleFilter} 
-            onChange={e => { setRoleFilter(e.target.value); setCurrentPage(1); }} 
-            className="host-tickets__filter"
-            style={{ minWidth: '150px' }}
-          >
-            <option value="">All Roles</option>
-            {roles.map(role => (
-              <option key={role} value={role}>{role}</option>
-            ))}
-          </select>
-          <select 
-            value={statusFilter} 
-            onChange={e => { setStatusFilter(e.target.value); setCurrentPage(1); }} 
-            className="host-tickets__filter"
-            style={{ minWidth: '150px' }}
-          >
-            <option value="">All Statuses</option>
-            <option value="Pending">Pending</option>
-            <option value="Shortlisted">Shortlisted</option>
-            <option value="Interviewed">Interviewed</option>
-            <option value="Hired">Hired</option>
-            <option value="Not Hired">Not Hired</option>
-          </select>
-          <button onClick={exportToExcel} className="host-modal__btn host-modal__btn--secondary" style={{ padding: '8px 16px' }}>
-            <Download size={16} /> Export Excel
-          </button>
-        </div>
+        <select
+          aria-label="Filter by role"
+          value={roleFilter}
+          onChange={e => { setRoleFilter(e.target.value); setCurrentPage(1); }}
+          className="host-tickets__filter"
+        >
+          <option value="">All Roles</option>
+          {roles.map(role => (
+            <option key={role} value={role}>{role}</option>
+          ))}
+        </select>
+        <select
+          aria-label="Filter by status"
+          value={statusFilter}
+          onChange={e => { setStatusFilter(e.target.value); setCurrentPage(1); }}
+          className="host-tickets__filter"
+        >
+          <option value="">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="Shortlisted">Shortlisted</option>
+          <option value="Interviewed">Interviewed</option>
+          <option value="Hired">Hired</option>
+          <option value="Not Hired">Not Hired</option>
+        </select>
       </div>
 
       {loading ? (

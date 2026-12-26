@@ -145,7 +145,7 @@ function HostTicketsCerts() {
 
     return (
       <tr key={ticket._id}>
-        <td>
+        <td data-label={columns[0]}>
           <div className="host-data-table__participant">
             <div className="host-data-table__participant-avatar">{student.name ? student.name.substring(0, 2).toUpperCase() : 'ST'}</div>
             <div className="host-data-table__participant-info">
@@ -155,29 +155,29 @@ function HostTicketsCerts() {
             </div>
           </div>
         </td>
-        <td className="host-tickets__event-name">{eventName}</td>
-        <td>
+        <td data-label={columns[1]} className="host-tickets__event-name">{eventName}</td>
+        <td data-label={columns[2]}>
           <div className="host-tickets__status-cell">
             {ticket.qrTicket ? (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div className="workspace-inline">
                 <a href={ticket.qrTicket.startsWith('data:') ? ticket.qrTicket : `${apiBase}${ticket.qrTicket}`} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
                   <span className="host-data-table__status-badge host-data-table__status-badge--issued" style={{ cursor: 'pointer' }}>
                     <CheckCircle2 size={12} strokeWidth={2.5} />
                     View Pass
                   </span>
                 </a>
-                <label style={{ cursor: 'pointer', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }} title="Replace QR Pass">
+                <label className="workspace-icon" title="Replace QR Pass">
                   <input
                     type="file"
                     accept="image/*,.pdf"
-                    style={{ display: 'none' }}
+                    className="workspace-file" aria-label="Replace QR Pass"
                     onChange={(e) => handleIssueQR(e, ticket._id, student.name)}
                   />
                   <RefreshCcw size={14} />
                 </label>
                 <button
                   onClick={() => handleDeleteQR(ticket._id, student.name)}
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}
+                  className="workspace-icon" aria-label="Remove QR Pass"
                   title="Remove QR Pass"
                 >
                   <Trash2 size={14} />
@@ -188,7 +188,7 @@ function HostTicketsCerts() {
                 <input
                   type="file"
                   accept="image/*,.pdf"
-                  style={{ display: 'none' }}
+                  className="workspace-file" aria-label="Upload QR Pass"
                   onChange={(e) => handleIssueQR(e, ticket._id, student.name)}
                 />
                 <Upload size={14} strokeWidth={2} />
@@ -197,10 +197,10 @@ function HostTicketsCerts() {
             )}
           </div>
         </td>
-        <td>
+        <td data-label={columns[3]}>
           <div className="host-tickets__status-cell">
             {ticket.certificate ? (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div className="workspace-inline">
                 <a href={ticket.certificate.startsWith('http') ? ticket.certificate : `${apiBase}${ticket.certificate}`} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
                   <span className="host-data-table__status-badge host-data-table__status-badge--issued" style={{ cursor: 'pointer' }}>
                     <CheckCircle2 size={12} strokeWidth={2.5} />
@@ -209,14 +209,14 @@ function HostTicketsCerts() {
                 </a>
                 <button
                   onClick={() => handleDeleteCertificate(ticket._id, student.name)}
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}
+                  className="workspace-icon" aria-label="Remove Certificate"
                   title="Remove Certificate"
                 >
                   <Trash2 size={14} />
                 </button>
               </div>
             ) : (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div className="workspace-inline">
                 <span className="host-data-table__status-badge host-data-table__status-badge--not-issued">
                   Not Issued
                 </span>
@@ -241,24 +241,15 @@ function HostTicketsCerts() {
   };
 
   return (
-    <div className="host-tickets">
+    <div className="host-workspace host-records host-tickets">
       <HostPageHeader
-        title={<>Tickets &amp; Entry <em>Passes</em></>}
+        title={<>Tickets &amp; <em>Certificates</em></>}
         subtitle="Manage automated QR entry passes and bulk-issue participation certificates."
         action={
           <button
             className="host-modal__btn host-modal__btn--primary"
             onClick={handleBulkIssue}
             disabled={bulkIssuing || registrations.length === 0}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '10px 18px',
-              fontWeight: 600,
-              cursor: bulkIssuing ? 'not-allowed' : 'pointer',
-              opacity: bulkIssuing ? 0.7 : 1,
-            }}
           >
             {bulkIssuing ? (
               <LatticeLoader
@@ -285,7 +276,7 @@ function HostTicketsCerts() {
         }
       />
 
-      <div className="host-tickets__controls">
+      <div className="workspace-tools">
         <HostSearchBar
           placeholder="Search participant name or registration ID…"
           value={search}

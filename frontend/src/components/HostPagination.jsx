@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 function HostPagination({ currentPage, totalPages, totalEntries, pageSize, onPageChange }) {
-  const startEntry = (currentPage - 1) * pageSize + 1;
+  const startEntry = totalEntries ? (currentPage - 1) * pageSize + 1 : 0;
   const endEntry = Math.min(currentPage * pageSize, totalEntries);
 
   return (

@@ -8,6 +8,7 @@ function HostSearchBar({ placeholder, value, onChange, id }) {
         type="text"
         className="host-search-bar__input"
         placeholder={placeholder}
+        aria-label={placeholder}
         value={value}
         onChange={onChange}
         id={id}

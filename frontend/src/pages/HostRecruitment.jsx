@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Plus, Briefcase, Users, CalendarCheck, UserCheck, Inbox, X } from 'lucide-react';
+import { Plus, Briefcase, Users, CalendarCheck, UserCheck, Inbox, Trash2 } from 'lucide-react';
 import HostPageHeader from '../components/HostPageHeader';
 import HostStatCard from '../components/HostStatCard';
 import HostModal from '../components/HostModal';
@@ -115,10 +115,10 @@ function HostRecruitment() {
   };
 
   return (
-    <div className="host-recruitment">
+    <div className="host-workspace host-recruitment">
       <HostPageHeader
-        title={<>Recruitment <em>Dashboard</em></>}
-        subtitle="Manage vacancies, view recruitment processes, and analyze applicant profiles."
+        title={<>Club <em>Recruitment</em></>}
+        subtitle="Publish roles and track applications, interviews and hiring."
         action={
           <button className="host-recruitment__publish-btn" onClick={() => {
             setAttachForm(false);
@@ -158,33 +158,31 @@ function HostRecruitment() {
         />
       </div>
 
-      <section className="host-recruitment__section">
-        <h2 className="host-recruitment__section-title">Active Recruitment Roles</h2>
+      <section>
+        <div className="workspace-heading"><h2>Recruitment <em>roles</em></h2></div>
         {vacancies.length > 0 ? (
-          <div className="host-recruitment__vacancies-grid">
+          <div className="workspace-grid">
             {vacancies.map(vacancy => (
-              <div key={vacancy._id} className="host-recruitment__vacancy-card" style={{ position: 'relative' }}>
-                <button 
-                  onClick={() => handleDeleteVacancy(vacancy._id)}
-                  style={{ position: 'absolute', top: '16px', right: '16px', background: 'transparent', color: 'var(--heading)', border: 'none', width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', opacity: 0.6, transition: 'opacity 0.2s' }}
-                  onMouseEnter={(e) => e.currentTarget.style.opacity = 1}
-                  onMouseLeave={(e) => e.currentTarget.style.opacity = 0.6}
-                  title="Delete Vacancy"
-                >
-                  <X size={16} strokeWidth={2.5} />
-                </button>
-                <h3 className="host-recruitment__vacancy-title">{vacancy.title}</h3>
-                <p className="host-recruitment__vacancy-desc">{vacancy.description}</p>
-                <div className="host-recruitment__vacancy-meta">
-                  <span style={{ background: 'var(--accent-soft)', padding: '2px 8px', borderRadius: 'var(--radius-full)' }}>{vacancy.type || 'Role'}</span>
-                  <span>•</span>
-                  <span>Ends {new Date(vacancy.deadline).toLocaleDateString()}</span>
+              <article key={vacancy._id} className="workspace-panel organizer-role">
+                <div className="workspace-heading">
+                  <span className="workspace-label">{vacancy.type || 'Role'}</span>
+                  <button className="workspace-icon" onClick={() => handleDeleteVacancy(vacancy._id)}
+                    title="Delete Vacancy" aria-label="Delete Vacancy"><Trash2 size={16} /></button>
                 </div>
-              </div>
+                <h3 className="workspace-title">{vacancy.title}</h3>
+                <p>{vacancy.description}</p>
+                <footer>
+                  <span className="workspace-inline">
+                    <CalendarCheck size={16} />
+                    {vacancy.deadline ? `Ends ${new Date(vacancy.deadline).toLocaleDateString()}` : 'No deadline listed'}
+                  </span>
+                  {vacancy.status && <span className="workspace-pill">{vacancy.status}</span>}
+                </footer>
+              </article>
             ))}
           </div>
         ) : (
-          <div className="host-recruitment__empty">
+          <div className="workspace-panel workspace-empty">
             <Inbox size={48} strokeWidth={1.2} />
             <p className="host-recruitment__empty-text">No active recruitment roles published.</p>
             <p className="host-recruitment__empty-hint">Click "Publish Vacancy" to create your first role listing.</p>

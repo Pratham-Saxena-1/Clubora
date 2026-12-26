@@ -104,7 +104,7 @@ function HostRegistrations() {
 
     return (
       <tr key={reg._id}>
-        <td>
+        <td data-label={columns[0]}>
           <div className="host-data-table__participant">
             <div className="host-data-table__participant-avatar">{student.name ? student.name.substring(0, 2).toUpperCase() : 'ST'}</div>
             <div className="host-data-table__participant-info">
@@ -113,9 +113,9 @@ function HostRegistrations() {
             </div>
           </div>
         </td>
-        <td className="host-registrations__event-name">{eventName}</td>
-        <td className="host-registrations__date">{regDate}</td>
-        <td>
+        <td data-label={columns[1]} className="host-registrations__event-name">{eventName}</td>
+        <td data-label={columns[2]} className="host-registrations__date">{regDate}</td>
+        <td data-label={columns[3]}>
           {reg.paymentVerified ? (
             <span className="rc-status-pill" style={{ color: 'var(--ink)' }}>
               <CheckCircle size={14} /> Verified
@@ -128,15 +128,15 @@ function HostRegistrations() {
             <span style={{ color: 'var(--text-muted)', fontSize: '13px' }}>N/A (Free)</span>
           )}
         </td>
-        <td>
-          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+        <td data-label={columns[4]}>
+          <div className="workspace-inline">
             <button
               className="host-data-table__action-btn"
               aria-label="View Details"
               title="View Details"
               onClick={() => setModalData(reg)}
             >
-              <FileText size={14} strokeWidth={2} />
+              <FileText size={14} /> Details
             </button>
 
             {(() => {
@@ -154,7 +154,7 @@ function HostRegistrations() {
                     rel="noopener noreferrer"
                     className="host-data-table__action-btn"
                     title="View Screenshot"
-                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4px' }}
+                    aria-label="View payment screenshot"
                     onClick={() => {
                       setViewedScreenshots(prev => {
                         const newSet = new Set(prev);
@@ -186,40 +186,42 @@ function HostRegistrations() {
   };
 
   return (
-    <div className="host-registrations">
+    <div className="host-workspace host-records host-registrations">
       <HostPageHeader
         title={<>Registration <em>Ledger</em></>}
-        subtitle="Search, track, and verify student event registrations and payments."
+        subtitle="Find registrations, review responses and verify event payments."
+        action={
+          <button onClick={exportToExcel} className="host-modal__btn host-modal__btn--primary">
+            <Download size={16} /> Export Excel
+          </button>
+        }
       />
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-md)' }}>
+      <div className="workspace-tools">
         <HostSearchBar
           placeholder="Search registrations or events…"
           value={search}
           onChange={(e) => { setSearch(e.target.value); setCurrentPage(1); }}
           id="registrations-search"
         />
-        <div style={{ display: 'flex', gap: 'var(--space-sm)' }}>
-          <select
-            value={eventFilter}
-            onChange={e => { setEventFilter(e.target.value); setCurrentPage(1); }}
-            className="host-tickets__filter"
-          >
-            <option value="">All Events</option>
-            {events.map(ev => <option key={ev} value={ev}>{ev}</option>)}
-          </select>
-          <select
-            value={dateFilter}
-            onChange={e => { setDateFilter(e.target.value); setCurrentPage(1); }}
-            className="host-tickets__filter"
-          >
-            <option value="">All Dates</option>
-            {dates.map(d => <option key={d} value={d}>{d}</option>)}
-          </select>
-          <button onClick={exportToExcel} className="host-modal__btn host-modal__btn--secondary" style={{ padding: '8px 16px' }}>
-            <Download size={16} /> Export Excel
-          </button>
-        </div>
+        <select
+          aria-label="Filter by event"
+          value={eventFilter}
+          onChange={e => { setEventFilter(e.target.value); setCurrentPage(1); }}
+          className="host-tickets__filter"
+        >
+          <option value="">All Events</option>
+          {events.map(ev => <option key={ev} value={ev}>{ev}</option>)}
+        </select>
+        <select
+          aria-label="Filter by date"
+          value={dateFilter}
+          onChange={e => { setDateFilter(e.target.value); setCurrentPage(1); }}
+          className="host-tickets__filter"
+        >
+          <option value="">All Dates</option>
+          {dates.map(d => <option key={d} value={d}>{d}</option>)}
+        </select>
       </div>
 
       {loading ? (

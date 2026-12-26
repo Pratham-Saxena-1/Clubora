@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import TempleCurtain from '../components/TempleCurtain';
 import CluboraMark from '../components/CluboraMark';
+import CluboraIntro from '../components/CluboraIntro';
 import './LandingPage.css';
 
 const PORTALS = {
@@ -142,6 +143,7 @@ function Workflow() {
 }
 
 export default function LandingPage() {
+  const [introDone, setIntroDone] = useState(false);
   const [category, setCategory] = useState('All');
   const [active, setActive] = useState(FEATURES[0]);
   const ActiveIcon = active.icon;
@@ -155,6 +157,7 @@ export default function LandingPage() {
 
   return (
     <div className="landing">
+      {!introDone && <CluboraIntro onComplete={() => setIntroDone(true)} />}
       <Header />
       <main>
         <section id="landing-hero" className="landing__hero ink-landscape">

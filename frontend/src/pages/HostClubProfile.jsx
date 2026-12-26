@@ -1,13 +1,11 @@
 import { useState, useEffect } from 'react';
-import { Plus, Camera, Pencil, Image as ImageIcon, X, Phone, Mail, ChevronLeft, ChevronRight, AlertCircle } from 'lucide-react';
+import { Plus, Camera, Trash2, Image as ImageIcon, X, Phone, Mail, ChevronLeft, ChevronRight, AlertCircle } from 'lucide-react';
 import HostPageHeader from '../components/HostPageHeader';
 import LatticeLoader from '../components/LatticeLoader';
 import HostModal from '../components/HostModal';
 import { useToast } from '../context/ToastContext';
-import { useNavigate } from 'react-router-dom';
+import { assetUrl } from '../data/studentDashboard';
 import api from '../api/axios';
-const teamMembers = [];
-const pastEvents = [];
 
 function HostClubProfile() {
   const [clubInfo, setClubInfo] = useState(null);
@@ -21,12 +19,10 @@ function HostClubProfile() {
   const [memberDetails, setMemberDetails] = useState(null);
   const [photoPreview, setPhotoPreview] = useState(null);
   const [photoError, setPhotoError] = useState('');
-  const [uploadingGallery, setUploadingGallery] = useState(false);
   const [eventThumbnailPreview, setEventThumbnailPreview] = useState(null);
   const [eventPhotos, setEventPhotos] = useState([]);
 
   const { addToast } = useToast();
-  const navigate = useNavigate();
 
   useEffect(() => {
     fetchClub();
@@ -236,13 +232,13 @@ function HostClubProfile() {
   // CREATE CLUB VIEW
   if (!clubInfo) {
     return (
-      <div className="host-club-profile">
+      <div className="host-workspace club-onboarding">
         <HostPageHeader
           title={<>Register Your <em>Club</em></>}
           subtitle="Before you can publish events and vacancies, you must register your club details."
         />
-        <section className="host-club-profile__card" style={{ maxWidth: '600px', margin: '32px auto' }}>
-          <form onSubmit={handleCreateClub} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+        <section className="workspace-panel">
+          <form onSubmit={handleCreateClub}>
             <div className="host-modal__field" style={{ marginBottom: 0 }}>
               <label className="host-modal__label">Club Name</label>
               <input name="name" type="text" className="host-modal__input" placeholder="e.g. University Chess Club" required />
@@ -274,205 +270,103 @@ function HostClubProfile() {
 
   // CLUB PROFILE VIEW
   return (
-    <div className="host-club-profile">
-      <HostPageHeader
-        title={<>Club <em>Profile</em></>}
-        subtitle="Manage your club's public profile, team hierarchy, and contact information."
-      />
-
-      <div className="host-club-profile__grid">
-        <div className="host-club-profile__main">
-          {/* Team Hierarchy */}
-          <section className="host-club-profile__card">
-            <h2 className="host-club-profile__card-title">Manage Club Team Hierarchy</h2>
-            <div className="host-club-profile__hierarchy">
-              <div className="hierarchy-levels" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', overflowX: 'auto', paddingBottom: '16px' }}>
-                <div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
-                  <div className="hierarchy-tree__content" onClick={() => setMemberDetails({ _id: clubInfo.hostId?._id, name: clubInfo.hostId?.name || 'You', role: 'President', isHost: true, photo: clubInfo.hostId?.profilePic ? `http://localhost:5000${clubInfo.hostId.profilePic}` : null })} style={{ display: 'flex', alignItems: 'center', gap: '12px', textAlign: 'left', minWidth: '180px' }}>
-                    {clubInfo.hostId?.profilePic ? (
-                      <img src={`http://localhost:5000${clubInfo.hostId.profilePic}`} alt="President" style={{ width: '40px', height: '40px', borderRadius: '50%', objectFit: 'cover' }} />
-                    ) : (
-                      <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--card-3)', color: 'var(--ink)', border: '1px solid var(--border-strong)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
-                        {(clubInfo.hostId?.name || 'Y')[0].toUpperCase()}
-                      </div>
-                    )}
-                    <div>
-                      <div style={{ fontWeight: 'bold', fontSize: '14px' }}>{clubInfo.hostId?.name || 'You'}</div>
-                      <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>President</div>
-                    </div>
-                  </div>
-                </div>
-                {getMembersByLevel().map((levelMembers, idx) => (
-                  <div key={idx} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%' }}>
-                    <div style={{ width: '2px', height: '24px', background: 'var(--border)' }}></div>
-
-                    <div style={{ display: 'flex', position: 'relative', paddingTop: levelMembers.length > 1 ? '16px' : '0', justifyContent: 'center', width: '100%' }}>
-                      {levelMembers.length > 1 && (
-                        <div style={{ position: 'absolute', top: 0, left: '50%', width: `calc(100% - ${100 / levelMembers.length}%)`, transform: 'translateX(-50%)', height: '2px', background: 'var(--border)' }}></div>
-                      )}
-
-                      {levelMembers.map((member, mIdx) => (
-                        <div key={member._id} style={{ flex: 1, position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '0 8px', minWidth: '160px', maxWidth: '240px' }}>
-                          {levelMembers.length > 1 && (
-                            <div style={{ position: 'absolute', top: 0, width: '2px', height: '16px', background: 'var(--border)' }}></div>
-                          )}
-                          <div className="hierarchy-tree__content" style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '10px', textAlign: 'left', width: '100%' }} onClick={() => setMemberDetails({ ...member, photo: member.photoUrl ? `http://localhost:5000${member.photoUrl}` : null })}>
-                            <div
-                              style={{ position: 'absolute', top: '-8px', right: '-8px', background: 'var(--card-2)', color: 'var(--text)', borderRadius: '50%', width: '22px', height: '22px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', border: '1px solid var(--border-strong)', zIndex: 10 }}
-                              onClick={(e) => handleRemoveMember(member._id, e)}
-                              title="Remove Member"
-                            >
-                              <X size={12} strokeWidth={3} />
-                            </div>
-                            {member.photoUrl ? (
-                              <img src={`http://localhost:5000${member.photoUrl}`} alt={member.name} style={{ width: '32px', height: '32px', borderRadius: '50%', objectFit: 'cover' }} />
-                            ) : (
-                              <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'var(--bg-tertiary)', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', flexShrink: 0 }}>
-                                {member.name[0].toUpperCase()}
-                              </div>
-                            )}
-                            <div style={{ overflow: 'hidden' }}>
-                              <div style={{ fontWeight: 'bold', fontSize: '13px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{member.name}</div>
-                              <div style={{ fontSize: '11px', color: 'var(--text-secondary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{member.role}</div>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <button className="host-club-profile__add-member" onClick={() => setIsModalOpen(true)} style={{ marginTop: 'var(--space-xl)' }}>
-                <Plus size={20} strokeWidth={2} />
-                <span>Add Team Member</span>
-              </button>
-            </div>
-          </section>
-
-          {/* Past Events Gallery View */}
-          <section className="host-club-profile__card">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-              <h2 className="host-club-profile__card-title" style={{ marginBottom: 0 }}>Past Events Showcase</h2>
-              <button className="host-modal__btn host-modal__btn--primary" style={{ padding: '6px 12px', fontSize: '13px', display: 'flex', gap: '6px', alignItems: 'center' }} onClick={() => setIsPastEventModalOpen(true)}>
-                <Plus size={14} /> Add Past Event
-              </button>
-            </div>
-            {pastEvents.length > 0 ? (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 'var(--space-md)' }}>
-                {pastEvents.map(evt => (
-                  <div
-                    key={evt.id}
-                    style={{
-                      position: 'relative',
-                      height: '140px',
-                      background: 'var(--bg-tertiary)',
-                      borderRadius: 'var(--radius-md)',
-                      overflow: 'hidden',
-                      cursor: 'pointer',
-                      border: '1px solid var(--border)',
-                      transition: 'all var(--transition-fast)'
-                    }}
-                    onClick={() => openGallery(evt)}
-                    onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--border-strong)'}
-                    onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border)'}
-                  >
-                    {(evt.thumbnailUrl || (evt.images && evt.images.length > 0)) ? (
-                      <>
-                        <img src={`http://localhost:5000${evt.thumbnailUrl || evt.images[0]}`} alt={evt.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                        <div style={{ position: 'absolute', inset: 0, background: 'var(--overlay)', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', padding: 'var(--space-sm)' }}>
-                          <span style={{ fontSize: 'var(--font-xs)', fontWeight: 600, color: 'var(--heading)' }}>{evt.title}</span>
-                          <span style={{ fontSize: '10px', color: 'var(--text)' }}>{evt.images.length} Photos</span>
-                        </div>
-                      </>
-                    ) : (
-                      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--text-tertiary)' }}>
-                        <ImageIcon size={24} strokeWidth={1.5} style={{ marginBottom: '8px' }} />
-                        <span style={{ fontSize: 'var(--font-xs)', fontWeight: 600 }}>{evt.title}</span>
-                        <span style={{ fontSize: '10px' }}>No photos</span>
-                      </div>
-                    )}
-
-                    {/* Delete button (X) */}
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation(); // prevent opening gallery modal
-                        handleRemoveGallery(evt._id || evt.id);
-                      }}
-                      style={{
-                        position: 'absolute',
-                        top: '8px',
-                        right: '8px',
-                        background: 'var(--card-2)',
-                        border: '1px solid var(--border-strong)',
-                        color: 'var(--ink)',
-                        borderRadius: '50%',
-                        width: '24px',
-                        height: '24px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        cursor: 'pointer',
-                        transition: 'background 200ms ease'
-                      }}
-                      onMouseEnter={(e) => e.currentTarget.style.background = 'var(--overlay-strong)'}
-                      onMouseLeave={(e) => e.currentTarget.style.background = 'var(--overlay)'}
-                      aria-label="Remove Event"
-                    >
-                      <X size={14} strokeWidth={3} />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="host-club-profile__empty-state">
-                <Camera size={40} strokeWidth={1.2} />
-                <p className="host-club-profile__empty-text">No past events to showcase yet.</p>
-                <p className="host-club-profile__empty-hint">Events will appear here after they conclude.</p>
-              </div>
-            )}
-          </section>
-        </div>
-
-        <div className="host-club-profile__sidebar">
-          {/* About Us */}
-          <section className="host-club-profile__card">
-            <h2 className="host-club-profile__card-title">About {clubInfo.name}</h2>
-            <p className="host-club-profile__about-text">{clubInfo.description}</p>
-            {clubInfo.categories && clubInfo.categories.length > 0 && (
-              <span className="host-club-profile__category-tag" style={{ marginTop: '16px', display: 'inline-block' }}>{clubInfo.categories[0]}</span>
-            )}
-          </section>
-
-          {/* Connect Contacts */}
-          <section className="host-club-profile__card">
-            <div className="host-club-profile__card-header">
-              <h2 className="host-club-profile__card-title">Connect Contacts</h2>
-            </div>
-            <div className="host-club-profile__contacts" style={{ display: 'flex', gap: '16px' }}>
-              <a href={`mailto:${clubInfo.hostId?.settings?.presidentEmail || clubInfo.hostId?.email || 'contact@' + clubInfo.name.replace(/\s+/g, '').toLowerCase() + '.edu'}`} className="host-club-profile__contact-tile" target="_blank" rel="noopener noreferrer" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
-                <Mail size={18} strokeWidth={1.8} />
-                <span>Email</span>
+    <div className="host-workspace host-club-profile">
+      <HostPageHeader title={<>Club <em>Profile</em></>}
+        subtitle="Manage your public profile, team hierarchy and event galleries." />
+      <div className="organizer-profile">
+        <aside className="workspace-panel organizer-bio">
+          <div className="organizer-emblem">
+            {clubInfo.logo ? <img src={assetUrl(clubInfo.logo)} alt="" /> : clubInfo.name.slice(0, 2).toUpperCase()}
+          </div>
+          <h2 className="workspace-title">{clubInfo.name}</h2>
+          <div className="workspace-inline">
+            {clubInfo.categories?.map(category => <span className="workspace-pill" key={category}>{category}</span>)}
+          </div>
+          <p className="host-club-profile__about-text">{clubInfo.description}</p>
+          <h3>Contact <em>details</em></h3>
+          <div className="organizer-contacts">
+            <a href={`mailto:${clubInfo.hostId?.settings?.presidentEmail || clubInfo.hostId?.email || 'contact@' + clubInfo.name.replace(/\s+/g, '').toLowerCase() + '.edu'}`} className="host-club-profile__contact-tile" target="_blank" rel="noopener noreferrer">
+              <Mail size={18} strokeWidth={1.8} />
+              <span>Email</span>
+            </a>
+            {(clubInfo.hostId?.contactNumber || clubInfo.contactNumber) && (
+              <a href={`tel:${clubInfo.hostId?.contactNumber || clubInfo.contactNumber}`} className="host-club-profile__contact-tile">
+                <Phone size={18} strokeWidth={1.8} />
+                <span>Phone</span>
               </a>
-              {(clubInfo.hostId?.contactNumber || clubInfo.contactNumber) && (
-                <a href={`tel:${clubInfo.hostId?.contactNumber || clubInfo.contactNumber}`} className="host-club-profile__contact-tile" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
-                  <Phone size={18} strokeWidth={1.8} />
-                  <span>Phone</span>
-                </a>
-              )}
-              {(clubInfo.hostId?.settings?.instagramUrl || clubInfo.instagram) && (
-                <a href={clubInfo.hostId?.settings?.instagramUrl?.startsWith('http') ? clubInfo.hostId?.settings?.instagramUrl : `https://instagram.com/${(clubInfo.hostId?.settings?.instagramUrl || clubInfo.instagram)?.replace('@', '')}`} className="host-club-profile__contact-tile" target="_blank" rel="noopener noreferrer" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
-                  <svg className="host-club-profile__contact-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                  </svg>
-                  <span>Instagram</span>
-                </a>
-              )}
+            )}
+            {(clubInfo.hostId?.settings?.instagramUrl || clubInfo.instagram) && (
+              <a href={clubInfo.hostId?.settings?.instagramUrl?.startsWith('http') ? clubInfo.hostId?.settings?.instagramUrl : `https://instagram.com/${(clubInfo.hostId?.settings?.instagramUrl || clubInfo.instagram)?.replace('@', '')}`} className="host-club-profile__contact-tile" target="_blank" rel="noopener noreferrer">
+                <svg className="host-club-profile__contact-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span>Instagram</span>
+              </a>
+            )}
+          </div>
+        </aside>
+        <section className="workspace-panel">
+          <div className="workspace-heading">
+            <h2>Team <em>hierarchy</em></h2>
+            <button className="host-modal__btn host-modal__btn--primary" onClick={() => setIsModalOpen(true)}>
+              <Plus size={16} />Add Team Member
+            </button>
+          </div>
+          <div className="organizer-roster">
+            <div className="organizer-level">
+              <TeamMember member={{
+                ...clubInfo.hostId, name: clubInfo.hostId?.name || 'You', role: 'President',
+                photoUrl: clubInfo.hostId?.profilePic, email: clubInfo.hostId?.settings?.presidentEmail || clubInfo.hostId?.email,
+                isHost: true
+              }} onView={setMemberDetails} />
             </div>
-          </section>
-        </div>
+            {getMembersByLevel().map((members, level) => (
+              <div key={level} className="organizer-level">
+                {members.map(member => (
+                  <TeamMember member={member} key={member._id} onView={setMemberDetails} onRemove={handleRemoveMember} />
+                ))}
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
+      <section className="organizer-showcase">
+        <div className="workspace-heading">
+          <h2>Past events <em>showcase</em></h2>
+          <button className="host-modal__btn host-modal__btn--primary" onClick={() => setIsPastEventModalOpen(true)}>
+            <Plus size={16} /> Add Past Event
+          </button>
+        </div>
+        {pastEvents.length ? (
+          <div className="workspace-grid">
+            {pastEvents.map(evt => (
+              <article key={evt.id} className="organizer-album workspace-panel">
+                <button className="organizer-album-open" onClick={() => openGallery(evt)}>
+                  <span className="organizer-cover">
+                    {evt.thumbnailUrl || evt.images.length ? (
+                      <img src={assetUrl(evt.thumbnailUrl || evt.images[0])} alt="" />
+                    ) : <ImageIcon size={26} />}
+                  </span>
+                  <span className="organizer-caption">
+                    <strong>{evt.title}</strong>
+                    <span className="workspace-pill">{evt.images.length ? `${evt.images.length} ${evt.images.length === 1 ? 'photo' : 'photos'}` : 'No photos'}</span>
+                  </span>
+                </button>
+                <button className="workspace-icon" aria-label="Remove Event" title="Remove Event"
+                  onClick={() => handleRemoveGallery(evt._id || evt.id)}><Trash2 size={16} /></button>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="workspace-panel workspace-empty">
+            <Camera size={32} strokeWidth={1.35} />
+            <h3>No past events to showcase yet.</h3>
+            <p>Use Add Past Event to create your first gallery.</p>
+          </div>
+        )}
+      </section>
 
       {/* Add Member Modal */}
       <HostModal
@@ -549,49 +443,41 @@ function HostClubProfile() {
         title={galleryEvent?.title}
       >
         {galleryEvent && (
-          <div className="arc-gallery-wrapper">
+          <div className="organizer-gallery">
             {expandedPhotoIndex !== null ? (
-              <div className="arc-gallery-expanded" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 20px', position: 'relative', height: '100%' }}>
-                <div style={{ position: 'relative', display: 'inline-block' }}>
-                  <img src={`http://localhost:5000${galleryEvent.images[expandedPhotoIndex]}`} alt="Expanded view" className="arc-gallery-expanded-img" style={{ maxHeight: '80vh', maxWidth: '100%', display: 'block', objectFit: 'contain' }} />
-
-                  {/* Left Arrow */}
-                  <button className="arc-gallery-nav-btn" onClick={(e) => { e.stopPropagation(); setExpandedPhotoIndex(prev => prev > 0 ? prev - 1 : galleryEvent.images.length - 1); }} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', background: 'var(--card-2)', border: '1px solid var(--border-strong)', color: 'var(--ink)', width: '34px', height: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', cursor: 'pointer', zIndex: 20 }}>
-                    <ChevronLeft size={16} strokeWidth={2.5} />
+              <div className="organizer-slide">
+                <img src={assetUrl(galleryEvent.images[expandedPhotoIndex])} alt={`Event photo ${expandedPhotoIndex + 1}`} />
+                <div className="workspace-inline">
+                  <button className="workspace-icon" aria-label="Previous photo"
+                    onClick={() => setExpandedPhotoIndex(prev => prev > 0 ? prev - 1 : galleryEvent.images.length - 1)}>
+                    <ChevronLeft size={18} />
                   </button>
-
-                  {/* Right Arrow */}
-                  <button className="arc-gallery-nav-btn" onClick={(e) => { e.stopPropagation(); setExpandedPhotoIndex(prev => prev < galleryEvent.images.length - 1 ? prev + 1 : 0); }} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'var(--card-2)', border: '1px solid var(--border-strong)', color: 'var(--ink)', width: '34px', height: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', cursor: 'pointer', zIndex: 20 }}>
-                    <ChevronRight size={16} strokeWidth={2.5} />
+                  <span>{expandedPhotoIndex + 1} / {galleryEvent.images.length}</span>
+                  <button className="workspace-icon" aria-label="Next photo"
+                    onClick={() => setExpandedPhotoIndex(prev => prev < galleryEvent.images.length - 1 ? prev + 1 : 0)}>
+                    <ChevronRight size={18} />
                   </button>
-
-                  {/* Close Cross */}
-                  <button className="arc-gallery-close-btn" onClick={() => setExpandedPhotoIndex(null)} style={{ position: 'absolute', top: '12px', right: '12px', background: 'transparent', border: 'none', color: 'var(--heading)', cursor: 'pointer', zIndex: 30, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <X size={24} strokeWidth={2.5} />
+                  <button className="host-modal__btn host-modal__btn--secondary" onClick={() => setExpandedPhotoIndex(null)}>
+                    All photos
                   </button>
                 </div>
               </div>
             ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-                <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '0 16px', marginBottom: '16px' }}>
-                  <label className="host-modal__btn host-modal__btn--primary" style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 12px', fontSize: '13px' }}>
-                    <Plus size={14} /> Upload More Photos
-                    <input type="file" multiple accept="image/*" style={{ display: 'none' }} onChange={handleUploadMore} />
-                  </label>
-                </div>
+              <>
+                <label className="host-modal__btn host-modal__btn--primary">
+                  <Plus size={14} /> Upload More Photos
+                  <input type="file" multiple accept="image/*" className="workspace-file" onChange={handleUploadMore} />
+                </label>
                 {(galleryEvent.images?.length > 0) ? (
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: '16px', padding: '16px', overflowY: 'auto', flex: 1, minHeight: '300px' }}>
-                    {(galleryEvent.images || []).filter(Boolean).map((img, idx) => (
-                      <div key={idx} style={{ position: 'relative', width: '100%', aspectRatio: '1', borderRadius: '8px', overflow: 'hidden', border: '1px solid var(--border)', cursor: 'pointer', background: 'var(--card-3)' }}>
-                        <img
-                          src={`http://localhost:5000${img}`}
-                          alt={`Event photo ${idx + 1}`}
-                          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                          onClick={() => setExpandedPhotoIndex(idx)}
-                        />
+                  <div className="organizer-photo-grid">
+                    {galleryEvent.images.map((img, idx) => img && (
+                      <div key={idx}>
+                        <button type="button" className="organizer-photo" onClick={() => setExpandedPhotoIndex(idx)}>
+                          <img src={assetUrl(img)} alt={`Event photo ${idx + 1}`} />
+                        </button>
                         <button
                           onClick={(e) => { e.stopPropagation(); handleDeletePhoto(img); }}
-                          style={{ position: 'absolute', top: '8px', right: '8px', background: 'var(--card-2)', border: '1px solid var(--border-strong)', color: 'var(--ink)', borderRadius: '50%', width: '24px', height: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+                          className="workspace-icon"
                           title="Remove Photo"
                         >
                           <X size={14} strokeWidth={2.5} />
@@ -600,11 +486,11 @@ function HostClubProfile() {
                     ))}
                   </div>
                 ) : (
-                  <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)', minHeight: '200px' }}>
+                  <div className="workspace-empty">
                     No photos uploaded yet.
                   </div>
                 )}
-              </div>
+              </>
             )}
           </div>
         )}
@@ -683,32 +569,41 @@ function HostClubProfile() {
         title="Member Details"
       >
         {memberDetails && (
-          <div className="host-club-profile__member-detail-modal" style={{ position: 'relative' }}>
-            <div className="host-club-profile__member-avatar" style={{ width: '100px', height: '100px', margin: '0 auto var(--space-md)' }}>
-              {memberDetails.photo ? (
-                <img src={memberDetails.photo} alt={memberDetails.name} className="host-club-profile__member-photo" />
-              ) : (
-                <span className="host-club-profile__member-initials" style={{ fontSize: 'var(--font-3xl)' }}>
-                  {memberDetails.initials || memberDetails.name.split(' ').map(n => n[0]).join('')}
-                </span>
-              )}
+          <div className="organizer-person-detail">
+            <MemberPortrait member={memberDetails} />
+            <div>
+              <h3 className="workspace-title">{memberDetails.name}</h3>
+              <span className="workspace-pill">{memberDetails.role}</span>
             </div>
-            <h3 className="host-club-profile__member-name" style={{ textAlign: 'center', fontSize: 'var(--font-lg)' }}>{memberDetails.name}</h3>
-            <span className="host-club-profile__role-tag" style={{ display: 'block', width: 'fit-content', margin: '0 auto var(--space-lg)' }}>{memberDetails.role}</span>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', background: 'var(--bg-tertiary)', padding: '16px', borderRadius: '12px', marginTop: '16px', border: '1px solid var(--border)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--text-secondary)', fontSize: '14px' }}>
-                <Mail size={16} />
-                <span>{memberDetails.email ? memberDetails.email : (memberDetails.isHost ? (clubInfo.hostId?.name ? `${clubInfo.hostId.name.split(' ')[0].toLowerCase()}@clubora.com` : 'you@clubora.com') : `${memberDetails.name.split(' ')[0].toLowerCase()}.${memberDetails.name.split(' ')[1] ? memberDetails.name.split(' ')[1].charAt(0).toLowerCase() : ''}@eventx.edu`)}</span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--text-secondary)', fontSize: '14px' }}>
-                <Phone size={16} />
-                <span>{memberDetails.contactNumber || 'No contact number provided'}</span>
-              </div>
-            </div>
+            <p><Mail size={16} />{memberDetails.email || 'No email provided'}</p>
+            <p><Phone size={16} />{memberDetails.contactNumber || 'No contact number provided'}</p>
           </div>
         )}
       </HostModal>
+    </div>
+  );
+}
+
+function MemberPortrait({ member }) {
+  return (
+    <span className="organizer-portrait" aria-hidden="true">
+      {member.photoUrl ? <img src={assetUrl(member.photoUrl)} alt="" />
+        : (member.initials || member.name.split(' ').map(n => n[0]).join('')).slice(0, 2)}
+    </span>
+  );
+}
+
+function TeamMember({ member, onView, onRemove }) {
+  return (
+    <div className="organizer-member">
+      <button type="button" onClick={() => onView(member)}>
+        <MemberPortrait member={member} />
+        <span>{member.name}<small>{member.role}</small></span>
+      </button>
+      {onRemove && (
+        <button className="workspace-icon" title="Remove Member" aria-label={`Remove ${member.name}`}
+          onClick={e => onRemove(member._id, e)}><X size={14} /></button>
+      )}
     </div>
   );
 }

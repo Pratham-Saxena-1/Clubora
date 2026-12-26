@@ -1,6 +1,7 @@
-import { Calendar, Pencil, Eye } from 'lucide-react';
+import { Calendar, Pencil, ArrowUpRight, Trash2, MapPin } from 'lucide-react';
 import { useToast } from '../context/ToastContext';
 import { useNavigate } from 'react-router-dom';
+import { assetUrl } from '../data/studentDashboard';
 
 function HostEventCard({ event, onEdit, onDelete }) {
   const { addToast } = useToast();
@@ -26,57 +27,43 @@ function HostEventCard({ event, onEdit, onDelete }) {
     }
   };
 
-  const formattedDate = event.dateTime ? new Date(event.dateTime).toLocaleDateString() : (event.date || 'TBA');
-  const formattedTime = event.dateTime ? new Date(event.dateTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : (event.time || 'TBA');
+  const date = event.dateTime ? new Date(event.dateTime) : null;
+  const formattedDate = date ? date.toLocaleDateString() : (event.date || 'TBA');
+  const formattedTime = date ? date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : (event.time || 'TBA');
 
   return (
-    <div className="host-event-card">
+    <article className="host-event-card">
       <div className="host-event-card__cover">
         {event.coverImage ? (
-          <img src={event.coverImage} alt={event.title} className="host-event-card__cover-img" />
-        ) : (
-          <div className="host-event-card__cover-placeholder">
-            <Calendar size={32} strokeWidth={1.5} />
+          <img src={assetUrl(event.coverImage)} alt={event.title} loading="lazy" className="host-event-card__cover-img" />
+        ) : date && (
+          <div className="organizer-event-date" aria-hidden="true">
+            {date.toLocaleDateString(undefined, { day: '2-digit' })}
+            <span className="workspace-label">{date.toLocaleDateString(undefined, { month: 'long' })}</span>
           </div>
         )}
+        <span className="workspace-pill">{event.isPaid && event.fee > 0 ? `Paid · ₹${event.fee}` : 'Free'}</span>
         {onDelete && (
-          <button
-            onClick={handleDelete}
-            style={{ position: 'absolute', top: '8px', right: '8px', background: 'var(--card-2)', color: 'var(--text)', border: '1px solid var(--border-strong)', borderRadius: '50%', width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 10 }}
-            aria-label="Delete event"
-          >
-            <span style={{ fontSize: '16px', lineHeight: 1 }}>&times;</span>
+          <button type="button" className="workspace-icon" onClick={handleDelete} aria-label="Delete event" title="Delete event">
+            <Trash2 size={16} />
           </button>
         )}
       </div>
-
       <div className="host-event-card__body">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-          <h3 className="host-event-card__title" style={{ flex: 1, paddingRight: '8px' }}>{event.title}</h3>
-          <span style={{ background: 'var(--card-3)', border: '1px solid var(--border-strong)', color: 'var(--text)', fontFamily: 'var(--font-label)', fontSize: '0.75rem', fontWeight: 600, padding: '3px 10px', borderRadius: '9999px', whiteSpace: 'nowrap' }}>
-            {event.isPaid && event.fee > 0 ? `Paid · ₹${event.fee}` : 'Free'}
-          </span>
-        </div>
-        <div className="host-event-card__date">
-          <Calendar size={14} strokeWidth={1.8} />
-          <span>{formattedDate} &middot; {formattedTime}</span>
-        </div>
+        <div className="workspace-inline"><Calendar size={15} />{formattedDate} · {formattedTime}</div>
+        <h3 className="workspace-title">{event.title}</h3>
+        {event.location && <div className="workspace-inline"><MapPin size={15} />{event.location}</div>}
         <p className="host-event-card__desc">{event.description}</p>
-
-        <div className="host-event-card__footer" style={{ justifyContent: 'flex-end' }}>
-          <div className="host-event-card__actions">
-            <button className="host-event-card__action-btn" aria-label="Edit event" onClick={handleEdit}>
-              <Pencil size={14} strokeWidth={2} />
-              <span>Edit</span>
-            </button>
-            <button className="host-event-card__action-btn" aria-label="View registrations" onClick={handleViewRegs}>
-              <Eye size={14} strokeWidth={2} />
-              <span>Regs</span>
-            </button>
-          </div>
-        </div>
+        <footer className="host-event-card__footer">
+          <button className="host-event-card__action-btn" aria-label="Edit event" onClick={handleEdit}>
+            <Pencil size={14} /> Edit
+          </button>
+          <button className="host-event-card__action-btn" aria-label="View registrations" onClick={handleViewRegs}>
+            Registrations <ArrowUpRight size={16} />
+          </button>
+        </footer>
       </div>
-    </div>
+    </article>
   );
 }
 

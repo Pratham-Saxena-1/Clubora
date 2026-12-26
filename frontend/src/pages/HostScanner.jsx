@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Html5Qrcode } from 'html5-qrcode';
-import { Camera, CheckCircle2, AlertTriangle, XCircle, Volume2, VolumeX, User, Calendar, RefreshCw } from 'lucide-react';
+import { Camera, CheckCircle2, AlertTriangle, XCircle, Volume2, VolumeX, ScanLine, Calendar } from 'lucide-react';
 import HostPageHeader from '../components/HostPageHeader';
 import LatticeLoader from '../components/LatticeLoader';
 import { useToast } from '../context/ToastContext';
@@ -176,187 +176,112 @@ export default function HostScanner() {
   const selectedEvent = events.find(e => e._id === selectedEventId);
 
   return (
-    <div className="host-scanner" style={{ maxWidth: '1100px', margin: '0 auto', paddingBottom: '40px' }}>
+    <div className="host-workspace host-scanner">
       <HostPageHeader
-        title={<>Event Gate Check-in &amp; QR <em>Scanner</em></>}
-        subtitle="Scan participant QR tickets to verify access and record attendance in real-time."
+        title={<>QR <em>Scanner</em></>}
+        subtitle="Verify tickets and record attendance at the door."
         action={
-          <button
-            onClick={() => setSoundEnabled(!soundEnabled)}
-            className="host-topbar__icon-btn"
-            style={{ width: 'auto', padding: '8px 14px', gap: '8px', display: 'inline-flex' }}
-            title={soundEnabled ? 'Mute sound' : 'Enable sound'}
-          >
+          <button className="host-modal__btn host-modal__btn--secondary"
+            onClick={() => setSoundEnabled(!soundEnabled)} aria-pressed={soundEnabled}
+            title={soundEnabled ? 'Mute sound' : 'Enable sound'}>
             {soundEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
-            <span style={{ fontSize: '13px' }}>{soundEnabled ? 'Sound On' : 'Muted'}</span>
+            {soundEnabled ? 'Sound On' : 'Muted'}
           </button>
         }
       />
 
-      {/* Event Selection Bar */}
-      <div className="card-1" style={{ marginBottom: '24px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', flex: '1 1 auto', minWidth: 0 }}>
-          <Calendar size={20} style={{ color: 'var(--accent)', flexShrink: 0 }} />
-          <span style={{ fontWeight: 600, fontSize: '14px', color: 'var(--ink)' }}>Active Event:</span>
-          <select
-            value={selectedEventId}
-            onChange={(e) => {
-              setSelectedEventId(e.target.value);
-              setScanResult(null);
-            }}
-            className="host-tickets__filter"
-            style={{ minWidth: 'min(100%, 220px)', flex: '1 1 200px' }}
-          >
-            {events.map(evt => (
-              <option key={evt._id} value={evt._id}>
-                {evt.title} ({new Date(evt.dateTime).toLocaleDateString()})
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          {!scanning ? (
-            <button
-              onClick={startScanner}
-              disabled={!selectedEventId}
-              className="host-modal__btn host-modal__btn--primary"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 20px' }}
-            >
-              <Camera size={18} />
-              Start Camera Scanner
-            </button>
-          ) : (
-            <button
-              onClick={stopScanner}
-              className="host-modal__btn host-modal__btn--secondary"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 20px' }}
-            >
-              <XCircle size={18} />
-              Stop Scanner
-            </button>
-          )}
-        </div>
-      </div>
-
-      <div className="host-scanner__grid">
-        {/* Scanner Container */}
-        <div className="card-1" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <div
-            id="qr-reader"
-            className="card-2"
-            style={{
-              width: '100%',
-              maxWidth: '440px',
-              minHeight: '260px',
-              overflow: 'hidden',
-              padding: 0
-            }}
-          />
-
-          {!scanning && (
-            <p style={{ marginTop: '16px', fontSize: '13px', color: 'var(--text-muted)', textAlign: 'center' }}>
-              Click <strong>Start Camera Scanner</strong> above to begin scanning participant tickets.
-            </p>
-          )}
-
-          {scanning && isProcessing && (
-            <div style={{ marginTop: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <LatticeLoader
-                status="working"
-                label="Verifying Ticket"
-                pattern="orbit"
-                grid={3}
-                shape="round"
-                cellSize={6}
-                gap={2}
-                fontSize={14}
-                step={90}
-                idleOpacity={0.15}
-                showTimer
-                color="var(--text)"
-              />
-            </div>
-          )}
-        </div>
-
-        {/* Scan Result Feedback Card */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-          {scanResult ? (
-            <div
-              className="card-1"
-              style={{
-                borderColor: 'var(--border-strong)',
-                animation: 'fadeInUp 0.3s ease both',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-                {scanResult.status === 'success' && <CheckCircle2 size={32} style={{ color: 'var(--ink)', flexShrink: 0 }} />}
-                {scanResult.status === 'warning' && <AlertTriangle size={32} style={{ color: 'var(--ink)', flexShrink: 0 }} />}
-                {scanResult.status === 'error' && <XCircle size={32} style={{ color: 'var(--ink)', flexShrink: 0 }} />}
-                <div>
-                  <span className="rc-status-pill" style={{ marginBottom: '6px' }}>
-                    {scanResult.status === 'success' ? 'Success: Confirmed' : scanResult.status === 'warning' ? 'Warning: Notice' : 'Error: Failed'}
-                  </span>
-                  <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: 'var(--ink)' }}>
-                    {scanResult.message}
-                  </h3>
-                  <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                    {new Date(scanResult.time || Date.now()).toLocaleTimeString()}
-                  </span>
-                </div>
-              </div>
-
-              {scanResult.student && (
-                <div className="card-2" style={{ marginTop: '12px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <div className="card-3" style={{ width: '48px', height: '48px', color: 'var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '18px', padding: 0, flexShrink: 0 }}>
-                      {scanResult.student.name ? scanResult.student.name[0].toUpperCase() : 'S'}
-                    </div>
-                    <div>
-                      <div style={{ fontWeight: 700, fontSize: '16px', color: 'var(--ink)' }}>
-                        {scanResult.student.name}
-                      </div>
-                      <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
-                        {scanResult.student.email}
-                      </div>
-                      {scanResult.student.contactNumber && (
-                        <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '2px' }}>
-                          Contact: {scanResult.student.contactNumber}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-          ) : (
-            <div className="card-1" style={{ borderStyle: 'dashed', borderColor: 'var(--border-strong)', textAlign: 'center', color: 'var(--text-muted)' }}>
-              <Camera size={36} strokeWidth={1.5} style={{ margin: '0 auto 12px', color: 'var(--text-muted)' }} />
-              <h4 style={{ margin: '0 0 6px', color: 'var(--ink)' }}>Awaiting Scan</h4>
-              <p style={{ margin: 0, fontSize: '14px' }}>Point camera at a participant's QR code to verify ticket entry.</p>
-            </div>
-          )}
-
-          {/* Session Attendance Stream */}
-          <div className="card-1">
-            <h4 style={{ margin: '0 0 16px', fontSize: '15px', fontWeight: 600, color: 'var(--ink)' }}>
-              Recent Check-ins ({recentCheckIns.length})
-            </h4>
-            {recentCheckIns.length === 0 ? (
-              <p style={{ fontSize: '14px', color: 'var(--text-muted)', margin: 0 }}>No check-ins recorded in this session yet.</p>
+      <div className="checkin-layout">
+        <section className="workspace-panel">
+          <label className="workspace-inline workspace-label" htmlFor="scan-event">
+            <Calendar size={16} /> Active event
+          </label>
+          <div className="checkin-options">
+            <select id="scan-event" className="host-tickets__filter" value={selectedEventId}
+              onChange={(e) => {
+                setSelectedEventId(e.target.value);
+                setScanResult(null);
+              }}>
+              {events.map(evt => (
+                <option key={evt._id} value={evt._id}>
+                  {evt.title} ({new Date(evt.dateTime).toLocaleDateString()})
+                </option>
+              ))}
+            </select>
+            {!scanning ? (
+              <button onClick={startScanner} disabled={!selectedEventId} className="host-modal__btn host-modal__btn--primary">
+                <Camera size={18} /> Start Camera Scanner
+              </button>
             ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                {recentCheckIns.map(item => (
-                  <div key={item.id} className="card-3" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '13px' }}>
-                    <span style={{ fontWeight: 600, color: 'var(--ink)' }}>{item.student?.name || 'Student'}</span>
-                    <span style={{ color: 'var(--text-muted)', fontSize: '12px' }}>{item.time}</span>
-                  </div>
-                ))}
+              <button onClick={stopScanner} className="host-modal__btn host-modal__btn--secondary">
+                <XCircle size={18} /> Stop Scanner
+              </button>
+            )}
+          </div>
+          <div className="checkin-viewfinder">
+            <div id="qr-reader" />
+            {!scanning && (
+              <div className="checkin-idle">
+                <ScanLine size={68} strokeWidth={1} />
+                <p>{selectedEvent ? 'Start the camera to scan tickets.' : 'Select an event to begin scanning.'}</p>
               </div>
             )}
           </div>
-        </div>
+          {scanning && isProcessing && (
+            <div className="checkin-progress">
+              <LatticeLoader status="working" label="Verifying Ticket" pattern="orbit" grid={3}
+                shape="round" cellSize={6} gap={2} fontSize={14} step={90} idleOpacity={0.15}
+                showTimer color="var(--text)" />
+            </div>
+          )}
+        </section>
+
+        <aside className="checkin-summary">
+          <section className="workspace-panel checkin-result" aria-live="polite">
+            {scanResult ? (
+              <>
+                <div className="workspace-inline">
+                  {scanResult.status === 'success' && <CheckCircle2 size={26} />}
+                  {scanResult.status === 'warning' && <AlertTriangle size={26} />}
+                  {scanResult.status === 'error' && <XCircle size={26} />}
+                  <strong>{scanResult.status === 'success' ? 'Success: Confirmed' : scanResult.status === 'warning' ? 'Warning: Notice' : 'Error: Failed'}</strong>
+                  <small>{new Date(scanResult.time || Date.now()).toLocaleTimeString()}</small>
+                </div>
+                <h2 className="workspace-title">{scanResult.message}</h2>
+                {scanResult.student && (
+                  <div className="workspace-person">
+                    <span aria-hidden="true">{scanResult.student.name?.[0]?.toUpperCase() || 'S'}</span>
+                    <div>
+                      <strong>{scanResult.student.name}</strong>
+                      <p>{scanResult.student.email}</p>
+                      {scanResult.student.contactNumber && <p>Contact: {scanResult.student.contactNumber}</p>}
+                    </div>
+                  </div>
+                )}
+              </>
+            ) : (
+              <>
+                <span className="workspace-label">Ticket verification</span>
+                <h2 className="workspace-title">Awaiting <em>scan</em></h2>
+                <p>Point the camera at a participant’s QR code to verify entry.</p>
+              </>
+            )}
+          </section>
+
+          <section className="workspace-panel">
+            <div className="workspace-heading">
+              <h2>Recent <em>check-ins</em></h2>
+              <span className="workspace-pill">{recentCheckIns.length}</span>
+            </div>
+            {recentCheckIns.length === 0 ? (
+              <p>No check-ins recorded in this session yet.</p>
+            ) : recentCheckIns.map(item => (
+              <div key={item.id} className="checkin-entry">
+                <strong>{item.student?.name || 'Student'}</strong>
+                <small>{item.time}</small>
+              </div>
+            ))}
+          </section>
+        </aside>
       </div>
     </div>
   );

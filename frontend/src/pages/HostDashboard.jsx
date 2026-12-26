@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Plus, ArrowRight, X } from 'lucide-react';
+import { Plus, ArrowRight, CalendarDays } from 'lucide-react';
 import HostPageHeader from '../components/HostPageHeader';
 import HostEventCard from '../components/HostEventCard';
 import HostModal from '../components/HostModal';
@@ -139,33 +139,37 @@ function HostDashboard() {
   };
 
   return (
-    <div className="host-dashboard">
+    <div className="host-workspace host-dashboard">
       <HostPageHeader
+        eyebrow={club?.name}
         title={<>Organizer <em>Overview</em></>}
-        subtitle={`Welcome back to ${club?.name || 'your'} management workspace. Monitor events, track registrations, and manage your club operations.`}
+        subtitle="Create and edit events, then review the students who registered."
         action={
           <button className="host-dashboard__create-btn" onClick={openCreateModal}>
-            <Plus size={18} strokeWidth={2} />
-            <span>Create Event</span>
+            <Plus size={18} /> Create Event
           </button>
         }
       />
 
       <section className="host-dashboard__section">
-        <h2 className="host-dashboard__section-title">Upcoming Club Events</h2>
-        <div className="host-dashboard__events-grid">
-          {events.length > 0 ? events.map((event) => (
-            <HostEventCard key={event._id || event.id} event={event} onEdit={openEditModal} onDelete={handleDeleteEvent} />
-          )) : (
-            <div style={{ color: 'var(--text-secondary)' }}>No events created yet.</div>
+        <div className="workspace-heading">
+          <h2>Club <em>Events</em></h2>
+          {events.length > 0 && (
+            <button className="host-dashboard__view-all-btn" onClick={handleViewAll}>
+              View All Events <ArrowRight size={16} />
+            </button>
           )}
         </div>
-        {events.length > 0 && (
-          <div className="host-dashboard__view-all">
-            <button className="host-dashboard__view-all-btn" onClick={handleViewAll}>
-              <span>View All Events</span>
-              <ArrowRight size={16} strokeWidth={2} />
-            </button>
+        {events.length ? (
+          <div className="workspace-grid">
+            {events.map(event => (
+              <HostEventCard key={event._id || event.id} event={event} onEdit={openEditModal} onDelete={handleDeleteEvent} />
+            ))}
+          </div>
+        ) : (
+          <div className="workspace-panel workspace-empty">
+            <CalendarDays size={32} strokeWidth={1.35} />
+            <h3>No events created yet.</h3>
           </div>
         )}
       </section>
@@ -197,7 +201,7 @@ function HostDashboard() {
               required 
             />
           </div>
-          <div style={{ display: 'flex', gap: '16px' }}>
+          <div className="workspace-pair">
             <div className="host-modal__field" style={{ flex: 1 }}>
               <label className="host-modal__label">Date</label>
               <input 
