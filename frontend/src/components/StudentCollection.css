@@ -135,7 +135,8 @@
   aspect-ratio: 2 / 1;
   overflow: hidden;
   border-radius: 19px 19px 0 0;
-  background: var(--paper) url('../assets/mountains.webp') center bottom / cover;
+  background: var(--paper) var(--mountains) center bottom / cover;
+  background-blend-mode: multiply;
   border-bottom: 1px solid var(--line);
 }
 

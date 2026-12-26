@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
-import roof from '../assets/temple.webp';
+import roof from '../assets/temple-color.webp';
 import { WIDTH, HEIGHT, STEP, makeStrands, stepCurtain } from './curtainPhysics';
+
+const beadColors = ['#90532b', '#b87d39', '#446451', '#915531', '#6f4930', '#48715d'];
 
 function drawCurtain(ctx, strands) {
   ctx.clearRect(0, 0, WIDTH, HEIGHT);
-  ctx.fillStyle = '#141414';
-  ctx.strokeStyle = '#141414';
+  ctx.strokeStyle = '#825e3b';
   ctx.lineWidth = 0.65;
 
-  for (const { points, alpha, beads } of strands) {
+  for (const [index, { points, alpha, beads }] of strands.entries()) {
+    ctx.fillStyle = beadColors[index % beadColors.length];
     ctx.beginPath();
     ctx.moveTo(points[0].x, points[0].y);
     for (let j = 1; j < points.length; j++) {
@@ -30,6 +32,7 @@ function drawCurtain(ctx, strands) {
 
     const { x, y } = points.at(-1);
     ctx.globalAlpha = alpha;
+    ctx.fillStyle = index % 3 === 0 ? '#346451' : '#a55a28';
     ctx.beginPath();
     ctx.moveTo(x, y);
     ctx.lineTo(x + 2.7, y + 5);

@@ -21,7 +21,7 @@
 }
 
 .workspace-kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
-.workspace-kicker::before { content: ''; width: 32px; flex-shrink: 0; border-top: 1px solid; }
+.workspace-kicker::before { content: ''; width: 32px; flex-shrink: 0; border-top: 1px solid var(--brass); }
 .workspace-panel {
   min-width: 0;
   border: 1px solid var(--line);
@@ -115,23 +115,25 @@
 
 /* Dashboard */
 .host-dashboard .host-page-header {
+  position: relative;
+  isolation: isolate;
   flex-direction: column;
   align-items: start;
   justify-content: center;
   padding: clamp(24px, 4cqw, 60px);
-  background: linear-gradient(90deg, white 28%, #ffffffe0 48%, transparent 76%),
-              white url('../assets/student-campus.webp') right center / auto 100% no-repeat;
+  background: var(--card-1);
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
   margin-bottom: 36px;
 }
 .host-dashboard .host-page-header__text { max-width: 58%; }
+.host-dashboard .campus-scene { mask-image: linear-gradient(90deg, transparent 28%, #0002 48%, black 76%); }
 .host-dashboard .host-page-header__subtitle { max-width: 40ch; }
 .host-dashboard .host-event-card, .host-dashboard .host-event-card__body, .organizer-role {
   display: flex;
   flex-direction: column;
 }
-.host-dashboard .host-event-card__cover { background: url('../assets/mountains.webp') center / cover; }
+.host-dashboard .host-event-card__cover { background: var(--mountains) center / cover; }
 .organizer-event-date {
   display: grid;
   height: 100%;
@@ -168,10 +170,9 @@
 .host-dashboard .host-event-card__action-btn:last-child:hover { background: #404040; }
 @container workspace (max-width: 610px) {
   .host-dashboard .host-page-header {
-    background: linear-gradient(white calc(100% - 130px), transparent calc(100% - 70px)),
-                white url('../assets/student-campus.webp') right bottom / auto 140px no-repeat;
     padding: 24px 20px 130px;
   }
+  .host-dashboard .campus-scene { height: 140px; mask-image: linear-gradient(transparent, black 20%); }
   .host-dashboard .host-page-header__text { max-width: none; }
 }
 
@@ -185,7 +186,7 @@
   gap: var(--desk-gap);
 }
 .organizer-bio {
-  background: white url('../assets/mountains.webp') center top / 100% 120px no-repeat;
+  background: var(--card-1) var(--mountains) center top / 100% 120px no-repeat;
   padding-top: 74px;
 }
 .organizer-emblem, .organizer-portrait {
@@ -322,7 +323,7 @@
   color: white;
 }
 .host-records :is(.host-data-table__action-btn, .host-tickets__upload-btn, .host-data-table__status-badge--issued):hover {
-  background: #383838;
+  background: var(--pine);
   color: white;
 }
 .host-records .host-pagination { flex-wrap: wrap; padding: 20px 0; gap: 12px; background: none; border: 0; }
@@ -491,7 +492,7 @@
 .inquiry-list .workspace-inline { justify-content: space-between; }
 .inquiry-list .workspace-pill { padding: 3px 9px; font-size: 0.72rem; background: white; }
 .inquiry-placeholder {
-  background: linear-gradient(white 60%, transparent), white url('../assets/mountains.webp') center bottom / 100% auto no-repeat;
+  background: linear-gradient(var(--card-1) 60%, transparent), var(--card-1) var(--mountains) center bottom / 100% auto no-repeat;
   min-height: 440px;
   padding-bottom: 100px;
 }

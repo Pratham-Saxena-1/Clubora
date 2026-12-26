@@ -1,0 +1,78 @@
+.campus-scene {
+  position: absolute;
+  inset: auto 0 0;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  mask-image: linear-gradient(to right, transparent 37%, rgb(0 0 0 / 28%) 61%, black 76%);
+}
+
+/* Keep the artwork and both dials in the same coordinate system at every size. */
+.campus-scene > svg {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  max-width: none;
+}
+.campus-clock { pointer-events: visiblePainted; }
+
+.campus-brand { display: none; }
+.host-layout:has(.campus-scene) .host-topbar--collapsed .campus-brand {
+  display: block;
+  margin-right: 28px;
+  font: 600 1.85rem/1 var(--serif);
+  letter-spacing: -0.065em;
+  color: var(--ink);
+}
+.host-layout:has(.campus-scene) .host-topbar__search { margin-right: auto; min-width: 0; }
+.host-layout:has(.campus-scene) .host-sidebar__brand-title { overflow: visible; }
+.host-layout:has(.campus-scene) .host-sidebar__brand-text, .campus-brand { position: relative; }
+
+.campus-flock {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  z-index: 101;
+  color: #4e3e2f;
+}
+.campus-flock > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: scale(0);
+}
+.campus-flock > span:nth-child(even) { color: #344c42; }
+.campus-flock > span > svg {
+  position: absolute;
+  width: 32px;
+  height: auto;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+}
+.campus-bird__rest { display: none; }
+.campus-flock.is-perched { position: absolute; }
+.campus-flock.is-perched > span {
+  width: min(22px, 20%);
+  transform: none;
+}
+.campus-flock.is-perched > span > svg {
+  width: 100%;
+  transform: translate(-50%, -92%);
+}
+.campus-flock .is-landing .campus-bird__flight { display: none; }
+.campus-flock .is-landing .campus-bird__rest,
+.is-perched .campus-bird__rest { display: inline; }
+
+@media (max-width: 768px) {
+  .host-layout:has(.campus-scene) .host-topbar--collapsed .campus-brand {
+    font-size: clamp(1.25rem, 6vw, 1.6rem);
+    margin-right: 2px;
+  }
+  .host-layout:has(.campus-scene) .host-topbar__search:focus-within { flex-grow: 2; }
+  .host-layout:has(.campus-scene) .host-topbar:has(input:focus) .campus-brand { display: none; }
+}

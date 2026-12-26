@@ -25,15 +25,9 @@
   background: var(--card-1);
 }
 
-.overview-welcome::before {
-  position: absolute;
-  content: '';
-  inset: 0;
-  border-radius: inherit;
-  z-index: -1;
-  background: url('../assets/student-campus.webp') right center / auto 100% no-repeat;
-  mask-image: linear-gradient(to right, transparent 37%, rgb(0 0 0 / 28%) 61%, black 76%);
-  filter: grayscale(1);
+.overview-welcome .campus-scene {
+  mix-blend-mode: multiply;
+  filter: saturate(0.82);
 }
 
 .overview-welcome__date, .overview-welcome__actions, .student-overview .overview-button,
@@ -52,7 +46,8 @@
   letter-spacing: 0.16em;
 }
 
-.overview-welcome__date::before { content: ''; width: 32px; height: 1px; background: currentColor; }
+.overview-welcome__date::before { content: ''; width: 32px; height: 1px; background: var(--brass); }
+.overview-welcome h1 em { color: var(--clay); }
 
 .overview-welcome h1 {
   margin: 20px 0 28px -0.04em;
@@ -273,7 +268,7 @@
   .overview-metrics > div { padding-left: 16px; }
   .overview-metrics dt { font-size: 0.78rem; }
   .overview-metrics dt svg { display: none; }
-  .overview-welcome::before { mask-image: linear-gradient(to right, transparent 44%, rgb(0 0 0 / 20%) 62%, black 78%); }
+  .overview-welcome .campus-scene { mask-image: linear-gradient(to right, transparent 44%, rgb(0 0 0 / 20%) 62%, black 78%); }
 }
 
 @container (max-width: 620px) {
@@ -281,10 +276,9 @@
     padding: 26px 20px clamp(128px, 36cqw, 176px);
     overflow: hidden;
   }
-  .overview-welcome::before {
-    background-size: auto clamp(128px, 36cqw, 176px);
-    background-position: right bottom;
-    mask-image: linear-gradient(transparent 45%, black 60%);
+  .overview-welcome .campus-scene {
+    height: clamp(128px, 36cqw, 176px);
+    mask-image: linear-gradient(transparent, black 16%);
   }
   .overview-welcome__date { font-size: 0.6rem; gap: 8px; letter-spacing: 0.12em; }
   .overview-welcome__date::before { width: 20px; }

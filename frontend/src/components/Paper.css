@@ -1,6 +1,10 @@
 :root {
-  --ink: #181818;
-  --paper: #f7f7f7;
+  --ink: #213b32;
+  --paper: #faf7ee;
+  --pine: #345f4d;
+  --clay: #98532e;
+  --brass: #b47a3d;
+  --mountains: url('../assets/mountains-color.webp');
   --serif: 'Times New Roman', Times, serif;
 }
 
@@ -19,10 +23,10 @@ body::after {
   position: absolute;
   inset: auto 0 0;
   height: min(34vw, 47svh);
-  background: url('../assets/mountains.webp') center bottom / 100% 100% no-repeat;
+  background: var(--mountains) center bottom / 100% 100% no-repeat;
   mask-image: linear-gradient(transparent, black 40%);
-  filter: grayscale(1);
   mix-blend-mode: multiply;
-  opacity: 0.68;
+  opacity: 0.83;
+  pointer-events: none;
   z-index: -1;
 }

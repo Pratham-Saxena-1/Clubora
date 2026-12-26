@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { assetUrl, earnedCertificates, scheduleFor } from '../data/studentDashboard';
 import InteractiveGreetingEmblem from './InteractiveGreetingEmblem';
+import CampusScene from './CampusScene';
 import './StudentOverview.css';
 
 const longDate = new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
@@ -16,6 +17,7 @@ function Welcome({ name, now }) {
   const firstName = name?.trim().split(/\s+/)[0];
   return (
     <header className="overview-welcome">
+      <CampusScene />
       <div className="overview-welcome__date">{longDate.format(now)}</div>
       <h1>Welcome back{firstName && <>, <em>{firstName}</em></>}. <InteractiveGreetingEmblem /></h1>
       <div className="overview-welcome__actions">

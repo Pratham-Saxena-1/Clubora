@@ -84,6 +84,7 @@ function StudentTopBar() {
         <Menu size={20} strokeWidth={2} />
       </button>
 
+      <span className="campus-brand">Clubora</span>
       <div className="host-topbar__search">
         <Search className="host-topbar__search-icon" size={18} strokeWidth={1.8} />
         <input

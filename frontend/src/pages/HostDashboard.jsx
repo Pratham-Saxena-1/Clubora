@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Plus, ArrowRight, CalendarDays } from 'lucide-react';
 import HostPageHeader from '../components/HostPageHeader';
 import HostEventCard from '../components/HostEventCard';
+import CampusScene from '../components/CampusScene';
 import HostModal from '../components/HostModal';
 import FormBuilder from '../components/FormBuilder';
 import { useToast } from '../context/ToastContext';
@@ -141,6 +142,7 @@ function HostDashboard() {
   return (
     <div className="host-workspace host-dashboard">
       <HostPageHeader
+        artwork={<CampusScene />}
         eyebrow={club?.name}
         title={<>Organizer <em>Overview</em></>}
         subtitle="Create and edit events, then review the students who registered."

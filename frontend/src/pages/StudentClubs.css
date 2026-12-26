@@ -1,6 +1,6 @@
 .club-listing { position: relative; transition: border-color 200ms, box-shadow 200ms; }
 .club-masthead, .club-banner, .club-member-summary {
-  background: linear-gradient(100deg, #fffe 5%, #fff1), url('../assets/mountains.webp') center bottom / cover;
+  background: linear-gradient(100deg, #fffef9de 5%, #fffef910), var(--mountains) center bottom / cover;
 }
 
 .club-masthead {
@@ -17,7 +17,7 @@
 .club-listing .club-mark, .club-banner .club-mark {
   background: var(--card-1);
   font-size: 1.9rem;
-  border: 4px solid white;
+  border: 4px solid var(--card-1);
   box-shadow: 0 0 0 1px var(--line), 0 4px 15px #0001;
   width: 76px;
 }
@@ -57,7 +57,7 @@
   flex-direction: row;
   align-items: center;
   gap: var(--space-card);
-  background-image: linear-gradient(100deg, white 15%, #ffffffcb 49%, #ffffff04), url('../assets/mountains.webp');
+  background-image: linear-gradient(100deg, var(--card-1) 15%, #fffef9cb 49%, transparent), var(--mountains);
 }
 
 .club-banner h1 { font-size: clamp(2.3rem, 4.8cqw, 4.3rem); line-height: 1.05; margin-bottom: 14px; }

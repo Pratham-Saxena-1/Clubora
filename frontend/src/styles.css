@@ -9,24 +9,24 @@
 :root {
   /* Paper surfaces and ink typography */
   color-scheme: light;
-  accent-color: var(--ink);
+  accent-color: var(--pine);
   --bg: var(--paper);
   --nav: var(--paper);
   --footer: var(--ink);
-  --card-1: #fff;
-  --card-2: #f3f3f3;
-  --card-3: #ebebeb;
-  --hover: #e6e6e6;
-  --border: #18181826;
-  --border-strong: #18181859;
+  --card-1: #fffef9;
+  --card-2: #f0f3e9;
+  --card-3: #e4ecdd;
+  --hover: #dce8d9;
+  --border: #314f3c2b;
+  --border-strong: #314f3c66;
   --text: var(--ink);
-  --text-muted: #565656;
-  --accent: var(--ink);
-  --accent-gradient: var(--ink);
-  --on-accent: #fff;
-  --accent-soft: #1818180c;
-  --hero-gradient: linear-gradient(#ffffffb0, #f7f7f7d9), url('./assets/mountains.webp') center 85% / cover;
-  --shadow-outer: 0 3px 12px #18181806;
+  --text-muted: #546257;
+  --accent: var(--pine);
+  --accent-gradient: var(--pine);
+  --on-accent: #fffef9;
+  --accent-soft: #345f4d10;
+  --hero-gradient: linear-gradient(#fffef9a6, #faf7eeb8), var(--mountains) center 85% / cover;
+  --shadow-outer: 0 3px 14px #574a280a;
 
   --font-hero: var(--serif);
   --font-heading: var(--serif);
@@ -37,10 +37,10 @@
   --line-subtle: var(--border);
   --line-strong: var(--border-strong);
   --bg-glass: var(--nav);
-  --overlay: rgb(247 247 247 / 83%);
-  --overlay-strong: rgb(247 247 247 / 94%);
-  --scrim: rgb(0 0 0 / 42%);
-  --primary-rgb: 24, 24, 24;
+  --overlay: rgb(250 247 238 / 83%);
+  --overlay-strong: rgb(250 247 238 / 94%);
+  --scrim: rgb(22 37 28 / 42%);
+  --primary-rgb: 52, 95, 77;
 
   /* Semantic Aliases */
   --bg-primary: var(--bg);
@@ -68,16 +68,16 @@
   --accent-strong: var(--ink);
   --secondary: var(--card-2);
 
-  /* Monochrome Feedback Tokens (status conveyed via icon + text label) */
-  --success: var(--text);
-  --success-soft: var(--card-3);
-  --warning: var(--text);
-  --warning-soft: var(--card-3);
-  --danger: var(--text);
-  --danger-soft: var(--card-3);
-  --error: var(--text);
-  --error-soft: var(--card-3);
-  --info: var(--text);
+  /* Natural status colors paired with existing icons and labels */
+  --success: #306047;
+  --success-soft: #e2efdd;
+  --warning: #855916;
+  --warning-soft: #fbefd3;
+  --danger: #983f30;
+  --danger-soft: #f9e6dd;
+  --error: var(--danger);
+  --error-soft: var(--danger-soft);
+  --info: var(--pine);
   --info-soft: var(--card-3);
 
   /* Typography Scale */
@@ -188,11 +188,12 @@ h2 em,
 h2 i,
 h3 em,
 h3 i,
-.host-page-header__title em,
 .host-page-header__title i {
   font-style: italic;
   color: inherit;
 }
+
+.host-page-header__title em, .account h1 em { color: var(--clay); }
 
 label {
   font-family: var(--font-label);
@@ -444,7 +445,7 @@ img {
   box-shadow: none;
 }
 
-/* Shared Monochrome Primary / Secondary Buttons & Status Labels */
+/* Shared primary and secondary buttons and status labels */
 .rc-btn-primary {
   display: inline-flex;
   align-items: center;
@@ -721,7 +722,7 @@ img {
 }
 
 .host-sidebar__nav-link--active:hover {
-  background: #303030;
+  background: var(--pine);
   color: var(--paper);
 }
 
@@ -1431,7 +1432,7 @@ img {
 }
 
 .host-data-table__action-btn--success:hover {
-  background: #303030;
+  background: var(--pine);
   filter: brightness(1.06);
   color: var(--on-accent);
 }

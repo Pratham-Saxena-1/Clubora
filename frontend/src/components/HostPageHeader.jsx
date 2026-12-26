@@ -1,9 +1,10 @@
 
 import './HostWorkspace.css';
 
-function HostPageHeader({ title, subtitle, action, eyebrow }) {
+function HostPageHeader({ title, subtitle, action, eyebrow, artwork }) {
   return (
     <div className="host-page-header">
+      {artwork}
       <div className="host-page-header__text">
         {eyebrow && <p className="workspace-kicker">{eyebrow}</p>}
         <h1 className="host-page-header__title">{title}</h1>
