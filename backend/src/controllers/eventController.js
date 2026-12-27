@@ -360,13 +360,21 @@ exports.getClubRegistrations = async (req, res, next) => {
   }
 };
 
+const formatScanTime = (value) => {
+  if (!value) return null;
+  const dt = new Date(value);
+  if (!Number.isFinite(dt.getTime())) return null;
+  return dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+};
+
 exports.checkInAttendee = async (req, res, next) => {
   try {
     const { qrToken } = req.body;
+    const token = typeof qrToken === 'string' ? qrToken.trim() : '';
     const eventId = req.params.id;
 
-    if (!qrToken) {
-      return res.status(400).json({ error: { message: 'QR Token is required' } });
+    if (!token) {
+      return res.status(400).json({ error: { code: 'INVALID_QR_TOKEN', message: 'QR Token is required' } });
     }
 
     const event = await Event.findById(eventId);
@@ -374,32 +382,46 @@ exports.checkInAttendee = async (req, res, next) => {
       return res.status(404).json({ error: { message: 'Event not found' } });
     }
 
-    const registration = await EventRegistration.findOne({
-      eventId,
-      qrToken
-    }).populate('studentId', 'name email profilePic contactNumber settings');
+    // Atomically mark attendance only once so concurrent/duplicate scans cannot double check-in.
+    const registration = await EventRegistration.findOneAndUpdate(
+      { eventId, qrToken: token, attended: { $ne: true } },
+      { $set: { attended: true, checkInTime: new Date() } },
+      { new: true }
+    ).populate('studentId', 'name email profilePic contactNumber settings');
 
     if (!registration) {
+      const existing = await EventRegistration.findOne({
+        eventId,
+        qrToken: token
+      }).populate('studentId', 'name email profilePic contactNumber settings');
+
+      if (existing && existing.attended) {
+        const scannedAt = formatScanTime(existing.checkInTime);
+        return res.status(409).json({
+          error: {
+            code: 'ALREADY_SCANNED',
+            message: scannedAt
+              ? `Already scanned at ${scannedAt}`
+              : 'QR ticket has already been scanned'
+          },
+          student: existing.studentId,
+          checkInTime: existing.checkInTime,
+          alreadyScanned: true,
+          alreadyAttended: true
+        });
+      }
+
+      const otherEventReg = await EventRegistration.findOne({ qrToken: token }).select('_id eventId');
+      if (otherEventReg) {
+        return res.status(404).json({
+          error: { code: 'WRONG_EVENT', message: 'This QR ticket belongs to a different event' }
+        });
+      }
+
       return res.status(404).json({
-        error: { message: 'Invalid ticket or registration not found for this event' }
+        error: { code: 'NOT_FOUND', message: 'Invalid ticket or registration not found for this event' }
       });
     }
-
-    if (registration.attended) {
-      return res.status(400).json({
-        error: {
-          code: 'ALREADY_CHECKED_IN',
-          message: `Already checked in at ${new Date(registration.checkInTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
-        },
-        student: registration.studentId,
-        checkInTime: registration.checkInTime,
-        alreadyAttended: true
-      });
-    }
-
-    registration.attended = true;
-    registration.checkInTime = new Date();
-    await registration.save();
 
     res.json({
       success: true,

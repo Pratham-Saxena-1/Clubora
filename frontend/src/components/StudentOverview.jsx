@@ -76,10 +76,13 @@ function ExpandableList({ items, render, limit = 3, label }) {
 function Ticket({ registration, onClose }) {
   const ref = useRef(null);
   const [failed, setFailed] = useState(false);
-  const { eventId: event, qrTicket } = registration;
+  const { eventId: event, qrTicket, attended, checkInTime } = registration;
   const src = assetUrl(qrTicket);
   const isPdf = isPdfAsset(src);
   const date = new Date(event.dateTime);
+  const scannedAt = checkInTime && Number.isFinite(Date.parse(checkInTime))
+    ? time.format(new Date(checkInTime))
+    : null;
 
   useEffect(() => {
     const dialog = ref.current;
@@ -96,6 +99,12 @@ function Ticket({ registration, onClose }) {
         <h2 id="ticket-title">{event.title}</h2>
         <p>{longDate.format(date)} · {time.format(date)}</p>
         {event.location && <p>{event.location}</p>}
+        {attended && (
+          <p className="overview-ticket__used" role="status">
+            <CheckCircle2 size={15} />
+            Already scanned{scannedAt ? ` at ${scannedAt}` : ''} — single-use pass redeemed
+          </p>
+        )}
         {isPdf ? (
           <iframe src={src} title={`Ticket PDF for ${event.title}`} className="overview-ticket__pdf" />
         ) : failed ? <p role="alert">Ticket preview unavailable.</p> : (
@@ -151,8 +160,15 @@ function Schedule({ registrations, now }) {
                     </div>
                   </div>
                   {upcoming && reg.qrTicket ? (
-                    <button type="button" className="overview-pass" aria-label={`View ticket for ${event.title}`}
-                      onClick={() => setTicket(reg)}><QrCode size={15} />Ticket</button>
+                    <div className="overview-event__actions">
+                      {reg.attended && (
+                        <span className="overview-scanned" title="This QR pass has already been scanned">
+                          <CheckCircle2 size={14} /> Already scanned
+                        </span>
+                      )}
+                      <button type="button" className="overview-pass" aria-label={`View ticket for ${event.title}`}
+                        onClick={() => setTicket(reg)}><QrCode size={15} />Ticket</button>
+                    </div>
                   ) : (
                     <span className="overview-note">{upcoming ? 'No QR ticket' : reg.attended ? 'Attended' : 'Past'}</span>
                   )}

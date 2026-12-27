@@ -1,6 +1,18 @@
+const fs = require('fs');
+const path = require('path');
 const Club = require('../models/Club');
 const Membership = require('../models/Membership');
 const Event = require('../models/Event');
+
+function deleteLocalLogoIfExists(logoUrl) {
+  if (!logoUrl || typeof logoUrl !== 'string' || !logoUrl.startsWith('/uploads/logos/')) return;
+  try {
+    const absPath = path.join(__dirname, '..', '..', logoUrl.replace(/^\//, ''));
+    if (fs.existsSync(absPath)) fs.unlinkSync(absPath);
+  } catch (err) {
+    console.warn('Could not delete previous club logo:', err.message);
+  }
+}
 
 async function enrichClub(club) {
   const [membershipCount, activeEvents] = await Promise.all([
@@ -61,11 +73,12 @@ exports.getMyClub = async (req, res, next) => {
 
 exports.createClub = async (req, res, next) => {
   try {
-    const club = await Club.create({
+    const created = await Club.create({
       ...req.body,
       hostId: req.user.id
     });
-    res.status(201).json(club);
+    const club = await Club.findById(created._id).populate('hostId', 'name profilePic email contactNumber settings');
+    res.status(201).json(await enrichClub(club));
   } catch (error) {
     next(error);
   }
@@ -131,13 +144,18 @@ exports.uploadLogo = async (req, res, next) => {
     if (!req.file) {
       return res.status(400).json({ error: { message: 'Please upload an image', code: 'BAD_REQUEST' } });
     }
+    const existing = await Club.findById(req.params.id);
+    if (!existing) {
+      return res.status(404).json({ error: { message: 'Club not found', code: 'NOT_FOUND' } });
+    }
+    deleteLocalLogoIfExists(existing.logo);
+
     const filePath = `/uploads/logos/${req.file.filename}`;
-    const club = await Club.findByIdAndUpdate(
-      req.params.id,
-      { logo: filePath },
-      { new: true }
-    );
-    res.json(club);
+    existing.logo = filePath;
+    await existing.save();
+
+    const populated = await Club.findById(existing._id).populate('hostId', 'name profilePic email contactNumber settings');
+    res.json(await enrichClub(populated));
   } catch (error) {
     next(error);
   }

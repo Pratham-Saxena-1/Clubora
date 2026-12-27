@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Plus, Camera, Trash2, Image as ImageIcon, X, Phone, Mail, ChevronLeft, ChevronRight, AlertCircle } from 'lucide-react';
 import HostPageHeader from '../components/HostPageHeader';
 import LatticeLoader from '../components/LatticeLoader';
@@ -22,8 +22,19 @@ function HostClubProfile() {
   const [photoError, setPhotoError] = useState('');
   const [eventThumbnailPreview, setEventThumbnailPreview] = useState(null);
   const [eventPhotos, setEventPhotos] = useState([]);
+  const [createLogoFile, setCreateLogoFile] = useState(null);
+  const [createLogoPreview, setCreateLogoPreview] = useState('');
+  const [logoUploading, setLogoUploading] = useState(false);
+  const [logoFailed, setLogoFailed] = useState(null);
+  const profileLogoInputRef = useRef(null);
 
   const { addToast } = useToast();
+
+  useEffect(() => {
+    return () => {
+      if (createLogoPreview) URL.revokeObjectURL(createLogoPreview);
+    };
+  }, [createLogoPreview]);
 
   useEffect(() => {
     fetchClub();
@@ -52,15 +63,78 @@ function HostClubProfile() {
     }
   };
 
+  const handleOnboardingLogoChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      addToast('Please select a valid image file for the club logo.', 'error');
+      e.target.value = '';
+      return;
+    }
+    if (file.size > MAX_UPLOAD_BYTES) {
+      addToast('Club logo exceeds the 5 MB size limit.', 'error');
+      e.target.value = '';
+      return;
+    }
+    if (createLogoPreview) URL.revokeObjectURL(createLogoPreview);
+    setCreateLogoFile(file);
+    setCreateLogoPreview(URL.createObjectURL(file));
+  };
+
+  const handleProfileLogoChange = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file || !clubInfo?._id) return;
+    if (!file.type.startsWith('image/')) {
+      addToast('Please select a valid image file for the club logo.', 'error');
+      return;
+    }
+    if (file.size > MAX_UPLOAD_BYTES) {
+      addToast('Club logo exceeds the 5 MB size limit.', 'error');
+      return;
+    }
+    const fd = new FormData();
+    fd.append('logo', file);
+    setLogoUploading(true);
+    try {
+      const { data } = await api.post(`/clubs/${clubInfo._id}/logo`, fd, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      });
+      setClubInfo(data);
+      setLogoFailed(null);
+      addToast('Club logo updated successfully!', 'success');
+    } catch (err) {
+      addToast(err.response?.data?.error?.message || 'Failed to upload club logo', 'error');
+    } finally {
+      setLogoUploading(false);
+    }
+  };
+
   const handleCreateClub = async (e) => {
     e.preventDefault();
     const formData = new FormData(e.target);
     const payload = Object.fromEntries(formData);
+    delete payload.logo;
     payload.categories = payload.categories ? [payload.categories] : [];
 
     try {
       const { data } = await api.post('/clubs', payload);
-      setClubInfo(data);
+      let nextClub = data;
+      if (createLogoFile && data?._id) {
+        try {
+          const logoFormData = new FormData();
+          logoFormData.append('logo', createLogoFile);
+          const { data: withLogo } = await api.post(`/clubs/${data._id}/logo`, logoFormData, {
+            headers: { 'Content-Type': 'multipart/form-data' }
+          });
+          nextClub = withLogo;
+        } catch (logoErr) {
+          addToast(logoErr.response?.data?.error?.message || 'Club created, but logo upload failed.', 'error');
+        }
+      }
+      setClubInfo(nextClub);
+      setCreateLogoFile(null);
+      setCreateLogoPreview('');
       addToast('Club registered successfully!', 'success');
     } catch (err) {
       addToast(err.response?.data?.error?.message || 'Error creating club', 'error');
@@ -277,6 +351,37 @@ function HostClubProfile() {
         />
         <section className="workspace-panel">
           <form onSubmit={handleCreateClub}>
+            <div className="host-modal__field club-onboarding__logo" style={{ marginBottom: 0 }}>
+              <label className="host-modal__label" htmlFor="club-onboarding-logo">Club Logo (Optional)</label>
+              <div className="club-onboarding__logo-row">
+                <div className="organizer-emblem" aria-hidden="true">
+                  {createLogoPreview ? <img src={createLogoPreview} alt="" /> : <ImageIcon size={26} />}
+                </div>
+                <div className="club-onboarding__logo-actions">
+                  <input
+                    id="club-onboarding-logo"
+                    name="logo"
+                    type="file"
+                    accept="image/*"
+                    className="host-modal__input"
+                    onChange={handleOnboardingLogoChange}
+                  />
+                  {createLogoPreview && (
+                    <button
+                      type="button"
+                      className="host-modal__btn host-modal__btn--secondary"
+                      onClick={() => {
+                        if (createLogoPreview) URL.revokeObjectURL(createLogoPreview);
+                        setCreateLogoFile(null);
+                        setCreateLogoPreview('');
+                      }}
+                    >
+                      Remove Logo
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
             <div className="host-modal__field" style={{ marginBottom: 0 }}>
               <label className="host-modal__label">Club Name</label>
               <input name="name" type="text" className="host-modal__input" placeholder="e.g. University Chess Club" required />
@@ -313,37 +418,62 @@ function HostClubProfile() {
         subtitle="Manage your public profile, team hierarchy and event galleries." />
       <div className="organizer-profile">
         <aside className="workspace-panel organizer-bio">
-          <div className="organizer-emblem">
-            {clubInfo.logo ? <img src={assetUrl(clubInfo.logo)} alt="" /> : clubInfo.name.slice(0, 2).toUpperCase()}
-          </div>
-          <h2 className="workspace-title">{clubInfo.name}</h2>
-          <div className="workspace-inline">
-            {clubInfo.categories?.map(category => <span className="workspace-pill" key={category}>{category}</span>)}
-          </div>
-          <p className="host-club-profile__about-text">{clubInfo.description}</p>
-          <h3>Contact <em>details</em></h3>
-          <div className="organizer-contacts">
-            <a href={`mailto:${clubInfo.hostId?.settings?.presidentEmail || clubInfo.hostId?.email || 'contact@' + clubInfo.name.replace(/\s+/g, '').toLowerCase() + '.edu'}`} className="host-club-profile__contact-tile" target="_blank" rel="noopener noreferrer">
-              <Mail size={18} strokeWidth={1.8} />
-              <span>Email</span>
-            </a>
-            {(clubInfo.hostId?.contactNumber || clubInfo.contactNumber) && (
-              <a href={`tel:${clubInfo.hostId?.contactNumber || clubInfo.contactNumber}`} className="host-club-profile__contact-tile">
-                <Phone size={18} strokeWidth={1.8} />
-                <span>Phone</span>
+            <div className="organizer-emblem-wrap">
+              <div className="organizer-emblem">
+                {clubInfo.logo && logoFailed !== clubInfo.logo ? (
+                  <img
+                    src={assetUrl(clubInfo.logo)}
+                    alt={`${clubInfo.name} logo`}
+                    onError={() => setLogoFailed(clubInfo.logo)}
+                  />
+                ) : clubInfo.name.slice(0, 2).toUpperCase()}
+              </div>
+              <button
+                type="button"
+                className="organizer-emblem__upload"
+                onClick={() => profileLogoInputRef.current?.click()}
+                disabled={logoUploading}
+                aria-label="Upload or change club logo"
+                title="Upload or change club logo"
+              >
+                <Camera size={14} />
+              </button>
+              <input
+                ref={profileLogoInputRef}
+                type="file"
+                accept="image/*"
+                style={{ display: 'none' }}
+                onChange={handleProfileLogoChange}
+              />
+            </div>
+            <h2 className="workspace-title">{clubInfo.name}</h2>
+            <div className="workspace-inline">
+              {clubInfo.categories?.map(category => <span className="workspace-pill" key={category}>{category}</span>)}
+            </div>
+            <p className="host-club-profile__about-text">{clubInfo.description}</p>
+            <h3>Contact <em>details</em></h3>
+            <div className="organizer-contacts">
+              <a href={`mailto:${clubInfo.hostId?.settings?.presidentEmail || clubInfo.hostId?.email || 'contact@' + clubInfo.name.replace(/\s+/g, '').toLowerCase() + '.edu'}`} className="host-club-profile__contact-tile" target="_blank" rel="noopener noreferrer">
+                <Mail size={18} strokeWidth={1.8} />
+                <span>Email</span>
               </a>
-            )}
-            {(clubInfo.hostId?.settings?.instagramUrl || clubInfo.instagram) && (
-              <a href={clubInfo.hostId?.settings?.instagramUrl?.startsWith('http') ? clubInfo.hostId?.settings?.instagramUrl : `https://instagram.com/${(clubInfo.hostId?.settings?.instagramUrl || clubInfo.instagram)?.replace('@', '')}`} className="host-club-profile__contact-tile" target="_blank" rel="noopener noreferrer">
-                <svg className="host-club-profile__contact-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                </svg>
-                <span>Instagram</span>
-              </a>
-            )}
-          </div>
+              {(clubInfo.hostId?.contactNumber || clubInfo.contactNumber) && (
+                <a href={`tel:${clubInfo.hostId?.contactNumber || clubInfo.contactNumber}`} className="host-club-profile__contact-tile">
+                  <Phone size={18} strokeWidth={1.8} />
+                  <span>Phone</span>
+                </a>
+              )}
+              {(clubInfo.hostId?.settings?.instagramUrl || clubInfo.instagram) && (
+                <a href={clubInfo.hostId?.settings?.instagramUrl?.startsWith('http') ? clubInfo.hostId?.settings?.instagramUrl : `https://instagram.com/${(clubInfo.hostId?.settings?.instagramUrl || clubInfo.instagram)?.replace('@', '')}`} className="host-club-profile__contact-tile" target="_blank" rel="noopener noreferrer">
+                  <svg className="host-club-profile__contact-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                  <span>Instagram</span>
+                </a>
+              )}
+            </div>
         </aside>
         <section className="workspace-panel">
           <div className="workspace-heading">

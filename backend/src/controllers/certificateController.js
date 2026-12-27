@@ -20,7 +20,7 @@ const deleteCertFileIfLocal = (fileUrl) => {
 exports.getMyCertificates = async (req, res, next) => {
   try {
     const certificates = await Certificate.find({ studentId: req.user.id })
-      .populate('clubId', 'name')
+      .populate('clubId', 'name logo')
       .sort('-issueDate');
     res.json(certificates);
   } catch (error) {

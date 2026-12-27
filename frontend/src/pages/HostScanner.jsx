@@ -5,6 +5,9 @@ import HostPageHeader from '../components/HostPageHeader';
 import LatticeLoader from '../components/LatticeLoader';
 import { useToast } from '../context/ToastContext';
 import api from '../api/axios';
+import { classifyCheckInError, parseQrToken } from '../utils/qrScanner';
+
+const SCAN_COOLDOWN_MS = 1800;
 
 export default function HostScanner() {
   const [events, setEvents] = useState([]);
@@ -15,13 +18,39 @@ export default function HostScanner() {
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [isProcessing, setIsProcessing] = useState(false);
   const scannerRef = useRef(null);
+  const processingRef = useRef(false);
+  const cooldownTimerRef = useRef(null);
+  const selectedEventIdRef = useRef('');
+  const soundEnabledRef = useRef(true);
+  const audioCtxRef = useRef(null);
   const { addToast } = useToast();
+  const addToastRef = useRef(addToast);
+
+  useEffect(() => {
+    selectedEventIdRef.current = selectedEventId;
+  }, [selectedEventId]);
+
+  useEffect(() => {
+    soundEnabledRef.current = soundEnabled;
+  }, [soundEnabled]);
+
+  useEffect(() => {
+    addToastRef.current = addToast;
+  }, [addToast]);
 
   // Web Audio API Synthesizer for confirmation sounds
   const playSound = (type) => {
-    if (!soundEnabled) return;
+    if (!soundEnabledRef.current) return;
     try {
-      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!audioCtxRef.current || audioCtxRef.current.state === 'closed') {
+        audioCtxRef.current = new AudioCtx();
+      }
+      const audioCtx = audioCtxRef.current;
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.connect(gain);
@@ -37,7 +66,7 @@ export default function HostScanner() {
         osc.start(audioCtx.currentTime);
         osc.stop(audioCtx.currentTime + 0.35);
       } else if (type === 'warning') {
-        // Double tone warning (already checked in)
+        // Double tone warning (already scanned)
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(340, audioCtx.currentTime);
         osc.frequency.setValueAtTime(280, audioCtx.currentTime + 0.15);
@@ -62,6 +91,10 @@ export default function HostScanner() {
   useEffect(() => {
     fetchHostEvents();
     return () => {
+      if (cooldownTimerRef.current) clearTimeout(cooldownTimerRef.current);
+      if (audioCtxRef.current && audioCtxRef.current.state !== 'closed') {
+        audioCtxRef.current.close().catch(() => {});
+      }
       stopScanner();
     };
   }, []);
@@ -74,15 +107,16 @@ export default function HostScanner() {
         setEvents(evts);
         if (evts.length > 0) {
           setSelectedEventId(evts[0]._id);
+          selectedEventIdRef.current = evts[0]._id;
         }
       }
-    } catch (err) {
-      addToast('Failed to load events for scanner', 'error');
+    } catch {
+      addToastRef.current('Failed to load events for scanner', 'error');
     }
   };
 
   const startScanner = async () => {
-    if (!selectedEventId) {
+    if (!selectedEventIdRef.current) {
       addToast('Please select an event first', 'error');
       return;
     }
@@ -99,7 +133,7 @@ export default function HostScanner() {
         onScanSuccess
       );
       setScanning(true);
-    } catch (err) {
+    } catch {
       addToast('Could not access camera. Please check camera permissions.', 'error');
     }
   };
@@ -116,60 +150,47 @@ export default function HostScanner() {
   };
 
   const onScanSuccess = async (decodedText) => {
-    if (isProcessing) return;
+    const activeEventId = selectedEventIdRef.current;
+    if (processingRef.current || !activeEventId) return;
+
+    const token = parseQrToken(decodedText);
+    if (!token) return;
+
+    processingRef.current = true;
     setIsProcessing(true);
 
-    let token = decodedText.trim();
-    // Support parsing if token was encoded as JSON
     try {
-      const parsed = JSON.parse(token);
-      if (parsed.qrToken) token = parsed.qrToken;
-    } catch (e) {
-      // It's a plain string token
-    }
-
-    try {
-      const { data } = await api.post(`/events/${selectedEventId}/check-in`, { qrToken: token });
+      const { data } = await api.post(`/events/${activeEventId}/check-in`, { qrToken: token });
       playSound('success');
       setScanResult({
         status: 'success',
-        message: data.message || 'Check-in Confirmed!',
+        title: 'Check-In Confirmed',
+        message: data.message || 'Check-in confirmed!',
         student: data.student,
-        time: data.checkInTime || new Date().toISOString()
+        time: data.checkInTime || new Date().toISOString(),
+        note: 'QR ticket verified and marked as used.'
       });
       setRecentCheckIns(prev => [
         {
-          id: Date.now(),
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
           student: data.student,
-          time: new Date(data.checkInTime || Date.now()).toLocaleTimeString(),
+          time: new Date(data.checkInTime || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
           status: 'Confirmed'
         },
         ...prev.slice(0, 9)
       ]);
-      addToast(`Checked in: ${data.student?.name || 'Student'}`, 'success');
+      addToastRef.current(`Checked in: ${data.student?.name || 'Student'}`, 'success');
     } catch (err) {
-      const errData = err.response?.data?.error;
-      if (errData?.code === 'ALREADY_CHECKED_IN') {
-        playSound('warning');
-        setScanResult({
-          status: 'warning',
-          message: errData.message || 'Already checked in!',
-          student: err.response?.data?.student,
-          time: err.response?.data?.checkInTime
-        });
-        addToast(errData.message || 'Already checked in', 'warning');
-      } else {
-        playSound('error');
-        setScanResult({
-          status: 'error',
-          message: errData?.message || 'Invalid ticket or registration not found.',
-        });
-        addToast(errData?.message || 'Check-in failed: Invalid ticket', 'error');
-      }
+      const classified = classifyCheckInError(err);
+      playSound(classified.status);
+      setScanResult(classified);
+      addToastRef.current(classified.message, classified.status);
     } finally {
-      setTimeout(() => {
+      if (cooldownTimerRef.current) clearTimeout(cooldownTimerRef.current);
+      cooldownTimerRef.current = setTimeout(() => {
+        processingRef.current = false;
         setIsProcessing(false);
-      }, 1500); // 1.5s debounce between scans
+      }, SCAN_COOLDOWN_MS);
     }
   };
 
@@ -236,17 +257,30 @@ export default function HostScanner() {
         </section>
 
         <aside className="checkin-summary">
-          <section className="workspace-panel checkin-result" aria-live="polite">
+          <section className="workspace-panel checkin-result" data-status={scanResult?.status || 'idle'} aria-live="polite">
             {scanResult ? (
               <>
                 <div className="workspace-inline">
                   {scanResult.status === 'success' && <CheckCircle2 size={26} />}
                   {scanResult.status === 'warning' && <AlertTriangle size={26} />}
                   {scanResult.status === 'error' && <XCircle size={26} />}
-                  <strong>{scanResult.status === 'success' ? 'Success: Confirmed' : scanResult.status === 'warning' ? 'Warning: Notice' : 'Error: Failed'}</strong>
-                  <small>{new Date(scanResult.time || Date.now()).toLocaleTimeString()}</small>
+                  <strong>
+                    {scanResult.title ||
+                      (scanResult.status === 'success'
+                        ? 'Check-In Confirmed'
+                        : scanResult.status === 'warning'
+                          ? 'Already Scanned'
+                          : 'Invalid Ticket')}
+                  </strong>
+                  <small>
+                    {new Date(scanResult.time || Date.now()).toLocaleTimeString([], {
+                      hour: '2-digit',
+                      minute: '2-digit'
+                    })}
+                  </small>
                 </div>
                 <h2 className="workspace-title">{scanResult.message}</h2>
+                {scanResult.note && <p className="checkin-result__note">{scanResult.note}</p>}
                 {scanResult.student && (
                   <div className="workspace-person">
                     <span aria-hidden="true">{scanResult.student.name?.[0]?.toUpperCase() || 'S'}</span>

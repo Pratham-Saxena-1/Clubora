@@ -35,7 +35,7 @@ exports.getStudentApplications = async (req, res, next) => {
     }
     const applications = await Application.find({ studentId: req.params.studentId }).populate({
       path: 'recruitmentId',
-      populate: { path: 'clubId', select: 'name' }
+      populate: { path: 'clubId', select: 'name logo' }
     }).populate({ path: 'formResponseId', populate: { path: 'formId' } });
     res.json(applications);
   } catch (error) {

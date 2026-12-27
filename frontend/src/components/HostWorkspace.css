@@ -203,6 +203,38 @@
   color: var(--ink);
   overflow: hidden;
 }
+.organizer-emblem-wrap {
+  position: relative;
+  width: fit-content;
+  margin-bottom: 16px;
+}
+.organizer-emblem-wrap .organizer-emblem { margin-bottom: 0; }
+.organizer-emblem__upload {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: white;
+  border: 2px solid white;
+  cursor: pointer;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+.organizer-emblem__upload:hover:not(:disabled) { transform: scale(1.06); background: var(--pine); }
+.organizer-emblem__upload:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.organizer-emblem__upload:disabled { opacity: 0.5; cursor: wait; }
+.club-onboarding__logo-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.club-onboarding__logo-row .organizer-emblem { width: 68px; margin-bottom: 0; }
+.club-onboarding__logo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex: 1; min-width: 200px; }
 .organizer-emblem { margin-bottom: 16px; box-shadow: 0 0 0 4px white; }
 .organizer-emblem img, .organizer-portrait img, .organizer-cover img, .organizer-photo img {
   width: 100%;
@@ -210,7 +242,14 @@
   object-fit: cover;
 }
 .organizer-bio .workspace-inline { margin: 12px 0 18px; }
-.organizer-bio h3 { font: 1.5rem var(--serif); letter-spacing: -0.04em; margin-top: 24px; }
+.organizer-bio h3 {
+  font: 600 0.78rem/1.35 var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 22px;
+}
+.organizer-bio h3 em { font-style: normal; }
 .organizer-contacts:not(:empty) { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 24px; }
 .organizer-contacts .host-club-profile__contact-tile,
 .organizer-contacts a {
@@ -511,6 +550,8 @@
 .checkin-summary { display: grid; gap: var(--desk-gap); font-size: 0.9rem; }
 .checkin-summary p, .workspace-person p, .inquiry-thread small { line-height: 1.6; color: var(--muted); }
 .checkin-result { display: grid; gap: 16px; }
+.checkin-result[data-status="warning"] { border-color: var(--border-strong, #6B6E74); }
+.checkin-result__note { font-size: 0.85rem; }
 .checkin-entry { display: flex; gap: 12px; justify-content: space-between; border-top: 1px solid var(--line); padding: 14px 0; }
 .workspace-person {
   display: flex;

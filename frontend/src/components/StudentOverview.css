@@ -214,6 +214,29 @@
 }
 
 .overview-event .overview-pass:hover { border-color: var(--ink); }
+.overview-event__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.overview-scanned, .overview-ticket__used {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--radius-full);
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: var(--card-2);
+  border: 1px solid var(--border-strong, var(--line));
+  color: var(--ink);
+}
+.overview-ticket__used {
+  justify-content: center;
+  border-radius: 10px;
+  padding: 8px 12px;
+}
 .overview-application > span { background: var(--paper); font-size: 0.735rem; padding: 5px 10px; }
 .overview-application > .is-accepted { background: var(--ink); color: white; }
 .overview-application__interview {
@@ -333,7 +356,8 @@
   .overview-metrics > div:nth-child(even) { padding-left: 52px; }
   .overview-metrics > div:nth-child(even) svg { left: 10px; }
   .overview-welcome__actions { gap: 12px; }
-  .overview-event .overview-pass, .overview-event .overview-note { margin-left: 60px; }
+  .overview-event .overview-pass, .overview-event .overview-note, .overview-event .overview-event__actions { margin-left: 60px; }
+  .overview-event .overview-event__actions .overview-pass { margin-left: 0; }
   .overview-panel li.overview-event > .overview-event__info { flex-basis: calc(100% - 60px); }
 }
 
