@@ -145,3 +145,7 @@ vite.config.ts.timestamp-*
 # Vercel CLI
 .vercel/
 
+# Uploaded user media and generated files (keep local only, never push to GitHub)
+backend/uploads/
+
+
