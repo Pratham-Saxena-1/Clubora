@@ -1,0 +1,161 @@
+name: Clubora CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  backend-ci:
+    name: Backend CI
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install backend dependencies
+        run: npm ci
+
+      - name: Syntax check backend source files
+        run: npm run check
+
+      - name: Run backend unit tests
+        run: npm test
+
+  frontend-ci:
+    name: Frontend CI
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Lint frontend source
+        run: npm run lint
+
+      - name: Run frontend unit tests
+        run: npm test
+
+      - name: Build production bundle
+        env:
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+        run: npm run build
+
+      - name: Upload frontend build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+          retention-days: 7
+
+  deploy-backend:
+    name: Deploy Backend (Render / Railway)
+    needs: [backend-ci, frontend-ci]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger backend deploy hook
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          RAILWAY_DEPLOY_HOOK_URL: ${{ secrets.RAILWAY_DEPLOY_HOOK_URL }}
+          BACKEND_URL: ${{ vars.BACKEND_URL }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ] && [ -z "$RAILWAY_DEPLOY_HOOK_URL" ]; then
+            echo "::notice::Skipping backend deploy: add RENDER_DEPLOY_HOOK_URL or RAILWAY_DEPLOY_HOOK_URL in Repository Secrets to enable automatic backend deployment."
+            exit 0
+          fi
+
+          if [ -n "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo "Triggering Render deploy hook..."
+            curl -fsS -X POST --max-time 30 "$RENDER_DEPLOY_HOOK_URL"
+            echo ""
+          fi
+
+          if [ -n "$RAILWAY_DEPLOY_HOOK_URL" ]; then
+            echo "Triggering Railway deploy hook..."
+            curl -fsS -X POST --max-time 30 "$RAILWAY_DEPLOY_HOOK_URL"
+            echo ""
+          fi
+
+          if [ -n "$BACKEND_URL" ]; then
+            HEALTH_ENDPOINT="${BACKEND_URL%/}/api/health"
+            echo "Verifying backend health at $HEALTH_ENDPOINT..."
+            for attempt in 1 2 3 4 5; do
+              if curl -fsS --max-time 15 "$HEALTH_ENDPOINT" >/dev/null 2>&1; then
+                echo "Backend health check passed."
+                exit 0
+              fi
+              sleep 10
+            done
+            echo "::warning::Deploy hook succeeded, but $HEALTH_ENDPOINT did not return HTTP 200 within 50s."
+          fi
+
+  deploy-frontend:
+    name: Deploy Frontend (Vercel)
+    needs: [backend-ci, frontend-ci]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build and deploy to Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          GH_VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::notice::Skipping Vercel deploy: add VERCEL_TOKEN, VERCEL_ORG_ID, and VERCEL_PROJECT_ID in Repository Secrets to enable automatic frontend deployment."
+            exit 0
+          fi
+
+          npm ci
+          npx --yes vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN"
+          if [ -n "$GH_VITE_API_BASE_URL" ]; then
+            export VITE_API_BASE_URL="$GH_VITE_API_BASE_URL"
+          fi
+          npx --yes vercel@latest build --prod --token="$VERCEL_TOKEN"
+          npx --yes vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN"

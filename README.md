@@ -130,3 +130,24 @@ Clubora/
 
 ## 📄 License
 This project is licensed under the MIT License.
+
+---
+
+## ⚙️ CI/CD & Deployment
+
+Clubora includes a GitHub Actions pipeline at [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml) plus deployment configs for **Vercel** (`frontend/vercel.json`) and **Render** (`render.yaml`).
+
+### Pipeline Stages
+1. **Backend CI (`backend-ci`)**: Installs dependencies (`npm ci`), syntax-checks `backend/src/**/*.js` (`npm run check`), and runs unit tests (`npm test`).
+2. **Frontend CI (`frontend-ci`)**: Installs dependencies (`npm ci`), lints (`npm run lint`), runs unit tests (`npm test`), builds the production bundle (`npm run build`), and uploads `frontend/dist`.
+3. **Continuous Deployment (`main` push / manual dispatch after CI passes)**:
+   - **Backend (`deploy-backend`)**: Triggers `RENDER_DEPLOY_HOOK_URL` (or `RAILWAY_DEPLOY_HOOK_URL`) and optionally checks `${BACKEND_URL}/api/health`.
+   - **Frontend (`deploy-frontend`)**: Builds and deploys `frontend/` to Vercel production.
+
+### Required GitHub Settings
+- **Repository Secrets**:
+  - Backend: `RENDER_DEPLOY_HOOK_URL` (or `RAILWAY_DEPLOY_HOOK_URL`)
+  - Frontend: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`
+- **Repository Variables (optional)**:
+  - `VITE_API_BASE_URL` — Deployed backend origin baked into Vite during CI/CD builds (e.g. `https://clubora-api.onrender.com`)
+  - `BACKEND_URL` — Deployed backend origin checked against `/api/health` after backend deploy trigger
