@@ -1,57 +1,68 @@
-# Clubora
+<div align="center">
+  <img src="docs/clubora-banner.png" alt="Clubora — Campus Club, Event & Recruitment Platform" width="100%" />
 
-A full-stack campus club, event, recruitment, ticketing, and verifiable certificate management platform built with **React 19**, **Vite**, **Express 5**, and **MongoDB**.
+  <br /><br />
 
-Clubora connects **Club Hosts** and **Students** inside one unified workspace covering public club profiles, office-bearer hierarchies, past event showcases, custom dynamic forms, paid/free event ticketing, cryptographic single-use QR gate check-ins, recruitment interview pipelines, multi-script PDF certificates, and scoped support desks.
+  <img src="https://img.shields.io/badge/NODE.JS-%3E%3D20.19-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js >= 20.19" />
+  <img src="https://img.shields.io/badge/REACT-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19" />
+  <img src="https://img.shields.io/badge/VITE-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8" />
+  <img src="https://img.shields.io/badge/EXPRESS-5-111111?style=for-the-badge&logo=express&logoColor=white" alt="Express 5" />
+  <img src="https://img.shields.io/badge/MONGODB-MONGOOSE%209-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB Mongoose 9" />
+  <br />
+  <img src="https://img.shields.io/badge/ZOD-VALIDATION-3E67B1?style=for-the-badge&logo=zod&logoColor=white" alt="Zod Validation" />
+  <img src="https://img.shields.io/badge/DEPLOY-RENDER%20%2B%20VERCEL-111111?style=for-the-badge&logo=vercel&logoColor=white" alt="Render and Vercel" />
+  <img src="https://img.shields.io/badge/LICENSE-MIT-EAB308?style=for-the-badge" alt="MIT License" />
 
----
+  <br /><br />
 
-## 📖 Table of Contents
+  <h3>Run every club. Welcome every student.</h3>
+  <p>
+    Club profiles, custom registration and recruitment forms, single-use QR check-ins, and verifiable PDF certificates — unified in one composed workspace.
+  </p>
+</div>
 
-- [✦ Overview](#-overview)
-- [⚡ Features Implemented](#-features-implemented)
-  - [Club Profiles, Team Hierarchy & Galleries](#club-profiles-team-hierarchy--galleries)
-  - [Events, Ticketing & Payment Verification](#events-ticketing--payment-verification)
-  - [Single-Use QR Gate Check-In & Ticket Scanner](#single-use-qr-gate-check-in--ticket-scanner)
-  - [Recruitment Drives, Custom Form Builder & Interviews](#recruitment-drives-custom-form-builder--interviews)
-  - [Multi-Script Certificates & Public Verification](#multi-script-certificates--public-verification)
-  - [Support Inbox, Anonymous Ratings & Real-Time Notifications](#support-inbox-anonymous-ratings--real-time-notifications)
-- [🏗️ Architecture](#️-architecture)
-  - [Service Breakdown](#service-breakdown)
-- [📂 Project Structure](#-project-structure)
-- [🚀 Getting Started](#-getting-started)
-  - [Prerequisites](#prerequisites)
-  - [1. Clone & Install](#1-clone--install)
-  - [2. Configure Environment](#2-configure-environment)
-  - [3. Start Backend & Frontend](#3-start-backend--frontend)
-  - [4. Open Locally](#4-open-locally)
-- [🔒 Security Model](#-security-model)
-- [📡 API Reference](#-api-reference)
-  - [Health (`/api/health`)](#health-apihealth)
-  - [Authentication (`/api/auth`)](#authentication-apiauth)
-  - [Users & Settings (`/api/users`)](#users--settings-apiusers)
-  - [Clubs, Members & Galleries (`/api/clubs`)](#clubs-members--galleries-apiclubs)
-  - [Events, Registrations & QR Check-In (`/api/events`)](#events-registrations--qr-check-in-apievents)
-  - [Recruitments & Applications (`/api/recruitments`, `/api/applications`)](#recruitments--applications-apirecruitments-apiapplications)
-  - [Dynamic Forms (`/api/forms`)](#dynamic-forms-apiforms)
-  - [Certificates (`/api/certificates`)](#certificates-apicertificates)
-  - [Support & Notifications (`/api/support`, `/api/notifications`)](#support--notifications-apisupport-apinotifications)
-- [🎟️ Ticketing, QR Check-In & Certificate Pipeline](#️-ticketing-qr-check-in--certificate-pipeline)
-- [☁️ CI/CD & Deployment (Render + Vercel)](#️-cicd--deployment-render--vercel)
-- [🗄️ Database](#️-database)
-- [🛠️ Tech Stack](#️-tech-stack)
-- [📜 Scripts & Testing](#-scripts--testing)
-- [🤝 Contributing](#-contributing)
-- [📄 License](#-license)
+### 📖 Table of Contents
+
+- **✦ Overview**
+- **⚡ Features Implemented**
+  - Club Profiles, Team Hierarchy & Galleries
+  - Events, Ticketing & Payment Verification
+  - Single-Use QR Gate Check-In & Ticket Scanner
+  - Recruitment Drives, Custom Form Builder & Interviews
+  - Multi-Script Certificates & Public Verification
+  - Support Inbox, Anonymous Ratings & Real-Time Notifications
+- **🏗️ Architecture**
+  - Service Breakdown
+- **📂 Project Structure**
+- **🚀 Getting Started**
+  - Prerequisites
+  - 1. Clone & Install
+  - 2. Configure Environment
+  - 3. Start Backend & Frontend
+  - 4. Open Locally
+- **🔒 Security Model**
+- **📡 API Reference**
+  - Auth & Users (`/api/auth`, `/api/users`)
+  - Clubs, Members & Galleries (`/api/clubs`)
+  - Events, Registrations, QR & Certificates (`/api/events`, `/api/certificates`)
+  - Recruitments, Applications & Forms (`/api/recruitments`, `/api/applications`, `/api/forms`)
+  - Support, Notifications & Health (`/api/support`, `/api/notifications`, `/api/health`)
+- **🎟️ Ticketing, QR Check-In & Certificate Pipeline**
+- **☁️ CI/CD & Deployment (Render + Vercel)**
+- **🗄️ Database**
+- **🛠️ Tech Stack**
+- **📜 Scripts & Testing**
+- **🤝 Contributing**
+- **📄 License**
 
 ---
 
 ## ✦ Overview
 
-Clubora separates campus workflows into two dedicated, role-protected portals backed by one Express API and MongoDB database:
+Clubora separates campus operations into two dedicated, role-protected portals backed by one **Express 5** API and **MongoDB** database:
 
-- **Host Portal (`/host/*`)**: Manage club profile details, upload a custom club logo, organize office bearers by hierarchy level, publish past event photo albums, launch free or paid events with capacity limits and custom registration forms, approve payment proofs, scan QR entry passes with webcam or uploaded files, manage recruitment vacancies/interviews, export filtered ledgers to `.xlsx`, issue single or bulk PDF certificates, and reply to student support tickets.
-- **Student Portal (`/student/*`)**: View upcoming/past schedules and digital QR tickets at a glance, monitor recruitment application status and interview rooms/links, discover campus events and clubs, apply with custom forms and attachments, rate attended events, submit scoped club support inquiries, and download/verify/delete earned certificates.
+- **Host Portal (`/host/*`)**: Manage club profile details, upload a custom club logo, organize office bearers by hierarchy level, publish past event photo albums, launch free or paid events with capacity limits and custom registration forms, verify payment proofs, scan QR entry passes with camera or uploaded files, manage recruitment vacancies/interviews, export filtered ledgers to `.xlsx`, issue single or bulk PDF certificates, and reply to student support tickets.
+- **Student Portal (`/student/*`)**: View upcoming/past schedules and digital QR tickets at a glance, track recruitment application statuses and interview details, discover campus events and clubs, apply using custom forms and attachments, submit ratings for attended events, open scoped club support inquiries, and download, verify, or remove earned certificates.
 - **Public Views (`/`, `/login`, `/signup`, `/verify/certificate/:id`)**: Session-aware animated intro (`CluboraIntro`), landing showcase (`LandingPage`), role-aware authentication, and public certificate verification pages with LinkedIn "Add to profile" integration.
 
 ---
@@ -59,58 +70,55 @@ Clubora separates campus workflows into two dedicated, role-protected portals ba
 ## ⚡ Features Implemented
 
 ### Club Profiles, Team Hierarchy & Galleries
-- Full club registration and live profile editing (`PUT /api/clubs/:id`) covering categories, description, established year, contact number, Instagram handle, and club logo upload.
+- Full club registration and live profile editing (`PUT /api/clubs/:id`) covering categories, description, established year, contact number, Instagram handle, and club logo uploads.
 - Multi-level office-bearer hierarchy (`teamMembers`) with optional member photos and detail modals across both Host and Student club views.
-- Past event showcase albums (`galleries`) with cover thumbnails, multi-photo batch uploads (up to 10 images per request), lightbox viewing, and photo/album deletion with automatic disk cleanup.
+- Past event showcase albums (`galleries`) with cover thumbnails, multi-photo batch uploads (up to 10 images per request), lightbox browsing, and automatic disk file retirement on delete.
 - Batched member and active-event aggregation (`enrichClubs`) eliminating N+1 queries on directory listing.
 
 ### Events, Ticketing & Payment Verification
-- Free and paid event creation (`isPaid`, `fee >= 0`) with optional capacity limits (`capacity >= 1`) and seat allocation.
-- Paid registration workflow with screenshot proof upload, host inspection in **Registration Ledger**, one-click payment verification (`PUT /api/events/registrations/:id/payment`), and automatic HMAC-signed QR ticket attachment.
-- Filtered Excel `.xlsx` export for both registrations (`clubora_registrations.xlsx`) and recruitment applicants (`clubora_applicants.xlsx`), including flattened dynamic form answers.
+- Free and paid event creation (`isPaid`, `fee >= 0`) with optional capacity bounds (`capacity >= 1`) and seat tracking.
+- Paid registration flow with screenshot proof upload, host review in **Registration Ledger**, one-click payment verification (`PUT /api/events/registrations/:id/payment`), and automatic HMAC-signed QR pass generation.
+- Filtered Excel `.xlsx` export for both registrations (`clubora_registrations.xlsx`) and recruitment applicants (`clubora_applicants.xlsx`), including flattened form responses.
 
 ### Single-Use QR Gate Check-In & Ticket Scanner
-- Real-time camera QR scanning (`html5-qrcode`) plus fallback upload decoding (`pngjs`, `jpeg-js`, `jsqr`, `pdfjs-dist`) for image and PDF passes.
-- Atomic MongoDB check-in (`findOneAndUpdate` guarding `attended: { $ne: true }`) ensuring each QR pass can be scanned **once**; duplicate scans cleanly return HTTP `409 ALREADY_CHECKED_IN` with original check-in timestamp.
+- Real-time camera QR scanning (`html5-qrcode`) plus server-side image and PDF ticket decoding (`pngjs`, `jpeg-js`, `jsqr`, `pdfjs-dist`).
+- Atomic MongoDB check-in (`findOneAndUpdate` guarding `attended != true`) ensuring each QR pass can be scanned **once**; repeat scans return HTTP `409 ALREADY_CHECKED_IN` with the original check-in timestamp.
 
 ### Recruitment Drives, Custom Form Builder & Interviews
-- Reusable `FormBuilder` supporting 11 field types (`short_answer`, `long_answer`, `email`, `phone`, `number`, `dropdown`, `multiple_choice`, `checkboxes`, `date`, `url`, `file_upload`), required validation (including non-empty required checkbox groups), and multi-file attachment preservation.
-- Vacancy management (`Open` / `Closed` + deadline enforcement and `type` persistence), multi-stage candidate statuses (`Pending`, `Shortlisted`, `Not Shortlisted`, `Interview Scheduled`, `Interviewed`, `Hired`, `Not Hired`, `Accepted`, `Rejected`), and interview scheduling with student notifications and appointment visibility.
+- Reusable `FormBuilder` supporting 11 field types (`short_answer`, `long_answer`, `email`, `phone`, `number`, `dropdown`, `multiple_choice`, `checkboxes`, `date`, `url`, `file_upload`), required checkbox validation, and multi-file attachment preservation.
+- Vacancy management (`Open` / `Closed`, deadline cutoffs, `type` persistence), multi-stage candidate statuses (`Pending`, `Shortlisted`, `Not Shortlisted`, `Interview Scheduled`, `Interviewed`, `Hired`, `Not Hired`, `Accepted`, `Rejected`), and interview scheduling with student notifications.
 
 ### Multi-Script Certificates & Public Verification
-- Server-side PDF certificate generator (`pdf-lib` + `fontkit`) embedding cached **Noto Sans** (Regular, Bold, Italic) and **Noto Sans Devanagari** fonts so English and Unicode Hindi titles (e.g., `HAC कला उत्सव`) render cleanly alongside the club logo and verification QR code.
-- Public `/verify/certificate/:id` verification endpoint (`GET /api/certificates/verify/:id`) returning public credential metadata with private student contact fields (`email`, `profilePic`) stripped, plus direct LinkedIn certification prefill links.
-- Students can delete earned certificates from their dashboard collection without leaving orphaned registration references.
+- PDF certificate generator (`pdf-lib` + `fontkit`) with cached **Noto Sans** (Regular, Bold, Italic) and **Noto Sans Devanagari** fonts so English and Unicode Hindi titles (e.g., `HAC कला उत्सव`) render cleanly with the club logo and verification QR code.
+- Public `/verify/certificate/:id` verification endpoint returning sanitized credential metadata (private student `email` and `profilePic` stripped), plus LinkedIn credential prefill links and student certificate removal.
 
 ### Support Inbox, Anonymous Ratings & Real-Time Notifications
-- Scoped club support ticketing (`POST /api/support`) with unique uppercase ticket references, bidirectional message threads, status resolution (`Open` / `Resolved`), and strict participant/host authorization.
-- Event-gated anonymous feedback (`Ticket` with `type: 'Feedback'`): restricted to attended participants, deduplicated per student + event via a unique partial MongoDB index, and aggregated cleanly by star counts (`1`–`5`) for hosts without exposing student identities or raw text comments.
-- Top-bar notification polling (automatically paused when `document.hidden` is true), interactive event calendar popovers, and live `HeaderSearch` across clubs, events, vacancies, and organizers.
+- Scoped club support ticketing (`POST /api/support`) with unique uppercase references, bidirectional replies, resolution controls, and participant/host access checks.
+- Event-gated anonymous feedback (`Ticket` with `type: 'Feedback'`): restricted to attended registrants, deduplicated per student + event via a unique partial MongoDB index, and aggregated strictly by star counts (`1`–`5`) for hosts without exposing student identities or raw text comments.
+- Notification polling (paused automatically while `document.hidden` is true), interactive calendar popovers, and unified `HeaderSearch` across clubs, events, vacancies, and organizers.
 
 ---
 
 ## 🏗️ Architecture
 
-Clubora uses a split client-server architecture: a route-split **React + Vite** single-page application served statically (with custom HTTP `404` middleware/rewrites) communicating over HTTPS/JSON and multipart requests with an **Express 5** REST API backed by **MongoDB**.
-
 ```mermaid
 flowchart LR
-    U[Browser / Mobile Client] -->|HTTPS + Bearer JWT / Refresh Cookie| FE[React 19 SPA - Vite / Vercel]
-    FE -->|/api/* REST & FormData| API[Express 5 API - Node / Render]
-    FE -->|/uploads/* Signed HMAC URL or JWT| UPLOADS[Local Upload Storage + Access Guard]
-    API -->|Mongoose 9| DB[(MongoDB Atlas / Local)]
-    API -->|qrcode + pdf-lib + fontkit| PDF[QR Passes & Unicode PDF Certificates]
-    API -.->|Reads / Validates| UPLOADS
+    U["Browser / Mobile Client"] -->|HTTPS, Bearer JWT & Cookies| FE["React 19 SPA (Vite / Vercel)"]
+    FE -->|/api/* REST & FormData| API["Express 5 API (Node / Render)"]
+    FE -->|/uploads/* Signed HMAC URL or JWT| UPLOADS["Local Upload Storage + Access Guard"]
+    API -->|Mongoose 9| DB[("MongoDB Atlas / Local")]
+    API -->|qrcode + pdf-lib + fontkit| PDF["QR Passes & Unicode Certificates"]
+    API -.->|Reads & Validates| UPLOADS
 ```
 
 ### Service Breakdown
 
 | Layer | Responsibility | Key Entrypoints |
 | --- | --- | --- |
-| **Frontend SPA** | Code-split Student & Host portals, dynamic forms, QR camera scanner UI, Excel `.xlsx` exports, accessibility & responsive layouts | [App.jsx](frontend/src/App.jsx), [axios.js](frontend/src/api/axios.js), [vite.config.js](frontend/vite.config.js) |
-| **Express API** | Auth cookies & rotation, Zod request validation, Multer magic-byte uploads, HMAC file URL signing, PDF/QR generation | [index.js](backend/src/index.js), [authController.js](backend/src/controllers/authController.js), [eventController.js](backend/src/controllers/eventController.js) |
-| **MongoDB Layer** | 12 Mongoose schemas with partial/compound unique indexes, batch aggregations, and cascading cleanup | [accountCleanup.js](backend/src/utils/accountCleanup.js), [schemaIndexes.test.js](backend/test/schemaIndexes.test.js) |
-| **CI/CD Pipeline** | Automated syntax checks, linting, unit tests, production bundle verification, and Render + Vercel deploys | [ci-cd.yml](.github/workflows/ci-cd.yml), [render.yaml](render.yaml), [vercel.json](frontend/vercel.json) |
+| **Frontend SPA** | Code-split Student & Host portals, dynamic forms, QR scanner UI, `.xlsx` exports, accessibility & responsive layout | `frontend/src/App.jsx`, `frontend/src/api/axios.js`, `frontend/vite.config.js` |
+| **Express API** | Cookie/JWT auth, Zod validation, Multer magic-byte upload checks, HMAC file URL signing, PDF/QR generation | `backend/src/index.js`, `backend/src/controllers/authController.js`, `backend/src/controllers/eventController.js` |
+| **MongoDB Layer** | 12 Mongoose schemas with partial/compound unique indexes, batch aggregations, and cascade file cleanup | `backend/src/utils/accountCleanup.js`, `backend/test/schemaIndexes.test.js` |
+| **CI/CD Pipeline** | Automated syntax checks, linting, unit tests, production bundle verification, and Render + Vercel deploys | `.github/workflows/ci-cd.yml`, `render.yaml`, `frontend/vercel.json` |
 
 ---
 
@@ -121,39 +129,39 @@ Clubora/
 ├── .github/
 │   └── workflows/
 │       └── ci-cd.yml                     # Backend CI, Frontend CI, Render & Vercel CD
+├── docs/
+│   └── clubora-banner.png                # Repository README hero banner
 ├── backend/
 │   ├── .env.example                      # Backend environment template
 │   ├── package.json                      # Express 5 API scripts & dependencies
 │   ├── src/
-│   │   ├── config/
-│   │   │   ├── db.js                     # Mongoose connection helper
-│   │   │   └── env.js                    # Production env secret/CORS validation
-│   │   ├── controllers/                  # Route business logic (auth, clubs, events, forms, etc.)
+│   │   ├── config/                       # DB connection & production env validation
+│   │   ├── controllers/                  # API business logic (auth, clubs, events, forms, support)
 │   │   ├── middleware/                   # auth, upload (magic bytes), validate, errorHandler, 404
 │   │   ├── models/                       # 12 Mongoose schemas & indexes
-│   │   ├── routes/                       # Express routers + Zod schemas
-│   │   ├── utils/                        # PDF generator, QR helper, fileAccess HMAC, cleanup
-│   │   └── index.js                      # Express app & server startup
+│   │   ├── routes/                       # Express routers & Zod validation schemas
+│   │   ├── utils/                        # Certificate PDF, QR helper, fileAccess HMAC, cleanup
+│   │   └── index.js                      # Express app & server entrypoint
 │   └── test/                             # 12 node:test backend & security suites (46 tests)
 ├── frontend/
 │   ├── .env.example                      # Frontend API origin template
-│   ├── .oxlintrc.json                    # Oxlint rules
+│   ├── .oxlintrc.json                    # Oxlint config
 │   ├── index.html                        # App HTML shell
 │   ├── package.json                      # React 19 + Vite 8 scripts & dependencies
-│   ├── public/                           # favicon.svg and 404.html
+│   ├── public/                           # favicon.svg & 404.html
 │   ├── vercel.json                       # Vercel Vite build config
-│   ├── vite.config.js                    # Vite dev/preview HTTP 404 plugin & Rolldown chunk splitting
+│   ├── vite.config.js                    # Dev/preview HTTP 404 plugin & Rolldown chunk splitting
 │   ├── src/
 │   │   ├── api/                          # Axios client + single-flight token refresh interceptor
 │   │   ├── assets/                       # WebP landscape artwork
-│   │   ├── components/                   # Portals, FormBuilder, HeaderSearch, HostModal, Intro, etc.
-│   │   ├── context/                      # Auth, Sidebar, Theme, and Toast providers
-│   │   ├── data/                         # Student schedule & certificate selectors
-│   │   ├── layouts/                      # HostLayout and StudentLayout
-│   │   ├── pages/                        # Public, Host, and Student route views
+│   │   ├── components/                   # Portals, FormBuilder, HeaderSearch, HostModal, Intro
+│   │   ├── context/                      # Auth, Sidebar, Theme & Toast providers
+│   │   ├── data/                         # Schedule & certificate selectors
+│   │   ├── layouts/                      # HostLayout & StudentLayout
+│   │   ├── pages/                        # Public, Host & Student route pages
 │   │   └── utils/                        # introStorage, authStorage, routing, formatters, qrScanner
 │   └── test/                             # 7 node:test frontend suites (19 tests)
-├── render.yaml                           # Render web service specification
+├── render.yaml                           # Render web service spec
 └── README.md
 ```
 
@@ -162,7 +170,7 @@ Clubora/
 ## 🚀 Getting Started
 
 ### Prerequisites
-- **Node.js** `>=20.19.0` (`engines.node` in both `package.json` files)
+- **Node.js** `>=20.19.0` (matching `engines.node` in both `package.json` files)
 - **MongoDB** (Local instance or MongoDB Atlas connection URI)
 
 ### 1. Clone & Install
@@ -172,7 +180,7 @@ git clone https://github.com/Pratham-Saxena-1/Clubora.git
 cd Clubora
 ```
 
-Install backend and frontend dependencies:
+Install dependencies:
 
 ```bash
 cd backend && npm install
@@ -181,7 +189,7 @@ cd ../frontend && npm install
 
 ### 2. Configure Environment
 
-Create `backend/.env` from `backend/.env.example`:
+Create `backend/.env` based on `backend/.env.example`:
 
 ```env
 PORT=5000
@@ -194,10 +202,10 @@ CORS_ORIGIN=http://localhost:5173
 ```
 
 Optional backend variables:
-- `QR_SECRET` — Dedicated HMAC key for QR tokens & signed `/uploads/*` URLs (falls back to `JWT_ACCESS_SECRET`).
-- `FRONTEND_URL` — Fallback allowed CORS origin alongside `CORS_ORIGIN`.
+- `QR_SECRET` — Dedicated HMAC key for QR tokens and signed `/uploads/*` URLs (falls back to `JWT_ACCESS_SECRET`).
+- `FRONTEND_URL` — Additional allowed CORS origin alongside `CORS_ORIGIN`.
 
-Create `frontend/.env` from `frontend/.env.example`:
+Create `frontend/.env` based on `frontend/.env.example`:
 
 ```env
 VITE_API_BASE_URL=http://localhost:5000
@@ -205,14 +213,14 @@ VITE_API_BASE_URL=http://localhost:5000
 
 ### 3. Start Backend & Frontend
 
-Run the API in one terminal:
+Backend (Terminal 1):
 
 ```bash
 cd backend
 npm run dev
 ```
 
-Run the Vite development server in a second terminal:
+Frontend (Terminal 2):
 
 ```bash
 cd frontend
@@ -222,111 +230,67 @@ npm run dev
 ### 4. Open Locally
 
 - **Frontend App**: `http://localhost:5173`
-- **Backend API & Health Check**: `http://localhost:5000/api/health`
+- **Backend API & Health**: `http://localhost:5000/api/health`
 
-*(Note: `backend/uploads/` is gitignored and created automatically on first upload or certificate generation.)*
+*(Note: `backend/uploads/` is gitignored and created automatically when uploading files or generating PDF certificates.)*
 
 ---
 
 ## 🔒 Security Model
 
-- **Authentication & Revocation**: Short-lived JWT access tokens (`Authorization: Bearer`) paired with rotating refresh tokens in `HttpOnly` cookies (`SameSite=None; Secure` in production for cross-origin Vercel + Render) and server-side `tokenVersion` invalidation on password change and logout.
-- **Password & Account Safety**: `bcrypt` password hashing, strict current-password + matching-email verification before account deletion, and full cascade cleanup (`removeAccountData`) preserving public credential provenance (`issuerName`, `eventTitle`) for issued certificates.
-- **Authorization & Input Validation**: Role checks (`authorize('Host' | 'Student')`) and ownership lookups (`authorizeOwner`) on mutations; Zod v4 schemas via `validate` / `validateQuery`; Express 5 read-only `req.query` handling via `req.validatedQuery`; ReDoS metacharacter escaping (`escapeRegex`) on club search.
-- **Upload & File Access Controls**: SVG uploads blocked (`image/svg+xml` disallowed); canonical MIME-derived extensions; 5 MB / 10-file limits; post-upload `detectMagicMime` verification (`fileAccess` / `upload.js`) discarding spoofed files; private `/uploads/*` prefixes (`/uploads/resumes/`, `/uploads/event-qr/`, `/uploads/paymentScreenshot-`, `/uploads/file*`) gated behind timed HMAC `?exp=&sig=` signatures or Bearer JWT with `X-Content-Type-Options: nosniff` and sandbox CSP headers.
-- **HTTP Hardening**: `helmet`, `trust proxy`, tiered `express-rate-limit` on `/api/auth`, `/api/certificates/verify`, and `/api/*`, explicit `CORS_ORIGIN` checks in production, and masked `500` error messages in production.
+- **Authentication & Revocation**: Short-lived JWT access tokens (`Authorization: Bearer`) + rotating refresh tokens in `HttpOnly` cookies (`SameSite=None; Secure` in production) + server-side `tokenVersion` checks on password updates and logout.
+- **Account & Password Protection**: `bcrypt` hashing, explicit email + current-password confirmation on account deletion, and full cascade file/record removal (`removeAccountData`) while retaining public certificate provenance.
+- **Authorization & Validation**: Role checks (`authorize('Host' | 'Student')`), resource ownership middleware (`authorizeOwner`) run prior to upload writes where IDs exist, Zod v4 validation (`validate`, `validateQuery` via `req.validatedQuery`), and ReDoS metacharacter escaping (`escapeRegex`).
+- **Upload & Static Access Controls**: Disallowed `image/svg+xml`, MIME-enforced extensions, 5 MB / 10-file limits, post-upload `detectMagicMime` verification discarding spoofed files, and timed HMAC-signed `/uploads/*` links (`?exp=&sig=` or Bearer JWT) for private resumes, tickets, payment screenshots, and attachments with `X-Content-Type-Options: nosniff` + sandbox CSP.
+- **HTTP Hardening**: `helmet`, `trust proxy`, 3-tier `express-rate-limit` (`/api/auth`, `/api/certificates/verify`, `/api/*`), strict production `CORS_ORIGIN` allowlisting, and masked `500` responses in production.
 
 ---
 
 ## 📡 API Reference
 
-All routes are mounted under `/api` in [index.js](backend/src/index.js). Authenticated endpoints require a Bearer JWT; `Host` / `Student` indicates role restriction.
+Core resource endpoints mounted under `/api` in `backend/src/index.js`:
 
-### Health (`/api/health`)
-| Method | Path | Auth | Purpose |
+### Auth & Users (`/api/auth`, `/api/users`)
+| Method | Endpoint | Auth | Purpose |
 | --- | --- | --- | --- |
-| `GET` | `/api/health` | Public | Returns HTTP `200` (`connected`) or `503` (`disconnected`) with DB status and uptime |
-
-### Authentication (`/api/auth`)
-| Method | Path | Auth | Purpose |
-| --- | --- | --- | --- |
-| `POST` | `/api/auth/signup` | Public | Register a `Student` or `Host` account; sets refresh cookie |
-| `POST` | `/api/auth/login` | Public | Authenticate user; returns access token + sets refresh cookie |
-| `POST` | `/api/auth/refresh` | Refresh Cookie | Rotate refresh cookie and issue a fresh access token |
-| `POST` | `/api/auth/logout` | Refresh Cookie | Clear cookie and atomically revoke current `tokenVersion` |
-
-### Users & Settings (`/api/users`)
-| Method | Path | Auth | Purpose |
-| --- | --- | --- | --- |
-| `GET` | `/api/users/:id` | Self | Fetch own profile (excluding password hash & tokenVersion) |
-| `PUT` | `/api/users/:id` | Self | Update name, contact number, and `settings` (`regNumber`, `department`, etc.) |
-| `POST` | `/api/users/:id/profile-pic` | Self | Upload and replace profile picture |
-| `PUT` | `/api/users/:id/password` | Self | Verify current password, update password, and bump `tokenVersion` |
-| `DELETE` | `/api/users/:id` | Self | Verify email + password, delete account, and cascade-clean associated records |
+| `POST` | `/api/auth/signup`, `/login` | Public | Register or authenticate user and set `HttpOnly` refresh cookie |
+| `POST` | `/api/auth/refresh`, `/logout` | Refresh Cookie | Rotate refresh cookie or revoke active `tokenVersion` |
+| `GET`, `PUT`, `DELETE` | `/api/users/:id` | Self | Read/update profile details (`settings`) or verify credentials to delete account |
+| `POST`, `PUT` | `/api/users/:id/profile-pic`, `/password` | Self | Replace profile image or update password (bumps `tokenVersion`) |
 
 ### Clubs, Members & Galleries (`/api/clubs`)
-| Method | Path | Auth | Purpose |
+| Method | Endpoint | Auth | Purpose |
 | --- | --- | --- | --- |
-| `GET` | `/api/clubs` | Public | List clubs with batched member & active-event counts (`?search=`) |
-| `GET` | `/api/clubs/my-club` | Authenticated | Fetch the signed-in host's club |
-| `GET` | `/api/clubs/:id` | Public | Fetch single club details |
-| `POST` | `/api/clubs` | Host | Create club profile |
-| `PUT` | `/api/clubs/:id` | Club Owner | Update club profile details |
-| `POST` | `/api/clubs/:id/logo` | Club Owner | Upload/replace club logo |
-| `POST` / `DELETE` | `/api/clubs/:id/team-members` (`/:memberId`) | Club Owner | Add or remove hierarchy office bearers & photos |
-| `GET` / `POST` / `DELETE` | `/api/clubs/:id/members` (`/:userId`) | Club Owner | View, add, or remove club student memberships |
-| `POST` / `DELETE` | `/api/clubs/:id/galleries` (`/:galleryId`, `.../images`) | Club Owner | Create albums, delete galleries, or add/remove gallery photos |
+| `GET` | `/api/clubs`, `/my-club`, `/:id` | Public / Host | Browse directory (`?search=`, batched counts), host's club, or single club |
+| `POST`, `PUT` | `/api/clubs`, `/:id`, `/:id/logo` | Host / Owner | Create club, update club details, or replace club logo |
+| `POST`, `DELETE` | `/api/clubs/:id/team-members` (`/:memberId`) | Club Owner | Add or remove hierarchy office bearers and member portraits |
+| `GET`, `POST`, `DELETE` | `/api/clubs/:id/members` (`/:userId`) | Club Owner | Manage club student memberships |
+| `POST`, `DELETE` | `/api/clubs/:id/galleries` (`/:galleryId`, `.../images`) | Club Owner | Create albums or add/delete gallery photos |
 
-### Events, Registrations & QR Check-In (`/api/events`)
-| Method | Path | Auth | Purpose |
+### Events, Registrations, QR & Certificates (`/api/events`, `/api/certificates`)
+| Method | Endpoint | Auth | Purpose |
 | --- | --- | --- | --- |
-| `GET` | `/api/events` (`/:id`) | Public | Browse campus events (`?clubId=`) with capacity `isFull` indicators |
-| `POST` / `PUT` / `DELETE` | `/api/events` (`/:id`) | Host / Owner | Create (with optional cover image & form), update, or delete events |
-| `POST` | `/api/events/:id/gallery` | Event Owner | Append event gallery images |
-| `GET` | `/api/events/registrations/student/me` | Student | List student registrations, synced certificates & signed file URLs |
-| `GET` | `/api/events/registrations/club` | Host | List registrations across host's clubs |
-| `GET` | `/api/events/:id/registrations` | Event Owner | List registrations for a single event |
-| `POST` | `/api/events/:id/register` | Student | Register for events without an attached form |
-| `PUT` | `/api/events/registrations/:id/payment` | Reg Owner | Approve paid registration & attach HMAC QR entry pass |
-| `POST` | `/api/events/:id/check-in` | Event Owner | Single-use atomic QR check-in (rejects duplicate scans cleanly) |
-| `POST` / `DELETE` | `/api/events/registrations/:id/qr-ticket` | Reg Owner | Upload replacement QR pass or remove QR pass |
-| `POST` | `/api/events/registrations/:id/issue-certificate` | Reg Owner | Issue/reissue single participant PDF certificate |
-| `POST` | `/api/events/:id/bulk-certificates` & `/bulk-certificates/all` | Host / Owner | Batch-generate certificates for eligible checked-in attendees |
-| `DELETE` | `/api/events/registrations/:id/certificate` & `/:id` | Reg Owner | Remove registration certificate or delete registration + cleanup |
+| `GET`, `POST`, `PUT`, `DELETE` | `/api/events` (`/:id`, `/:id/gallery`) | Public / Owner | Browse campus events or manage host events & galleries |
+| `GET`, `POST` | `/api/events/:id/register`, `/registrations/...` | Student / Host | Register for events or fetch student/club/event registration ledgers |
+| `PUT`, `POST`, `DELETE` | `/api/events/registrations/:id/payment`, `/qr-ticket`, `/:id` | Reg Owner | Verify paid screenshot, upload/attach QR pass, or delete registration |
+| `POST` | `/api/events/:id/check-in` | Event Owner | Atomic single-use QR gate check-in (`attended: true`) |
+| `POST`, `DELETE` | `/api/events/registrations/:id/issue-certificate`, `/events/:id/bulk-certificates` | Host / Owner | Generate single/bulk Unicode PDF certificates or retire registration cert |
+| `GET`, `DELETE` | `/api/certificates/verify/:id`, `/student/me`, `/student/:id` | Public / Student | Verify public credential metadata or list/remove student certificates |
 
-### Recruitments & Applications (`/api/recruitments`, `/api/applications`)
-| Method | Path | Auth | Purpose |
+### Recruitments, Applications & Forms (`/api/recruitments`, `/api/applications`, `/api/forms`)
+| Method | Endpoint | Auth | Purpose |
 | --- | --- | --- | --- |
-| `GET` | `/api/recruitments` (`/:id`, `/club/:clubId`) | Public | List open non-expired roles or full host recruitment history |
-| `POST` / `PUT` / `DELETE` | `/api/recruitments` (`/:id`) | Host / Owner | Publish, update, or delete vacancies (cascading applications & resumes) |
-| `POST` | `/api/applications` | Student | Apply to role without an attached custom form (optional PDF resume) |
-| `GET` | `/api/applications/club` & `/recruitment/:recruitmentId` | Host / Owner | Review club/role applicants and form answers |
-| `GET` | `/api/applications/student/:studentId` | Student | Fetch student's submitted applications & interview appointments |
-| `PUT` | `/api/applications/:id/status` & `/:id/interview` | App Owner | Update candidate status or schedule interview date, time & location/link |
+| `GET`, `POST`, `PUT`, `DELETE` | `/api/recruitments` (`/:id`, `/club/:clubId`) | Public / Owner | Browse open non-expired roles or manage club vacancies |
+| `POST`, `GET` | `/api/applications` (`/club`, `/student/:studentId`, `/recruitment/:id`) | Student / Owner | Submit role application or list applications with form answers |
+| `PUT` | `/api/applications/:id/status`, `/:id/interview` | App Owner | Advance applicant status or schedule interview date, time & room/link |
+| `GET`, `POST`, `PUT` | `/api/forms` (`/:id`, `/:id/responses`, `/:id/submit`) | Public / Host / Student | Create custom forms, inspect host responses, or submit form + uploads |
 
-### Dynamic Forms (`/api/forms`)
-| Method | Path | Auth | Purpose |
+### Support, Notifications & Health (`/api/support`, `/api/notifications`, `/api/health`)
+| Method | Endpoint | Auth | Purpose |
 | --- | --- | --- | --- |
-| `POST` / `PUT` | `/api/forms` (`/:id`) | Host | Create or update custom event/recruitment form definitions |
-| `GET` | `/api/forms/:id` | Public | Retrieve form schema definition |
-| `GET` | `/api/forms/:id/responses` | Host Owner | Retrieve form responses with signed attachment URLs |
-| `POST` | `/api/forms/:id/submit` | Student | Validate & submit dynamic form answers/files for an `Event` or `Recruitment` |
-
-### Certificates (`/api/certificates`)
-| Method | Path | Auth | Purpose |
-| --- | --- | --- | --- |
-| `GET` | `/api/certificates/verify/:id` | Public | Verify credential & return sanitized student/club/event metadata |
-| `GET` / `DELETE` | `/api/certificates/student/me` (`/:id`) | Student | List or remove own earned certificate & linked PDF |
-
-### Support & Notifications (`/api/support`, `/api/notifications`)
-| Method | Path | Auth | Purpose |
-| --- | --- | --- | --- |
-| `POST` | `/api/support` | Authenticated | Submit club support inquiry or post-attendance `Feedback` rating |
-| `GET` | `/api/support/me` | Authenticated | Fetch user's support conversations and feedback records |
-| `GET` | `/api/support/all` | Host | Fetch club support tickets + anonymized star-count rating aggregates |
-| `POST` | `/api/support/:id/reply` | Ticket Owner / Club Host | Append reply to an inquiry thread |
-| `PUT` | `/api/support/:id/resolve` | Host | Resolve an open club support ticket |
-| `GET` / `PUT` | `/api/notifications/me` (`/me/read-all`, `/:id/read`) | Authenticated | Poll user notifications and mark single or all items read |
+| `POST`, `GET`, `PUT` | `/api/support` (`/me`, `/all`, `/:id/reply`, `/:id/resolve`) | Auth / Host | Submit support/feedback, reply to threads, resolve tickets, or view rating counts |
+| `GET`, `PUT` | `/api/notifications/me` (`/me/read-all`, `/:id/read`) | Authenticated | Fetch user notifications and mark read |
+| `GET` | `/api/health` | Public | Returns HTTP `200` (`connected`) or `503` (`disconnected`) with DB status |
 
 ---
 
@@ -338,16 +302,16 @@ sequenceDiagram
     participant API as Express API + MongoDB
     participant H as Club Host Scanner
 
-    S->>API: Register (+ FormResponse + Payment Screenshot if paid)
-    API->>API: Free event auto-attaches HMAC QR token; Paid awaits host review
-    H->>API: PUT /registrations/:id/payment (verify proof)
-    API-->>S: Attach qrToken + PNG qrTicket + Notification
-    S->>H: Present QR Pass (camera or uploaded image/PDF)
-    H->>API: POST /events/:id/check-in { qrToken }
-    API->>API: Atomic findOneAndUpdate (attended != true -> attended = true)
-    H->>API: POST /events/:id/bulk-certificates
-    API->>API: certificateEligible (attended && paymentVerified) -> pdf-lib (Noto Sans + Devanagari)
-    API-->>S: Save Certificate + fileUrl -> Public /verify/certificate/:id
+    S->>API: Register with form answers and payment screenshot
+    API->>API: Free event auto-attaches QR pass and paid awaits review
+    H->>API: PUT /api/events/registrations/:id/payment
+    API-->>S: Generate HMAC qrToken, attach PNG ticket, notify student
+    S->>H: Present QR pass via camera or uploaded image/PDF
+    H->>API: POST /api/events/:id/check-in with qrToken
+    API->>API: Atomic findOneAndUpdate records single-use attendance
+    H->>API: POST /api/events/:id/bulk-certificates
+    API->>API: Generate Unicode PDF certificate and store Certificate record
+    API-->>S: Deliver PDF download and public /verify/certificate/:id link
 ```
 
 ---
@@ -357,20 +321,20 @@ sequenceDiagram
 Clubora ships with automated workflows in [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml), [`render.yaml`](render.yaml), and [`frontend/vercel.json`](frontend/vercel.json):
 
 ### Pipeline Stages
-1. **Backend CI (`backend-ci`)**: `npm ci` -> `npm run check` (`node --check` on `backend/src/**/*.js`) -> `npm test` (`46` unit tests).
-2. **Frontend CI (`frontend-ci`)**: `npm ci` -> `npm run lint` (`oxlint`) -> `npm test` (`19` unit tests) -> `npm run build` (`vite build`) -> uploads `frontend/dist`.
+1. **Backend CI (`backend-ci`)**: `npm ci` -> `npm run check` (`node --check` across `backend/src/`) -> `npm test` (`46` tests).
+2. **Frontend CI (`frontend-ci`)**: `npm ci` -> `npm run lint` (`oxlint`) -> `npm test` (`19` tests) -> `npm run build` -> uploads `frontend/dist`.
 3. **Continuous Deployment (`main` branch pushes / `workflow_dispatch`)**:
-   - **Backend (`deploy-backend`)**: Calls `RENDER_DEPLOY_HOOK_URL` (or `RAILWAY_DEPLOY_HOOK_URL`) and checks `${BACKEND_URL}/api/health`.
-   - **Frontend (`deploy-frontend`)**: Pulls Vercel config, builds with `VITE_API_BASE_URL`, and deploys to Vercel production.
+   - **Backend (`deploy-backend`)**: Triggers `RENDER_DEPLOY_HOOK_URL` (or `RAILWAY_DEPLOY_HOOK_URL`) and checks `${BACKEND_URL}/api/health`.
+   - **Frontend (`deploy-frontend`)**: Pulls Vercel project config, builds with `VITE_API_BASE_URL`, and deploys to Vercel production.
 
 ### Required GitHub Settings
 - **Secrets**: `RENDER_DEPLOY_HOOK_URL` (or `RAILWAY_DEPLOY_HOOK_URL`), `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
-- **Variables**: `VITE_API_BASE_URL` (deployed API origin), `BACKEND_URL` (health-check base origin).
+- **Variables**: `VITE_API_BASE_URL`, `BACKEND_URL`.
 
 ### Rollback & Backups
-- **Backend (Render)**: Render Dashboard -> Service -> **Events / Deploys** -> select the previous healthy deploy -> **Rollback to this deploy**.
-- **Frontend (Vercel)**: Vercel Dashboard -> **Deployments** -> select previous verified build -> **Promote to Production** (or `vercel rollback`).
-- **Database (MongoDB Atlas)**: Enable continuous backups/snapshots and restore to a snapshot taken before any breaking schema or data change.
+- **Backend (Render)**: Dashboard -> Service -> **Events / Deploys** -> select the previous healthy deploy -> **Rollback to this deploy**.
+- **Frontend (Vercel)**: Dashboard -> **Deployments** -> **Promote to Production** on a prior verified build (or `vercel rollback`).
+- **Database (MongoDB Atlas)**: Enable continuous backups/snapshots and restore to a point before any breaking change.
 
 ---
 
@@ -384,12 +348,12 @@ Clubora ships with automated workflows in [`.github/workflows/ci-cd.yml`](.githu
 | `Club` | Campus clubs, categories, `teamMembers[]`, `galleries[]` | Non-unique `{ hostId: 1 }` (allows multi-club hosts) |
 | `Membership` | Student-to-club membership records | Unique `{ clubId: 1, userId: 1 }`; `{ userId: 1 }` |
 | `Event` | Events with capacity, pricing, schedule & optional `formId` | `{ clubId: 1, dateTime: 1 }`; `capacity >= 1`, `fee >= 0` |
-| `EventRegistration` | Event tickets, payment status, QR pass, attendance, certificate URL | Unique `{ eventId: 1, studentId: 1 }`; unique partial `(eventId, seat)` & `(eventId, qrToken)`; `{ studentId: 1 }` |
+| `EventRegistration` | Event tickets, payment proof/status, QR token/pass, attendance, cert URL | Unique `{ eventId: 1, studentId: 1 }`; unique partial `(eventId, seat)` & `(eventId, qrToken)`; `{ studentId: 1 }` |
 | `Recruitment` | Open/closed club roles & deadlines | `{ clubId: 1, status: 1 }` |
 | `Application` | Candidate applications, statuses & `interview` appointments | Unique `{ recruitmentId: 1, studentId: 1 }`; `{ studentId: 1 }` |
-| `Form` / `FormResponse` | Custom form definitions & student answers | `{ clubId: 1 }`; `{ formId: 1 }`, `{ studentId: 1 }` |
-| `Certificate` | Verifiable PDF credentials with provenance snapshot fields | Unique partial `{ studentId: 1, eventId: 1 }` (`eventId` ObjectId); `{ clubId: 1 }` |
-| `Ticket` | Scoped support threads & anonymous event feedback ratings | Unique partial Feedback `{ userId: 1, eventId: 1 }`; `{ userId: 1, createdAt: -1 }`, `{ clubId: 1, createdAt: -1 }` |
+| `Form` / `FormResponse` | Custom form definitions & student submissions | `{ clubId: 1 }`; `{ formId: 1 }`, `{ studentId: 1 }` |
+| `Certificate` | Verifiable PDF credentials with issuer/event provenance fields | Unique partial `{ studentId: 1, eventId: 1 }` (`eventId` ObjectId); `{ clubId: 1 }` |
+| `Ticket` | Scoped support threads & anonymous event ratings | Unique partial Feedback `{ userId: 1, eventId: 1 }`; `{ userId: 1, createdAt: -1 }`, `{ clubId: 1, createdAt: -1 }` |
 | `Notification` | User activity alerts (`event`, `application`, `support`, `system`) | `{ userId: 1, createdAt: -1 }` |
 
 ---
@@ -407,20 +371,20 @@ Clubora ships with automated workflows in [`.github/workflows/ci-cd.yml`](.githu
 | --- | --- | --- |
 | Backend | `npm run dev` | Start API server with `nodemon src/index.js` |
 | Backend | `npm start` | Start API server with `node src/index.js` |
-| Backend | `npm run check` | Syntax-check every `.js` file under `backend/src/` |
+| Backend | `npm run check` | Syntax-check all `.js` files under `backend/src/` |
 | Backend | `npm test` | Run `46` Node test-runner cases (`test/*.test.js`) |
 | Frontend | `npm run dev` | Start Vite dev server (proxies `/api` and `/uploads` to `localhost:5000`) |
 | Frontend | `npm run lint` | Run `oxlint` across frontend source |
 | Frontend | `npm test` | Run `19` Node test-runner cases (`test/*.test.js`) |
-| Frontend | `npm run build` | Build split production bundle into `frontend/dist/` |
-| Frontend | `npm run preview` | Preview built `frontend/dist/` with HTTP 404 handling |
+| Frontend | `npm run build` | Build code-split production bundle into `frontend/dist/` |
+| Frontend | `npm run preview` | Preview built `frontend/dist/` with HTTP 404 support |
 
 ---
 
 ## 🤝 Contributing
 
 1. Fork the repository and create a feature branch (`git checkout -b feature/your-feature`).
-2. Keep changes focused and run verification suites before committing (`backend`: `npm run check && npm test`; `frontend`: `npm run lint && npm test && npm run build`).
+2. Keep changes scoped and run verification suites before committing (`backend`: `npm run check && npm test`; `frontend`: `npm run lint && npm test && npm run build`).
 3. Open a pull request against `main`.
 
 ---
