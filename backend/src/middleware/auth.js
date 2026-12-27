@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const { discardReqFiles } = require('../utils/uploads');
 
 const authenticate = (req, res, next) => {
   const authHeader = req.headers.authorization;
@@ -30,10 +31,12 @@ const authorizeOwner = (resourceLookupFn) => {
     try {
       const isOwner = await resourceLookupFn(req);
       if (!isOwner) {
+        discardReqFiles(req);
         return res.status(403).json({ error: { message: 'You do not have permission to modify this resource', code: 'FORBIDDEN' } });
       }
       next();
     } catch (error) {
+      discardReqFiles(req);
       next(error);
     }
   };

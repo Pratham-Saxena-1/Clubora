@@ -5,6 +5,7 @@ import HostEventCard from '../components/HostEventCard';
 import CampusScene from '../components/CampusScene';
 import HostModal from '../components/HostModal';
 import FormBuilder from '../components/FormBuilder';
+import LatticeLoader from '../components/LatticeLoader';
 import { useToast } from '../context/ToastContext';
 import api from '../api/axios';
 
@@ -13,6 +14,9 @@ function HostDashboard() {
   const [editingEvent, setEditingEvent] = useState(null);
   const [events, setEvents] = useState([]);
   const [club, setClub] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [isSavingEvent, setIsSavingEvent] = useState(false);
   const [attachForm, setAttachForm] = useState(false);
   const [formFields, setFormFields] = useState([]);
   
@@ -27,6 +31,8 @@ function HostDashboard() {
   }, []);
 
   const fetchClubAndEvents = async () => {
+    setLoading(true);
+    setLoadError(false);
     try {
       const clubRes = await api.get('/clubs/my-club');
       setClub(clubRes.data);
@@ -35,14 +41,21 @@ function HostDashboard() {
         setEvents(eventsRes.data);
       }
     } catch (err) {
-      if (err.response?.status !== 404) {
+      if (err.response?.status === 404) {
+        setClub(null);
+        setEvents([]);
+      } else {
+        setLoadError(true);
         addToast('Error fetching data', 'error');
       }
+    } finally {
+      setLoading(false);
     }
   };
 
   const handleCreateSubmit = async (e) => {
     e.preventDefault();
+    if (isSavingEvent) return;
     if (!club) {
       addToast('Please create a club profile first', 'error');
       return;
@@ -68,6 +81,7 @@ function HostDashboard() {
     }
     formData.set('dateTime', dateTime);
     
+    setIsSavingEvent(true);
     try {
       let createdFormId = null;
       if (attachForm && formFields.length > 0) {
@@ -103,6 +117,8 @@ function HostDashboard() {
       fetchClubAndEvents();
     } catch (err) {
       addToast(err.response?.data?.error?.message || 'Failed to save event', 'error');
+    } finally {
+      setIsSavingEvent(false);
     }
   };
 
@@ -117,7 +133,7 @@ function HostDashboard() {
   };
 
   const handleViewAll = () => {
-    addToast('Showing all events in full view', 'info');
+    document.getElementById('club-events')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   
   const openCreateModal = () => {
@@ -155,16 +171,27 @@ function HostDashboard() {
         }
       />
 
-      <section className="host-dashboard__section">
+      <section id="club-events" className="host-dashboard__section">
         <div className="workspace-heading">
           <h2>Club <em>Events</em></h2>
           {events.length > 0 && (
-            <button className="host-dashboard__view-all-btn" onClick={handleViewAll}>
+            <button type="button" className="host-dashboard__view-all-btn" onClick={handleViewAll}>
               View All Events <ArrowRight size={16} />
             </button>
           )}
         </div>
-        {events.length ? (
+        {loading ? (
+          <div className="workspace-panel workspace-empty">
+            <LatticeLoader status="working" label="Loading events" pattern="orbit" grid={3} shape="round" cellSize={6} gap={2} fontSize={14} step={90} idleOpacity={0.15} showTimer color="var(--text)" />
+          </div>
+        ) : loadError ? (
+          <div className="workspace-panel workspace-empty" role="alert">
+            <h3>Couldn’t load dashboard data.</h3>
+            <button type="button" className="host-modal__btn host-modal__btn--primary" onClick={fetchClubAndEvents}>
+              Retry
+            </button>
+          </div>
+        ) : events.length ? (
           <div className="workspace-grid">
             {events.map(event => (
               <HostEventCard key={event._id || event.id} event={event} onEdit={openEditModal} onDelete={handleDeleteEvent} />
@@ -187,8 +214,8 @@ function HostDashboard() {
             <button type="button" className="host-modal__btn host-modal__btn--secondary" onClick={() => setIsModalOpen(false)}>
               Cancel
             </button>
-            <button type="button" className="host-modal__btn host-modal__btn--primary" onClick={() => document.getElementById('event-form').requestSubmit()}>
-              {editingEvent ? 'Save Changes' : 'Create Event'}
+            <button type="button" disabled={isSavingEvent} className="host-modal__btn host-modal__btn--primary" onClick={() => document.getElementById('event-form').requestSubmit()}>
+              {isSavingEvent ? 'Saving...' : (editingEvent ? 'Save Changes' : 'Create Event')}
             </button>
           </>
         }

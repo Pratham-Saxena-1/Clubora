@@ -1,4 +1,4 @@
-const ENTRY_PATHNAMES = new Set(['/', '/index.html', '/collection-review.html']);
+const ENTRY_PATHNAMES = new Set(['/', '/index.html']);
 
 /**
  * Returns true if the URL pathname maps to one of Clubora's known HTML entrypoints.

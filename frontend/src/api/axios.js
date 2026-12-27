@@ -6,6 +6,9 @@ const api = axios.create({
   withCredentials: true,
 });
 
+const AUTH_SKIP_URLS = ['/auth/login', '/auth/signup', '/auth/refresh', '/auth/logout'];
+let refreshPromise = null;
+
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('token');
@@ -14,35 +17,52 @@ api.interceptors.request.use(
     }
     return config;
   },
-  (error) => {
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
 
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
     const originalRequest = error.config;
+    const reqUrl = originalRequest?.url || '';
+    const shouldSkip = AUTH_SKIP_URLS.some(path => reqUrl.includes(path));
 
-    // Handle token refresh logic if 401 is received (assuming we use HttpOnly cookie for refresh)
-    // For now, if 401 and it's not the login/refresh route, we might want to redirect to login
-    // or attempt a silent refresh by hitting /api/auth/refresh
-    if (error.response?.status === 401 && !originalRequest._retry && originalRequest.url !== '/auth/login') {
-      originalRequest._retry = true;
-      try {
-        const { data } = await axios.post(`${API_BASE_URL}/api/auth/refresh`, {}, { withCredentials: true });
-        localStorage.setItem('token', data.accessToken);
-        api.defaults.headers.common['Authorization'] = `Bearer ${data.accessToken}`;
-        return api(originalRequest);
-      } catch (err) {
-        localStorage.removeItem('token');
-        localStorage.removeItem('user');
-        window.location.href = '/#/login';
-        return Promise.reject(err);
+      if (error.response?.status === 401 && originalRequest && !originalRequest._retry && !shouldSkip) {
+        originalRequest._retry = true;
+        try {
+          if (!refreshPromise) {
+            refreshPromise = axios
+              .post(`${API_BASE_URL}/api/auth/refresh`, {}, { withCredentials: true })
+              .then(({ data }) => {
+                if (!data?.accessToken) {
+                  throw new Error('Missing refreshed access token');
+                }
+                localStorage.setItem('token', data.accessToken);
+                return data.accessToken;
+              })
+              .finally(() => {
+                refreshPromise = null;
+              });
+          }
+
+          const nextToken = await refreshPromise;
+          originalRequest.headers = originalRequest.headers || {};
+          originalRequest.headers.Authorization = `Bearer ${nextToken}`;
+          return api(originalRequest);
+        } catch (err) {
+          localStorage.removeItem('token');
+          localStorage.removeItem('user');
+          if (typeof window !== 'undefined') {
+            window.dispatchEvent(new CustomEvent('clubora:auth-expired'));
+            if (!window.location.hash.startsWith('#/login')) {
+              window.location.href = '/#/login';
+            }
+          }
+          return Promise.reject(err);
+        }
       }
+      return Promise.reject(error);
     }
-    return Promise.reject(error);
-  }
 );
 
 export default api;

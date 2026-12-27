@@ -14,6 +14,7 @@ function StudentRecruitments() {
   const [vacancies, setVacancies] = useState([]);
   const [applied, setApplied] = useState({});
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const { user } = useAuth();
 
   // Application Modal state
@@ -31,6 +32,7 @@ function StudentRecruitments() {
   }, [user]);
 
   const fetchData = async () => {
+    setLoadError(false);
     try {
       const [vacRes, appRes] = await Promise.all([
         api.get('/recruitments'),
@@ -45,6 +47,7 @@ function StudentRecruitments() {
       });
       setApplied(appliedMap);
     } catch (err) {
+      setLoadError(true);
       addToast('Failed to load recruitments', 'error');
     } finally {
       setLoading(false);
@@ -53,6 +56,7 @@ function StudentRecruitments() {
 
   useEffect(() => {
     const timer = setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
       const expired = role => role?.deadline && Date.parse(role.deadline) <= Date.now();
       setVacancies(current => current.filter(role => !expired(role)));
       if (expired(selectedVacancy)) setSelectedVacancy(null);
@@ -115,6 +119,14 @@ function StudentRecruitments() {
           title={<>Club <em>Recruitments</em></>}
           subtitle="Browse open roles and apply to campus clubs."
         />
+        {loadError && !loading && (
+          <div className="workspace-panel workspace-empty" role="alert" style={{ marginBottom: '20px' }}>
+            <p>Unable to load recruitments right now.</p>
+            <button type="button" className="host-modal__btn host-modal__btn--primary" onClick={() => { setLoading(true); fetchData(); }}>
+              Retry
+            </button>
+          </div>
+        )}
         <Collection loading={loading} label="Loading vacancies" empty="No active vacancies found. Check back later!">
           {vacancies.map(vacancy => (
             <article key={vacancy._id} className="collection-card">

@@ -30,7 +30,7 @@ const clubSchema = new mongoose.Schema(
     },
     establishedYear: {
       type: Number,
-      default: new Date().getFullYear(),
+      default: () => new Date().getFullYear(),
     },
     teamMembers: [
       {
@@ -55,5 +55,7 @@ const clubSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+clubSchema.index({ hostId: 1 });
 
 module.exports = mongoose.model('Club', clubSchema);

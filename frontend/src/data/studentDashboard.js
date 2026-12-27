@@ -21,6 +21,7 @@ export function earnedCertificates(registrations, certificates) {
     return {
       id: cert._id,
       eventId,
+      source: 'certificate',
       title: cert.title || event?.title || 'Certificate',
       club: cert.clubId?.name || event?.clubId?.name,
       issued: cert.issueDate,
@@ -33,6 +34,7 @@ export function earnedCertificates(registrations, certificates) {
     items.push({
       id: reg._id,
       eventId: reg.eventId?._id,
+      source: 'registration',
       title: reg.eventId?.title || 'Certificate',
       club: reg.eventId?.clubId?.name,
       file: reg.certificate
@@ -51,7 +53,7 @@ export function assetUrl(file) {
   if (!file) return null;
   if (
     /^https?:\/\//i.test(file)
-    || /^data:image\/(png|jpeg|webp|gif|svg\+xml);base64,/i.test(file)
+    || /^data:image\/(png|jpeg|webp|gif);base64,/i.test(file)
     || /^data:application\/pdf;base64,/i.test(file)
   ) {
     return file;

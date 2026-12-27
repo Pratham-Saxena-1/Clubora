@@ -1,5 +1,6 @@
 import { createContext, useState, useEffect, useContext } from 'react';
 import api from '../api/axios';
+import { readStoredAuth } from '../utils/authStorage';
 
 const AuthContext = createContext();
 
@@ -10,30 +11,30 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Check if token exists in localStorage on initial load
-    const token = localStorage.getItem('token');
-    const storedUser = localStorage.getItem('user');
-    
-    if (token && storedUser) {
-      setUser(JSON.parse(storedUser));
-    }
+    setUser(readStoredAuth());
     setLoading(false);
+
+    const handleExpired = () => {
+      setUser(null);
+    };
+    window.addEventListener('clubora:auth-expired', handleExpired);
+    return () => window.removeEventListener('clubora:auth-expired', handleExpired);
   }, []);
 
   const login = async (email, password) => {
     try {
       const response = await api.post('/auth/login', { email, password });
-      const { accessToken, user } = response.data;
-      
+      const { accessToken, user: loggedInUser } = response.data;
+
       localStorage.setItem('token', accessToken);
-      localStorage.setItem('user', JSON.stringify(user));
-      
-      setUser(user);
-      return { success: true, role: user.role };
+      localStorage.setItem('user', JSON.stringify(loggedInUser));
+
+      setUser(loggedInUser);
+      return { success: true, role: loggedInUser.role };
     } catch (error) {
-      return { 
-        success: false, 
-        message: error.response?.data?.error?.message || 'Login failed' 
+      return {
+        success: false,
+        message: error.response?.data?.error?.message || 'Login failed'
       };
     }
   };
@@ -41,17 +42,17 @@ export const AuthProvider = ({ children }) => {
   const signup = async (name, email, password, role) => {
     try {
       const response = await api.post('/auth/signup', { name, email, password, role });
-      const { accessToken, user } = response.data;
-      
+      const { accessToken, user: createdUser } = response.data;
+
       localStorage.setItem('token', accessToken);
-      localStorage.setItem('user', JSON.stringify(user));
-      
-      setUser(user);
-      return { success: true, role: user.role };
+      localStorage.setItem('user', JSON.stringify(createdUser));
+
+      setUser(createdUser);
+      return { success: true, role: createdUser.role };
     } catch (error) {
-      return { 
-        success: false, 
-        message: error.response?.data?.error?.message || 'Signup failed' 
+      return {
+        success: false,
+        message: error.response?.data?.error?.message || 'Signup failed'
       };
     }
   };
@@ -70,9 +71,11 @@ export const AuthProvider = ({ children }) => {
   };
 
   const updateUser = (newUserData) => {
-    const updatedUser = { ...user, ...newUserData };
-    setUser(updatedUser);
-    localStorage.setItem('user', JSON.stringify(updatedUser));
+    setUser(prev => {
+      const updatedUser = { ...(prev || {}), ...newUserData };
+      localStorage.setItem('user', JSON.stringify(updatedUser));
+      return updatedUser;
+    });
   };
 
   const value = {

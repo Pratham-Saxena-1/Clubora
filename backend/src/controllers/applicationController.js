@@ -2,17 +2,35 @@ const Application = require('../models/Application');
 const Recruitment = require('../models/Recruitment');
 const { requireOpenRole } = require('../utils/recruitment');
 const { discardUploads } = require('../utils/uploads');
+const { signResponseUploads } = require('../utils/fileAccess');
 
 exports.createApplication = async (req, res, next) => {
   try {
     const { recruitmentId, answers } = req.body;
-    await requireOpenRole(recruitmentId);
+    const recruitment = await requireOpenRole(recruitmentId);
+    if (recruitment?.formId) {
+      discardUploads([req.file]);
+      return res.status(400).json({
+        error: { message: 'This role requires submitting its attached application form.', code: 'FORM_REQUIRED' }
+      });
+    }
+
     const existing = await Application.exists({ recruitmentId, studentId: req.user.id });
     if (existing) {
       discardUploads([req.file]);
       return res.status(409).json({
         error: { message: 'You have already applied for this recruitment role.', code: 'DUPLICATE_KEY' }
       });
+    }
+
+    let parsedAnswers = [];
+    if (answers !== undefined) {
+      try {
+        parsedAnswers = typeof answers === 'string' ? JSON.parse(answers) : answers;
+      } catch {
+        discardUploads([req.file]);
+        return res.status(400).json({ error: { message: 'Invalid answers JSON format.', code: 'VALIDATION_ERROR' } });
+      }
     }
 
     let resume = undefined;
@@ -23,10 +41,10 @@ exports.createApplication = async (req, res, next) => {
     const application = await Application.create({
       recruitmentId,
       studentId: req.user.id,
-      answers: JSON.parse(answers || '[]'),
+      answers: parsedAnswers,
       resume
     });
-    res.status(201).json(application);
+    res.status(201).json(signResponseUploads(application));
   } catch (error) {
     discardUploads([req.file]);
     next(error);
@@ -42,7 +60,7 @@ exports.getStudentApplications = async (req, res, next) => {
       path: 'recruitmentId',
       populate: { path: 'clubId', select: 'name logo' }
     }).populate({ path: 'formResponseId', populate: { path: 'formId' } });
-    res.json(applications);
+    res.json(signResponseUploads(applications));
   } catch (error) {
     next(error);
   }
@@ -53,7 +71,7 @@ exports.getRecruitmentApplicants = async (req, res, next) => {
     const applications = await Application.find({ recruitmentId: req.params.recruitmentId })
       .populate('studentId', 'name email profilePic contactNumber settings')
       .populate({ path: 'formResponseId', populate: { path: 'formId' } });
-    res.json(applications);
+    res.json(signResponseUploads(applications));
   } catch (error) {
     next(error);
   }
@@ -134,7 +152,7 @@ exports.getClubApplications = async (req, res, next) => {
       .populate('studentId', 'name email profilePic contactNumber settings')
       .populate('recruitmentId', 'title type')
       .populate({ path: 'formResponseId', populate: { path: 'formId' } });
-    res.json(applications);
+    res.json(signResponseUploads(applications));
   } catch (error) {
     next(error);
   }

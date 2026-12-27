@@ -80,9 +80,9 @@ const seedDatabase = async () => {
       recruitments.push({
         clubId: createdClubs[i % 5]._id,
         title: `Recruitment Drive ${i + 1}`,
+        type: i % 2 === 0 ? 'Core Team' : 'Executive Member',
         description: 'Join our awesome club!',
         status: i % 2 === 0 ? 'Open' : 'Closed',
-        questions: ['Why do you want to join?']
       });
     }
     const createdRecruitments = await Recruitment.insertMany(recruitments);
@@ -99,7 +99,6 @@ const seedDatabase = async () => {
           recruitmentId,
           studentId,
           status: i % 3 === 0 ? 'Accepted' : (i % 3 === 1 ? 'Pending' : 'Rejected'),
-          answers: [{ question: 'Why do you want to join?', answer: 'Because it is fun!' }]
         });
       }
     }
@@ -126,7 +125,7 @@ const seedDatabase = async () => {
       registrations.push({
         eventId,
         studentId,
-        checkedIn: i % 2 === 0
+        attended: i % 2 === 0
       });
     }
     await EventRegistration.insertMany(registrations);

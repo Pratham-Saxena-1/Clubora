@@ -17,6 +17,9 @@ function HostApplicants() {
   const [currentPage, setCurrentPage] = useState(1);
   const [applicants, setApplicants] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [busyAppId, setBusyAppId] = useState(null);
+  const [isScheduling, setIsScheduling] = useState(false);
   const { addToast } = useToast();
   const pageSize = 10;
 
@@ -31,10 +34,12 @@ function HostApplicants() {
   }, []);
 
   const fetchApplicants = async () => {
+    setLoadError(false);
     try {
       const { data } = await api.get('/applications/club');
       setApplicants(data);
     } catch (err) {
+      setLoadError(true);
       addToast('Failed to load applicants', 'error');
     } finally {
       setLoading(false);
@@ -57,22 +62,29 @@ function HostApplicants() {
   );
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
-  const paged = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+  const safePage = Math.min(currentPage, totalPages);
+  const paged = filtered.slice((safePage - 1) * pageSize, safePage * pageSize);
 
   const handleStatusChange = async (id, newStatus, name) => {
+    if (busyAppId === id) return;
+    setBusyAppId(id);
     try {
       await api.put(`/applications/${id}/status`, { status: newStatus });
       setApplicants(prev => prev.map(a => a._id === id ? { ...a, status: newStatus } : a));
       addToast(`${name} has been ${newStatus}.`, newStatus === 'Accepted' ? 'success' : 'info');
     } catch (err) {
       addToast('Failed to update status', 'error');
+    } finally {
+      setBusyAppId(null);
     }
   };
   
   const handleSetInterview = async (e) => {
     e.preventDefault();
+    if (isScheduling || !interviewModal?._id) return;
     const formData = new FormData(e.target);
     const payload = Object.fromEntries(formData);
+    setIsScheduling(true);
     try {
       const { data } = await api.put(`/applications/${interviewModal._id}/interview`, payload);
       const nextStatus = data?.status || 'Interview Scheduled';
@@ -81,6 +93,8 @@ function HostApplicants() {
       setInterviewModal(null);
     } catch (err) {
       addToast(err.response?.data?.error?.message || 'Failed to schedule interview', 'error');
+    } finally {
+      setIsScheduling(false);
     }
   };
   
@@ -295,6 +309,13 @@ function HostApplicants() {
 
       {loading ? (
         <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-secondary)' }}>Loading applicants...</div>
+      ) : loadError ? (
+        <div className="workspace-panel workspace-empty" role="alert">
+          <p>Failed to load applicants.</p>
+          <button type="button" className="host-modal__btn host-modal__btn--primary" onClick={() => { setLoading(true); fetchApplicants(); }}>
+            Retry
+          </button>
+        </div>
       ) : (
         <>
           <HostDataTable
@@ -304,7 +325,7 @@ function HostApplicants() {
             renderRow={renderRow}
           />
           <HostPagination
-            currentPage={currentPage}
+            currentPage={safePage}
             totalPages={totalPages}
             totalEntries={filtered.length}
             pageSize={pageSize}
@@ -368,7 +389,9 @@ function HostApplicants() {
         footer={
           <>
             <button type="button" className="host-modal__btn host-modal__btn--secondary" onClick={() => setInterviewModal(null)}>Cancel</button>
-            <button type="button" className="host-modal__btn host-modal__btn--primary" onClick={() => document.getElementById('interview-form').requestSubmit()}>Set Interview</button>
+            <button type="button" disabled={isScheduling} className="host-modal__btn host-modal__btn--primary" onClick={() => document.getElementById('interview-form').requestSubmit()}>
+              {isScheduling ? 'Scheduling...' : 'Set Interview'}
+            </button>
           </>
         }
       >

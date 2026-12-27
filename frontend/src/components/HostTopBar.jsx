@@ -27,93 +27,94 @@ function HostTopBar() {
     let active = true;
     if (user?.id) {
       const fetchNotifs = () => {
+        if (typeof document !== 'undefined' && document.hidden) return;
         api.get('/notifications/me').then(res => setNotifications(res.data)).catch(console.error);
       };
 
       fetchNotifs();
       notifInterval = setInterval(fetchNotifs, 10000);
 
-          api.get('/clubs/my-club').then(async clubRes => {
-            if (!active) return;
-            const club = clubRes.data;
-            if (!club?._id) {
-              setUpcomingEvents([]);
-              setSearchItems([]);
-              return;
-            }
-
-            const [eventsRes, recruitmentsRes] = await Promise.all([
-              api.get(`/events?clubId=${club._id}`).catch(() => ({ data: [] })),
-              api.get(`/recruitments/club/${club._id}`).catch(() => ({ data: [] })),
-            ]);
-            if (!active) return;
-
-            const clubEvents = Array.isArray(eventsRes.data) ? eventsRes.data : [];
-            const events = clubEvents.map(event => {
-              const dateStr = toLocalYmd(event.dateTime);
-              const timeStr = event.dateTime
-                ? new Date(event.dateTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-                : null;
-              return {
-                id: event._id,
-                title: event.title,
-                date: dateStr,
-                time: timeStr,
-                venue: event.location
-              };
-            }).filter(e => e.date);
-            setUpcomingEvents(events);
-
-          const nextSearch = [];
-          if (club.hostId?.name) {
-            nextSearch.push({
-              id: `host-${club.hostId._id || 'lead'}`,
-              category: 'Member',
-              title: club.hostId.name,
-              subtitle: `President · ${club.name}`,
-              to: '/host/club-profile',
-            });
-          }
-          (club.teamMembers || []).forEach((m, idx) => {
-            if (!m?.name) return;
-            nextSearch.push({
-              id: m._id || `m-${idx}`,
-              category: 'Member',
-              title: m.name,
-              subtitle: [m.role, m.email].filter(Boolean).join(' · '),
-              to: '/host/club-profile',
-            });
-          });
-          clubEvents.forEach(ev => {
-            nextSearch.push({
-              id: ev._id,
-              category: 'Event',
-              title: ev.title,
-              subtitle: [ev.dateTime && new Date(ev.dateTime).toLocaleDateString(), ev.location].filter(Boolean).join(' · '),
-              to: '/host/dashboard',
-            });
-          });
-          (Array.isArray(recruitmentsRes.data) ? recruitmentsRes.data : []).forEach(rec => {
-            nextSearch.push({
-              id: rec._id,
-              category: 'Vacancy',
-              title: rec.title,
-              subtitle: [rec.type, rec.status].filter(Boolean).join(' · '),
-              to: '/host/recruitment',
-            });
-          });
-          setSearchItems(nextSearch);
-        }).catch(() => {
-          if (!active) return;
+      api.get('/clubs/my-club').then(async clubRes => {
+        if (!active) return;
+        const club = clubRes.data;
+        if (!club?._id) {
           setUpcomingEvents([]);
           setSearchItems([]);
+          return;
+        }
+
+        const [eventsRes, recruitmentsRes] = await Promise.all([
+          api.get(`/events?clubId=${club._id}`).catch(() => ({ data: [] })),
+          api.get(`/recruitments/club/${club._id}`).catch(() => ({ data: [] })),
+        ]);
+        if (!active) return;
+
+        const clubEvents = Array.isArray(eventsRes.data) ? eventsRes.data : [];
+        const events = clubEvents.map(event => {
+          const dateStr = toLocalYmd(event.dateTime);
+          const timeStr = event.dateTime
+            ? new Date(event.dateTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            : null;
+          return {
+            id: event._id,
+            title: event.title,
+            date: dateStr,
+            time: timeStr,
+            venue: event.location
+          };
+        }).filter(e => e.date);
+        setUpcomingEvents(events);
+
+        const nextSearch = [];
+        if (club.hostId?.name) {
+          nextSearch.push({
+            id: `host-${club.hostId._id || 'lead'}`,
+            category: 'Member',
+            title: club.hostId.name,
+            subtitle: `President · ${club.name}`,
+            to: '/host/club-profile',
+          });
+        }
+        (club.teamMembers || []).forEach((m, idx) => {
+          if (!m?.name) return;
+          nextSearch.push({
+            id: m._id || `m-${idx}`,
+            category: 'Member',
+            title: m.name,
+            subtitle: [m.role, m.email].filter(Boolean).join(' · '),
+            to: '/host/club-profile',
+          });
         });
-      }
+        clubEvents.forEach(ev => {
+          nextSearch.push({
+            id: ev._id,
+            category: 'Event',
+            title: ev.title,
+            subtitle: [ev.dateTime && new Date(ev.dateTime).toLocaleDateString(), ev.location].filter(Boolean).join(' · '),
+            to: '/host/dashboard',
+          });
+        });
+        (Array.isArray(recruitmentsRes.data) ? recruitmentsRes.data : []).forEach(rec => {
+          nextSearch.push({
+            id: rec._id,
+            category: 'Vacancy',
+            title: rec.title,
+            subtitle: [rec.type, rec.status].filter(Boolean).join(' · '),
+            to: '/host/recruitment',
+          });
+        });
+        setSearchItems(nextSearch);
+      }).catch(() => {
+        if (!active) return;
+        setUpcomingEvents([]);
+        setSearchItems([]);
+      });
+    }
     return () => {
-        active = false;
-        if (notifInterval) clearInterval(notifInterval);
-      };
-    }, [user]);
+      active = false;
+      if (notifInterval) clearInterval(notifInterval);
+    };
+  }, [user]);
 
   const calendarTitle = useMemo(() => {
     const dt = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), 1);
@@ -216,15 +217,20 @@ function HostTopBar() {
                     const dayEvents = upcomingEvents.filter(e => e.date === dateStr);
                     const isSelected = selectedDate === dateStr;
                     return (
-                      <div
+                      <button
+                        type="button"
                         key={day}
-                        className={`host-calendar__day`}
+                        disabled={dayEvents.length === 0}
+                        aria-pressed={dayEvents.length > 0 ? isSelected : undefined}
+                        aria-label={dayEvents.length > 0 ? `${formatYmdLabel(dateStr)}: ${dayEvents.map(e => e.title).join(', ')}` : `Day ${day}`}
+                        className="host-calendar__day"
                         style={{
                           padding: '4px', minHeight: '30px', justifyContent: 'center', alignItems: 'center', cursor: dayEvents.length > 0 ? 'pointer' : 'default',
                           border: dayEvents.length > 0 ? '1px solid var(--border-strong)' : '1px solid transparent',
                           borderRadius: dayEvents.length > 0 ? '50%' : '8px',
                           background: isSelected ? 'var(--accent-gradient)' : 'transparent',
-                          color: isSelected ? 'var(--on-accent)' : 'var(--text)'
+                          color: isSelected ? 'var(--on-accent)' : 'var(--text)',
+                          opacity: 1
                         }}
                         title={dayEvents.map(e => e.title).join(', ')}
                         onClick={() => {
@@ -234,7 +240,7 @@ function HostTopBar() {
                         }}
                       >
                         <span className="host-calendar__date" style={{ fontSize: '12px', color: isSelected ? 'var(--on-accent)' : 'var(--text)', fontWeight: isSelected ? 700 : 500 }}>{day}</span>
-                      </div>
+                      </button>
                     );
                   })}
                 </div>
@@ -286,16 +292,16 @@ function HostTopBar() {
               </div>
               <div style={{ maxHeight: '300px', overflowY: 'auto' }}>
                 {notifications.map(n => (
-                  <div key={n._id} onClick={() => {
+                  <button type="button" key={n._id} onClick={() => {
                     if (!n.read) markAsRead(n._id);
                     if (n.link) {
                       navigate(n.link);
                       setShowNotifs(false);
                     }
-                  }} style={{ padding: '12px 16px', borderBottom: '1px solid var(--border)', background: n.read ? 'transparent' : 'var(--card-2)', cursor: 'pointer' }}>
+                  }} style={{ width: '100%', textAlign: 'left', display: 'block', border: 'none', borderBottom: '1px solid var(--border)', padding: '12px 16px', background: n.read ? 'transparent' : 'var(--card-2)', cursor: 'pointer' }}>
                     <div style={{ fontSize: 'var(--font-sm)', color: 'var(--text)', marginBottom: '4px' }}>{n.text}</div>
                     <div style={{ fontSize: 'var(--font-xs)', color: 'var(--text-muted)' }}>{new Date(n.createdAt).toLocaleString()}</div>
-                  </div>
+                  </button>
                 ))}
                 {notifications.length === 0 && <div style={{ padding: '16px', textAlign: 'center', color: 'var(--text-muted)' }}>No notifications</div>}
               </div>
@@ -321,8 +327,8 @@ function HostTopBar() {
             <span className="host-topbar__user-role">{user?.role || 'Host'}</span>
           </div>
         </button>
-      </div>
-    </header>
+      </div >
+    </header >
   );
 }
 

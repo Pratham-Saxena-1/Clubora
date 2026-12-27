@@ -106,10 +106,10 @@ test('#21 isPdfAsset identifies PDF URLs and base64 PDFs while ignoring images',
   assert.equal(isPdfAsset('data:image/png;base64,AA=='), false);
 });
 
-test('#23 assetUrl handles SVG and PDF data URIs alongside uploaded paths', () => {
+test('#23 assetUrl handles PDF data URIs while blocking inline SVG XSS data URIs', () => {
   const svg = 'data:image/svg+xml;base64,PHN2Zz4=';
   const pdf = 'data:application/pdf;base64,JVBERi0=';
-  assert.equal(assetUrl(svg), svg);
+  assert.notEqual(assetUrl(svg), svg);
   assert.equal(assetUrl(pdf), pdf);
   assert.equal(assetUrl('uploads/avatars/a.png'), 'http://localhost:5000/uploads/avatars/a.png');
 });

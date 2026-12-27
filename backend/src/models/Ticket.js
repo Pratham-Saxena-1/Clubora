@@ -50,5 +50,7 @@ ticketSchema.index(
     partialFilterExpression: { type: 'Feedback', eventId: { $type: 'objectId' } },
   }
 );
+ticketSchema.index({ userId: 1, createdAt: -1 });
+ticketSchema.index({ clubId: 1, createdAt: -1 });
 
 module.exports = mongoose.model('Ticket', ticketSchema);

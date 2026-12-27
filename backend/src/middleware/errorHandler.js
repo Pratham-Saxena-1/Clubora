@@ -1,4 +1,5 @@
 const multer = require('multer');
+const { discardReqFiles } = require('../utils/uploads');
 
 function mapMulterError(err) {
   if (err.code === 'LIMIT_FILE_SIZE') {
@@ -30,6 +31,7 @@ function mapMulterError(err) {
 const errorHandler = (err, req, res, next) => {
   let error = { ...err };
   error.message = err.message;
+  discardReqFiles(req);
 
   console.error(err);
 
@@ -67,9 +69,13 @@ const errorHandler = (err, req, res, next) => {
     return res.status(400).json({ error });
   }
 
-  res.status(error.statusCode || 500).json({
+  const status = error.statusCode || 500;
+  const isProd = process.env.NODE_ENV === 'production';
+  const safeMessage = isProd && status >= 500 ? 'Internal server error' : (error.message || 'Server Error');
+
+  res.status(status).json({
     error: {
-      message: error.message || 'Server Error',
+      message: safeMessage,
       code: error.code || 'SERVER_ERROR'
     }
   });

@@ -3,7 +3,8 @@
   --desk-gap: clamp(16px, 1.8cqw, 26px);
   --desk-pad: clamp(18px, 2.15cqw, 32px);
   container: workspace / inline-size;
-  max-width: 1480px;
+  min-width: 0;
+  max-width: min(1480px, 100%);
   margin-inline: auto;
   overflow-wrap: anywhere;
 }
@@ -440,6 +441,11 @@
 .host-tickets label:focus-within, .organizer-gallery label:focus-within { outline: 2px solid var(--ink); outline-offset: 3px; }
 .workspace-interview { font-size: 0.82rem; line-height: 1.65; }
 /* Keep all seven applicant columns in one row, with local scrolling on small screens. */
+.host-applicants .host-data-table__wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
 .host-applicants .host-data-table { min-width: 1090px; }
 .host-applicants .host-data-table__th,
 .host-applicants .host-data-table__body td { padding: 16px 10px; }
@@ -663,4 +669,15 @@
 @container workspace (max-width: 520px) {
   .inquiry-rating-summary { grid-template-columns: minmax(0, 1fr); }
   .inquiry-rating-summary > div { display: flex; align-items: baseline; gap: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .host-workspace *,
+  .host-workspace *::before,
+  .host-workspace *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

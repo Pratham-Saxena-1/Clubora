@@ -4,8 +4,10 @@ const Club = require('../models/Club');
 const { register, certificateEligible } = require('../utils/registration');
 const Certificate = require('../models/Certificate');
 const { removeUpload: deleteLocalFileIfExists, discardUploads } = require('../utils/uploads');
+const { removeResponses } = require('../utils/accountCleanup');
 const { readTicket } = require('../utils/ticketReader');
 const { generateQRToken, generateQRCodeBuffer } = require('../utils/qrHelper');
+const { signResponseUploads } = require('../utils/fileAccess');
 
 async function addAvailability(events) {
   const limited = events.filter(event => event.capacity > 0);
@@ -100,8 +102,8 @@ exports.deleteEvent = async (req, res, next) => {
     }
 
     const [regs, certs] = await Promise.all([
-      EventRegistration.find({ eventId: event._id }),
-      Certificate.find({ eventId: event._id }),
+      EventRegistration.find({ eventId: event._id }).select('qrTicket paymentScreenshot certificate formResponseId').lean(),
+      Certificate.find({ eventId: event._id }).select('fileUrl').lean(),
     ]);
     for (const reg of regs) {
       deleteLocalFileIfExists(reg.qrTicket);
@@ -111,10 +113,12 @@ exports.deleteEvent = async (req, res, next) => {
     for (const cert of certs) {
       deleteLocalFileIfExists(cert.fileUrl);
     }
+    const responseIds = regs.map((r) => r.formResponseId).filter(Boolean);
 
     await Promise.all([
       EventRegistration.deleteMany({ eventId: event._id }),
       Certificate.deleteMany({ eventId: event._id }),
+      responseIds.length ? removeResponses({ _id: { $in: responseIds } }) : Promise.resolve(),
     ]);
     await event.deleteOne();
     [event.coverImage, event.qrImage, ...event.galleryImages].forEach(deleteLocalFileIfExists);
@@ -131,8 +135,14 @@ exports.registerForEvent = async (req, res, next) => {
       discardUploads([req.file]);
       return res.status(404).json({ error: { message: 'Event not found' } });
     }
+    if (event.formId) {
+      discardUploads([req.file]);
+      return res.status(400).json({
+        error: { message: 'This event requires completing the registration form.', code: 'FORM_REQUIRED' }
+      });
+    }
     const registration = await register(event, req.user.id, req.file);
-    res.status(201).json(registration);
+    res.status(201).json(signResponseUploads(registration));
   } catch (error) {
     discardUploads([req.file]);
     next(error);
@@ -165,7 +175,7 @@ exports.getMyRegistrations = async (req, res, next) => {
       console.warn('Error syncing certificates for student registrations:', syncErr.message);
     }
 
-    res.json(registrations);
+    res.json(signResponseUploads(registrations));
   } catch (error) {
     next(error);
   }
@@ -178,7 +188,7 @@ exports.verifyPayment = async (req, res, next) => {
       return res.status(404).json({ error: { message: 'Registration not found' } });
     }
 
-    if (registration.paymentVerified) return res.json(registration);
+    if (registration.paymentVerified) return res.json(signResponseUploads(registration));
     registration.paymentVerified = true;
     const previous = registration.qrTicket;
 
@@ -197,7 +207,7 @@ exports.verifyPayment = async (req, res, next) => {
       });
     }
 
-    res.json(registration);
+    res.json(signResponseUploads(registration));
   } catch (error) {
     next(error);
   }
@@ -243,7 +253,7 @@ exports.uploadQrTicket = async (req, res, next) => {
       });
     }
 
-    res.json(registration);
+    res.json(signResponseUploads(registration));
   } catch (error) {
     next(error);
   }
@@ -327,7 +337,7 @@ exports.getEventRegistrations = async (req, res, next) => {
     const registrations = await EventRegistration.find({ eventId: req.params.id })
       .populate('studentId', 'name email profilePic settings regNumber')
       .populate({ path: 'formResponseId', populate: { path: 'formId' } });
-    res.json(registrations);
+    res.json(signResponseUploads(registrations));
   } catch (error) {
     next(error);
   }
@@ -368,7 +378,7 @@ exports.getClubRegistrations = async (req, res, next) => {
       console.warn('Error syncing certificates for club registrations:', syncErr.message);
     }
 
-    res.json(registrations);
+    res.json(signResponseUploads(registrations));
   } catch (error) {
     next(error);
   }
@@ -592,10 +602,12 @@ exports.issueSingleCertificate = async (req, res, next) => {
     if (!event) return res.status(404).json({ error: { message: 'Event not found' } });
 
     if (!certificateEligible(reg, event)) {
-      return res.status(409).json({ error: {
-        code: 'NOT_ELIGIBLE',
-        message: 'Check-in and any required payment verification must be completed before issuance.'
-      } });
+      return res.status(409).json({
+        error: {
+          code: 'NOT_ELIGIBLE',
+          message: 'Check-in and any required payment verification must be completed before issuance.'
+        }
+      });
     }
     await issueCertificateForRegistration(reg, event, event.clubId);
 
@@ -603,7 +615,7 @@ exports.issueSingleCertificate = async (req, res, next) => {
       .populate('studentId', 'name email settings regNumber')
       .populate('eventId', 'title isPaid fee');
 
-    res.json(updated);
+    res.json(signResponseUploads(updated));
   } catch (error) {
     next(error);
   }

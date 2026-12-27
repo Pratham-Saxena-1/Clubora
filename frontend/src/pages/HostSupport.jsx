@@ -21,20 +21,27 @@ function HostSupport() {
   const [activeTicketId, setActiveTicketId] = useState(null);
   const [replyText, setReplyText] = useState('');
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [isReplying, setIsReplying] = useState(false);
+  const [isResolving, setIsResolving] = useState(false);
   const { addToast } = useToast();
 
-  useEffect(() => {
-    async function fetchTickets() {
-      try {
-        const { data } = await api.get('/support/all');
-        setTickets(data.filter(item => item.type !== 'Feedback'));
-        setFeedback(data.filter(item => item.type === 'Feedback' && item.ratings));
-      } catch {
-        addToast('Failed to load tickets', 'error');
-      } finally {
-        setLoading(false);
-      }
+  const fetchTickets = async () => {
+    setLoadError(false);
+    setLoading(true);
+    try {
+      const { data } = await api.get('/support/all');
+      setTickets(data.filter(item => item.type !== 'Feedback'));
+      setFeedback(data.filter(item => item.type === 'Feedback' && item.ratings));
+    } catch {
+      setLoadError(true);
+      addToast('Failed to load tickets', 'error');
+    } finally {
+      setLoading(false);
     }
+  };
+
+  useEffect(() => {
     fetchTickets();
   }, [addToast]);
 
@@ -57,8 +64,9 @@ function HostSupport() {
 
   const handleReply = async (e) => {
     e.preventDefault();
-    if (!replyText.trim() || !activeTicket) return;
+    if (isReplying || !replyText.trim() || !activeTicket) return;
 
+    setIsReplying(true);
     try {
       const { data } = await api.post(`/support/${activeTicketId}/reply`, { text: replyText.trim() });
       setTickets(prev => prev.map(t => t._id === activeTicketId ? { ...t, messages: data.messages } : t));
@@ -66,11 +74,14 @@ function HostSupport() {
       addToast('Reply sent successfully', 'success');
     } catch {
       addToast('Failed to send reply', 'error');
+    } finally {
+      setIsReplying(false);
     }
   };
 
   const handleResolve = async () => {
-    if (!activeTicket) return;
+    if (isResolving || !activeTicket) return;
+    setIsResolving(true);
     try {
       const { data } = await api.put(`/support/${activeTicketId}/resolve`);
       setTickets(prev => prev.map(t => t._id === activeTicketId ? { ...t, status: data.status } : t));
@@ -80,6 +91,8 @@ function HostSupport() {
       addToast(`Ticket "${activeTicket.subject}" resolved`, 'info');
     } catch {
       addToast('Failed to resolve ticket', 'error');
+    } finally {
+      setIsResolving(false);
     }
   };
 
@@ -114,6 +127,13 @@ function HostSupport() {
             )}
             {loading ? (
               <p className="workspace-empty">Loading…</p>
+            ) : loadError ? (
+              <div className="workspace-empty" role="alert">
+                <p>Could not load inbox.</p>
+                <button type="button" className="host-modal__btn host-modal__btn--primary" onClick={fetchTickets}>
+                  Retry
+                </button>
+              </div>
             ) : activeCategory === 'Feedback' ? (
               feedback.length ? feedback.map(item => {
                 const id = item.eventId?._id ?? 'unknown';
@@ -161,8 +181,8 @@ function HostSupport() {
                 <h2>{activeTicket.subject}</h2>
               </div>
               {activeTicket.status === 'Open' && (
-                <button onClick={handleResolve} className="host-modal__btn host-modal__btn--secondary">
-                  <CheckCircle2 size={16} /> Mark as Resolved
+                <button type="button" disabled={isResolving} onClick={handleResolve} className="host-modal__btn host-modal__btn--secondary">
+                  <CheckCircle2 size={16} /> {isResolving ? 'Resolving...' : 'Mark as Resolved'}
                 </button>
               )}
             </div>
@@ -185,14 +205,14 @@ function HostSupport() {
               ))}
             </div>
             {activeTicket.status === 'Open' ? (
-              <form onSubmit={handleReply} className="inquiry-reply">
-                <input type="text" aria-label="Reply to student" placeholder="Type your reply…"
-                  value={replyText} onChange={e => setReplyText(e.target.value)} />
-                <button type="submit" aria-label="Send reply" className="workspace-icon"><Send size={18} /></button>
-              </form>
-            ) : (
-              <p className="inquiry-closed">This conversation is closed.</p>
-            )}
+                <form onSubmit={handleReply} className="inquiry-reply">
+                  <input type="text" aria-label="Reply to student" placeholder="Type your reply…"
+                    value={replyText} onChange={e => setReplyText(e.target.value)} />
+                  <button type="submit" disabled={isReplying} aria-label="Send reply" className="workspace-icon"><Send size={18} /></button>
+                </form>
+              ) : (
+                <p className="inquiry-closed">This conversation is closed.</p>
+              )}
           </section>
         ) : showRatings || activeCategory === 'Feedback' ? (
           <RatingSummary ratings={group?.ratings ?? allRatings}

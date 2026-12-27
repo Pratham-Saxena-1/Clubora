@@ -88,4 +88,4 @@ async function removeAccountData(user) {
   removeUpload(user.profilePic);
 }
 
-module.exports = { removeAccountData };
+module.exports = { removeAccountData, removeResponses };

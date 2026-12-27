@@ -34,5 +34,6 @@ const applicationSchema = new mongoose.Schema(
 );
 
 applicationSchema.index({ recruitmentId: 1, studentId: 1 }, { unique: true });
+applicationSchema.index({ studentId: 1 });
 
 module.exports = mongoose.model('Application', applicationSchema);

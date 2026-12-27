@@ -5,7 +5,7 @@ import { isEntryPathname, isKnownAppPrefix } from '../src/utils/routing.js';
 test('recognizes valid HTML entrypoints and flags unmatched document paths', () => {
   assert.equal(isEntryPathname('/'), true);
   assert.equal(isEntryPathname('/index.html'), true);
-  assert.equal(isEntryPathname('/collection-review.html'), true);
+  assert.equal(isEntryPathname('/collection-review.html'), false);
   assert.equal(isEntryPathname('/unknown'), false);
   assert.equal(isEntryPathname('/clubs/bad-slug'), false);
   assert.equal(isEntryPathname('/host/anything'), false);

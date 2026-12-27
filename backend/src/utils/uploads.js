@@ -21,4 +21,22 @@ function discardUploads(files) {
   }
 }
 
-module.exports = { removeUpload, discardUploads };
+function collectReqFiles(req) {
+  if (!req) return [];
+  const files = [];
+  if (req.file) files.push(req.file);
+  if (Array.isArray(req.files)) {
+    files.push(...req.files);
+  } else if (req.files && typeof req.files === 'object') {
+    for (const list of Object.values(req.files)) {
+      if (Array.isArray(list)) files.push(...list);
+    }
+  }
+  return files;
+}
+
+function discardReqFiles(req) {
+  discardUploads(collectReqFiles(req));
+}
+
+module.exports = { removeUpload, discardUploads, collectReqFiles, discardReqFiles };

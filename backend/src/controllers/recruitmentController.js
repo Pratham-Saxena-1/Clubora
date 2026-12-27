@@ -1,5 +1,7 @@
 const Recruitment = require('../models/Recruitment');
 const { isOpen } = require('../utils/recruitment');
+const { removeUpload } = require('../utils/uploads');
+const { removeResponses } = require('../utils/accountCleanup');
 
 exports.getRecruitments = async (req, res, next) => {
   try {
@@ -61,9 +63,17 @@ exports.deleteRecruitment = async (req, res, next) => {
     if (!recruitment) {
       return res.status(404).json({ error: { message: 'Recruitment not found', code: 'NOT_FOUND' } });
     }
-    // Delete associated applications
+    // Delete associated applications, resumes, and form responses
     const Application = require('../models/Application');
-    await Application.deleteMany({ recruitmentId: req.params.id });
+    const apps = await Application.find({ recruitmentId: req.params.id }).select('resume formResponseId').lean();
+    for (const app of apps) {
+      removeUpload(app.resume);
+    }
+    const responseIds = apps.map((app) => app.formResponseId).filter(Boolean);
+    await Promise.all([
+      Application.deleteMany({ recruitmentId: req.params.id }),
+      responseIds.length ? removeResponses({ _id: { $in: responseIds } }) : Promise.resolve(),
+    ]);
     
     res.json({ message: 'Recruitment deleted successfully' });
   } catch (error) {

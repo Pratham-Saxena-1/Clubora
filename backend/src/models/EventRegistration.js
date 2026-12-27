@@ -54,5 +54,6 @@ eventRegistrationSchema.index({ eventId: 1, seat: 1 }, {
 eventRegistrationSchema.index({ eventId: 1, qrToken: 1 }, {
   unique: true, partialFilterExpression: { qrToken: { $type: 'string' } }
 });
+eventRegistrationSchema.index({ studentId: 1 });
 
 module.exports = mongoose.model('EventRegistration', eventRegistrationSchema);

@@ -266,7 +266,7 @@ function Certificates({ items, partial, removing, onRemove }) {
               <Download size={17} />
             </a>
           )}
-          {cert.id && !String(cert.id).startsWith('reg') && (
+          {(cert.source === 'certificate' || (!cert.source && cert.id && !String(cert.id).startsWith('reg'))) && (
             <Link to={`/verify/certificate/${cert.id}`}
               aria-label={`Verify and share ${cert.title}`} title="Verify & share on LinkedIn">
               <ExternalLink size={16} />

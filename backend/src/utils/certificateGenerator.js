@@ -11,6 +11,21 @@ const FONT_PATHS = {
   devanagariBold: path.join(__dirname, '..', '..', 'node_modules', '@fontsource', 'noto-sans-devanagari', 'files', 'noto-sans-devanagari-devanagari-700-normal.woff2'),
 };
 
+let cachedFontBuffers = null;
+
+function getFontBuffers() {
+  if (!cachedFontBuffers) {
+    cachedFontBuffers = {
+      latinRegular: fs.readFileSync(FONT_PATHS.latinRegular),
+      latinBold: fs.readFileSync(FONT_PATHS.latinBold),
+      latinItalic: fs.readFileSync(FONT_PATHS.latinItalic),
+      devanagariRegular: fs.readFileSync(FONT_PATHS.devanagariRegular),
+      devanagariBold: fs.readFileSync(FONT_PATHS.devanagariBold),
+    };
+  }
+  return cachedFontBuffers;
+}
+
 const DEVANAGARI_REGEX = /([\u0900-\u097F\uA8E0-\uA8FF]+)/g;
 
 function segmentByScript(text) {
@@ -102,12 +117,13 @@ const generateCertificatePDF = async ({
   const page = pdfDoc.addPage([width, height]);
   const centerX = width / 2;
 
+  const fontBuffers = getFontBuffers();
   const [fontRegular, fontBold, fontItalic, devRegular, devBold] = await Promise.all([
-    pdfDoc.embedFont(fs.readFileSync(FONT_PATHS.latinRegular)),
-    pdfDoc.embedFont(fs.readFileSync(FONT_PATHS.latinBold)),
-    pdfDoc.embedFont(fs.readFileSync(FONT_PATHS.latinItalic)),
-    pdfDoc.embedFont(fs.readFileSync(FONT_PATHS.devanagariRegular)),
-    pdfDoc.embedFont(fs.readFileSync(FONT_PATHS.devanagariBold)),
+    pdfDoc.embedFont(fontBuffers.latinRegular),
+    pdfDoc.embedFont(fontBuffers.latinBold),
+    pdfDoc.embedFont(fontBuffers.latinItalic),
+    pdfDoc.embedFont(fontBuffers.devanagariRegular),
+    pdfDoc.embedFont(fontBuffers.devanagariBold),
   ]);
 
   const gold = rgb(0.83, 0.68, 0.21);

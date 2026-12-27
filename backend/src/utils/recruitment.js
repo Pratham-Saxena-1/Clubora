@@ -11,6 +11,7 @@ async function requireOpenRole(id) {
       statusCode: role ? 409 : 404, code: role ? 'VACANCY_CLOSED' : 'NOT_FOUND'
     });
   }
+  return role;
 }
 
 module.exports = { isOpen, requireOpenRole };

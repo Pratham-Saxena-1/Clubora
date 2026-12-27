@@ -17,6 +17,9 @@ exports.markAsRead = async (req, res, next) => {
       { read: true },
       { new: true }
     );
+    if (!notification) {
+      return res.status(404).json({ error: { message: 'Notification not found', code: 'NOT_FOUND' } });
+    }
     res.json(notification);
   } catch (error) {
     next(error);

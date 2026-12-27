@@ -67,11 +67,13 @@ function HeaderSearch({ placeholder, items = [], onSelect, emptyText = 'No match
         type="text"
         className="host-topbar__search-input"
         placeholder={placeholder}
+        aria-label={placeholder || 'Search'}
         id="global-search"
         role="combobox"
         aria-expanded={showDropdown}
         aria-controls="global-search-results"
         aria-autocomplete="list"
+        aria-activedescendant={showDropdown && matches[activeIndex] ? `global-search-opt-${activeIndex}` : undefined}
         value={query}
         onFocus={() => setOpen(true)}
         onChange={e => {
@@ -100,6 +102,7 @@ function HeaderSearch({ placeholder, items = [], onSelect, emptyText = 'No match
             matches.map((item, idx) => (
               <button
                 key={`${item.category}-${item.id}`}
+                id={`global-search-opt-${idx}`}
                 type="button"
                 role="option"
                 aria-selected={idx === activeIndex}

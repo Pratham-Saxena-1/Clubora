@@ -3,6 +3,7 @@ const Notification = require('../models/Notification');
 const Event = require('../models/Event');
 const EventRegistration = require('../models/EventRegistration');
 const Club = require('../models/Club');
+const User = require('../models/User');
 const hostInbox = require('./hostInbox');
 
 exports.createTicket = async (req, res, next) => {
@@ -50,7 +51,7 @@ exports.createTicket = async (req, res, next) => {
         });
       }
 
-      payload.clubId = clubId || event.clubId;
+      payload.clubId = event.clubId;
     } else {
       if (!clubId) {
         return res.status(400).json({
@@ -124,13 +125,26 @@ exports.getAllTickets = async (req, res, next) => {
 
 exports.replyToTicket = async (req, res, next) => {
   try {
-    const { text } = req.body;
+    const text = typeof req.body.text === 'string' ? req.body.text.trim() : '';
+    if (!text) {
+      return res.status(400).json({ error: { message: 'Reply message cannot be empty', code: 'VALIDATION_ERROR' } });
+    }
+
     const ticket = await Ticket.findOne({ _id: req.params.id, type: { $ne: 'Feedback' } });
-    if (!ticket) return res.status(404).json({ error: { message: 'Not found' } });
+    if (!ticket) return res.status(404).json({ error: { message: 'Not found', code: 'NOT_FOUND' } });
 
+    const isTicketOwner = ticket.userId?.toString() === req.user.id;
+    const isClubHost = req.user.role === 'Host' && ticket.clubId
+      ? Boolean(await Club.exists({ _id: ticket.clubId, hostId: req.user.id }))
+      : false;
 
+    if (!isTicketOwner && !isClubHost) {
+      return res.status(403).json({ error: { message: 'Forbidden', code: 'FORBIDDEN' } });
+    }
+
+    const senderUser = await User.findById(req.user.id).select('name');
     ticket.messages.push({
-      sender: req.user.name || (req.user.role === 'Host' ? 'Host' : 'User'),
+      sender: senderUser?.name || (req.user.role === 'Host' ? 'Host' : 'User'),
       role: req.user.role === 'Host' ? 'host' : 'user',
       text,
     });
@@ -153,12 +167,19 @@ exports.replyToTicket = async (req, res, next) => {
 
 exports.resolveTicket = async (req, res, next) => {
   try {
-    const ticket = await Ticket.findOneAndUpdate(
-      { _id: req.params.id, type: { $ne: 'Feedback' } },
-      { status: 'Resolved' },
-      { new: true }
-    );
-    if (!ticket) return res.status(404).json({ error: { message: 'Not found' } });
+    const ticket = await Ticket.findOne({ _id: req.params.id, type: { $ne: 'Feedback' } });
+    if (!ticket) return res.status(404).json({ error: { message: 'Not found', code: 'NOT_FOUND' } });
+
+    const isClubHost = req.user.role === 'Host' && ticket.clubId
+      ? Boolean(await Club.exists({ _id: ticket.clubId, hostId: req.user.id }))
+      : false;
+
+    if (!isClubHost) {
+      return res.status(403).json({ error: { message: 'Forbidden', code: 'FORBIDDEN' } });
+    }
+
+    ticket.status = 'Resolved';
+    await ticket.save();
     res.json(ticket);
   } catch (error) {
     next(error);

@@ -11,6 +11,9 @@ function HostRecruitment() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [vacancies, setVacancies] = useState([]);
   const [club, setClub] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [isPublishing, setIsPublishing] = useState(false);
   const [applicantsCount, setApplicantsCount] = useState(0);
   const [interviewsCount, setInterviewsCount] = useState(0);
   const [hiredCount, setHiredCount] = useState(0);
@@ -23,24 +26,26 @@ function HostRecruitment() {
   useEffect(() => {
     fetchClubAndVacancies();
     
-    // Set up polling to dynamically update stats in real-time
     const intervalId = setInterval(() => {
-      fetchClubAndVacancies();
-    }, 5000); // 5 seconds
+      if (typeof document !== 'undefined' && document.hidden) return;
+      fetchClubAndVacancies({ silent: true });
+    }, 5000);
     
     return () => clearInterval(intervalId);
   }, []);
 
-  const fetchClubAndVacancies = async () => {
+  const fetchClubAndVacancies = async ({ silent = false } = {}) => {
+    if (!silent) setLoadError(false);
     try {
       const clubRes = await api.get('/clubs/my-club');
       setClub(clubRes.data);
       if (clubRes.data) {
-        const vacRes = await api.get(`/recruitments/club/${clubRes.data._id}`);
+        const [vacRes, appsRes] = await Promise.all([
+          api.get(`/recruitments/club/${clubRes.data._id}`),
+          api.get('/applications/club'),
+        ]);
         setVacancies(vacRes.data);
-        
-        // Fetch applications for these vacancies
-        const appsRes = await api.get('/applications/club');
+
         const apps = appsRes.data;
         setApplicantsCount(apps.length);
         
@@ -51,14 +56,20 @@ function HostRecruitment() {
         setHiredCount(hired.length);
       }
     } catch (err) {
-      if (err.response?.status !== 404) {
+      if (err.response?.status === 404) {
+        setClub(null);
+      } else if (!silent) {
+        setLoadError(true);
         addToast('Error fetching data', 'error');
       }
+    } finally {
+      setLoading(false);
     }
   };
 
   const handlePublish = async (e) => {
     e.preventDefault();
+    if (isPublishing) return;
     if (!club) {
       addToast('Please create a club profile first', 'error');
       return;
@@ -82,6 +93,7 @@ function HostRecruitment() {
       payload.deadline = new Date(`${payload.deadline}T23:59:59.999`).toISOString();
     }
 
+    setIsPublishing(true);
     try {
       let createdFormId = null;
       if (attachForm && formFields.length > 0) {
@@ -103,7 +115,9 @@ function HostRecruitment() {
       setIsModalOpen(false);
       fetchClubAndVacancies();
     } catch (err) {
-      addToast('Failed to publish vacancy', 'error');
+      addToast(err.response?.data?.error?.message || 'Failed to publish vacancy', 'error');
+    } finally {
+      setIsPublishing(false);
     }
   };
 
@@ -164,7 +178,16 @@ function HostRecruitment() {
 
       <section>
         <div className="workspace-heading"><h2>Recruitment <em>roles</em></h2></div>
-        {vacancies.length > 0 ? (
+        {loading ? (
+          <div className="workspace-panel workspace-empty">Loading recruitments...</div>
+        ) : loadError ? (
+          <div className="workspace-panel workspace-empty" role="alert">
+            <p className="host-recruitment__empty-text">Could not load recruitment roles.</p>
+            <button type="button" className="host-modal__btn host-modal__btn--primary" onClick={() => { setLoading(true); fetchClubAndVacancies(); }}>
+              Retry
+            </button>
+          </div>
+        ) : vacancies.length > 0 ? (
           <div className="workspace-grid">
             {vacancies.map(vacancy => (
               <article key={vacancy._id} className="workspace-panel organizer-role">
@@ -201,7 +224,9 @@ function HostRecruitment() {
         footer={
           <>
             <button type="button" className="host-modal__btn host-modal__btn--secondary" onClick={() => setIsModalOpen(false)}>Cancel</button>
-            <button type="button" className="host-modal__btn host-modal__btn--primary" onClick={() => document.getElementById('recruitment-form').requestSubmit()}>Publish Role</button>
+            <button type="button" disabled={isPublishing} className="host-modal__btn host-modal__btn--primary" onClick={() => document.getElementById('recruitment-form').requestSubmit()}>
+              {isPublishing ? 'Publishing...' : 'Publish Role'}
+            </button>
           </>
         }
       >

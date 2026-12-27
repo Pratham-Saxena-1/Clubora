@@ -39,4 +39,6 @@ const recruitmentSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+recruitmentSchema.index({ clubId: 1, status: 1 });
+
 module.exports = mongoose.model('Recruitment', recruitmentSchema);

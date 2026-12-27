@@ -23,4 +23,6 @@ const formSchema = new mongoose.Schema({
   fields: [formFieldSchema],
 }, { timestamps: true });
 
+formSchema.index({ clubId: 1 });
+
 module.exports = mongoose.model('Form', formSchema);

@@ -3,11 +3,28 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const { generateAccessToken, generateRefreshToken } = require('../utils/token');
 
+function getRefreshCookieOptions(includeMaxAge = true) {
+  const isProd = process.env.NODE_ENV === 'production';
+  const options = {
+    httpOnly: true,
+    secure: isProd,
+    sameSite: isProd ? 'none' : 'lax',
+    path: '/',
+  };
+  if (includeMaxAge) {
+    options.maxAge = 7 * 24 * 60 * 60 * 1000;
+  }
+  return options;
+}
+
+exports.getRefreshCookieOptions = getRefreshCookieOptions;
+
 exports.signup = async (req, res, next) => {
   try {
     const { name, email, password, role } = req.body;
-    
-    let user = await User.findOne({ email });
+    const normalizedEmail = String(email || '').trim().toLowerCase();
+
+    let user = await User.findOne({ email: normalizedEmail });
     if (user) {
       return res.status(400).json({ error: { message: 'User already exists', code: 'USER_EXISTS' } });
     }
@@ -16,8 +33,8 @@ exports.signup = async (req, res, next) => {
     const hashedPassword = await bcrypt.hash(password, salt);
 
     user = await User.create({
-      name,
-      email,
+      name: String(name || '').trim(),
+      email: normalizedEmail,
       password: hashedPassword,
       role
     });
@@ -25,13 +42,12 @@ exports.signup = async (req, res, next) => {
     const accessToken = generateAccessToken(user._id, user.role);
     const refreshToken = generateRefreshToken(user._id, user.tokenVersion);
 
-    res.cookie('refreshToken', refreshToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
-    });
+    res.cookie('refreshToken', refreshToken, getRefreshCookieOptions(true));
 
-    res.status(201).json({ accessToken, user: { id: user._id, name: user.name, email: user.email, role: user.role, profilePic: user.profilePic } });
+    res.status(201).json({
+      accessToken,
+      user: { id: user._id, name: user.name, email: user.email, role: user.role, profilePic: user.profilePic }
+    });
   } catch (error) {
     next(error);
   }
@@ -40,8 +56,9 @@ exports.signup = async (req, res, next) => {
 exports.login = async (req, res, next) => {
   try {
     const { email, password } = req.body;
-    
-    const user = await User.findOne({ email });
+    const normalizedEmail = String(email || '').trim().toLowerCase();
+
+    const user = await User.findOne({ email: normalizedEmail });
     if (!user) {
       return res.status(401).json({ error: { message: 'Invalid credentials', code: 'UNAUTHORIZED' } });
     }
@@ -54,21 +71,20 @@ exports.login = async (req, res, next) => {
     const accessToken = generateAccessToken(user._id, user.role);
     const refreshToken = generateRefreshToken(user._id, user.tokenVersion);
 
-    res.cookie('refreshToken', refreshToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
-    });
+    res.cookie('refreshToken', refreshToken, getRefreshCookieOptions(true));
 
-    res.json({ accessToken, user: { id: user._id, name: user.name, email: user.email, role: user.role, profilePic: user.profilePic } });
+    res.json({
+      accessToken,
+      user: { id: user._id, name: user.name, email: user.email, role: user.role, profilePic: user.profilePic }
+    });
   } catch (error) {
     next(error);
   }
 };
 
-exports.refresh = async (req, res, next) => {
+exports.refresh = async (req, res) => {
   try {
-    const refreshToken = req.cookies.refreshToken;
+    const refreshToken = req.cookies?.refreshToken;
     if (!refreshToken) {
       return res.status(401).json({ error: { message: 'No refresh token provided', code: 'UNAUTHORIZED' } });
     }
@@ -77,28 +93,35 @@ exports.refresh = async (req, res, next) => {
     const user = await User.findById(decoded.id);
 
     if (!user || user.tokenVersion !== decoded.tokenVersion) {
+      res.clearCookie('refreshToken', getRefreshCookieOptions(false));
       return res.status(401).json({ error: { message: 'Invalid refresh token', code: 'UNAUTHORIZED' } });
     }
 
     const accessToken = generateAccessToken(user._id, user.role);
+    const nextRefreshToken = generateRefreshToken(user._id, user.tokenVersion);
+    res.cookie('refreshToken', nextRefreshToken, getRefreshCookieOptions(true));
     res.json({ accessToken });
-  } catch (error) {
+  } catch {
+    res.clearCookie('refreshToken', getRefreshCookieOptions(false));
     res.status(401).json({ error: { message: 'Invalid refresh token', code: 'UNAUTHORIZED' } });
   }
 };
 
 exports.logout = async (req, res, next) => {
   try {
-    const refreshToken = req.cookies.refreshToken;
+    const refreshToken = req.cookies?.refreshToken;
     if (refreshToken) {
       try {
         const decoded = jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET);
-        await User.findByIdAndUpdate(decoded.id, { $inc: { tokenVersion: 1 } });
-      } catch (err) {
-        // Token might be expired, just clear cookie
+        await User.findOneAndUpdate(
+          { _id: decoded.id, tokenVersion: decoded.tokenVersion },
+          { $inc: { tokenVersion: 1 } }
+        );
+      } catch {
+        // Token expired/invalid; clear cookie cleanly
       }
     }
-    res.clearCookie('refreshToken');
+    res.clearCookie('refreshToken', getRefreshCookieOptions(false));
     res.json({ message: 'Logged out successfully' });
   } catch (error) {
     next(error);

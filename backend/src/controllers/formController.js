@@ -5,6 +5,7 @@ const FormResponse = require('../models/FormResponse');
 const Club = require('../models/Club');
 const Application = require('../models/Application');
 const { register } = require('../utils/registration');
+const { signResponseUploads } = require('../utils/fileAccess');
 
 function validateRequiredAnswers(form, answers) {
   const answerMap = new Map((answers || []).map(a => [a.fieldId, a.value]));
@@ -68,9 +69,9 @@ exports.updateForm = async (req, res, next) => {
     }
 
     const { title, description, fields } = req.body;
-    form.title = title || form.title;
-    form.description = description || form.description;
-    form.fields = fields || form.fields;
+    if (title !== undefined) form.title = title;
+    if (description !== undefined) form.description = description;
+    if (fields !== undefined) form.fields = fields;
 
     await form.save();
     res.json(form);
@@ -90,7 +91,7 @@ exports.getFormResponses = async (req, res, next) => {
     }
 
     const responses = await FormResponse.find({ formId: form._id }).populate('studentId', 'name email');
-    res.json(responses);
+    res.json(signResponseUploads(responses));
   } catch (error) {
     next(error);
   }
@@ -159,10 +160,16 @@ exports.submitFormResponse = async (req, res, next) => {
       return res.status(400).json({ error: { message: validationErr, code: 'VALIDATION_ERROR' } });
     }
 
-    // Pre-check duplicates and event existence BEFORE creating FormResponse so retries leave no orphans
+    // Pre-check duplicates, matching formId, and event existence BEFORE creating FormResponse
     let targetEvent = null;
     if (contextType === 'Recruitment') {
-      await requireOpenRole(contextId);
+      const recruitment = await requireOpenRole(contextId);
+      if (!recruitment.formId || recruitment.formId.toString() !== form._id.toString()) {
+        unlinkFiles(uploadedFiles);
+        return res.status(400).json({
+          error: { message: 'Submitted form does not match this recruitment role.', code: 'FORM_MISMATCH' }
+        });
+      }
       const duplicateApp = await Application.exists({ recruitmentId: contextId, studentId: req.user.id });
       if (duplicateApp) {
         unlinkFiles(uploadedFiles);
@@ -176,6 +183,12 @@ exports.submitFormResponse = async (req, res, next) => {
       if (!targetEvent) {
         unlinkFiles(uploadedFiles);
         return res.status(404).json({ error: { message: 'Event not found', code: 'NOT_FOUND' } });
+      }
+      if (!targetEvent.formId || targetEvent.formId.toString() !== form._id.toString()) {
+        unlinkFiles(uploadedFiles);
+        return res.status(400).json({
+          error: { message: 'Submitted form does not match this event.', code: 'FORM_MISMATCH' }
+        });
       }
     }
 
@@ -192,7 +205,7 @@ exports.submitFormResponse = async (req, res, next) => {
           studentId: req.user.id,
           formResponseId: formResponse._id,
         });
-        return res.status(201).json({ formResponse, application });
+        return res.status(201).json(signResponseUploads({ formResponse, application }));
       } catch (err) {
         await FormResponse.findByIdAndDelete(formResponse._id);
         throw err;
@@ -207,14 +220,14 @@ exports.submitFormResponse = async (req, res, next) => {
 
       try {
         const registration = await register(targetEvent, req.user.id, resolvedPaymentFile, formResponse._id);
-        return res.status(201).json({ formResponse, registration });
+        return res.status(201).json(signResponseUploads({ formResponse, registration }));
       } catch (err) {
         await FormResponse.findByIdAndDelete(formResponse._id);
         throw err;
       }
     }
 
-    res.status(201).json(formResponse);
+    res.status(201).json(signResponseUploads(formResponse));
   } catch (error) {
     unlinkFiles(uploadedFiles);
     next(error);

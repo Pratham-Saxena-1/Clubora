@@ -104,4 +104,18 @@ export default defineConfig({
       },
     },
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'vendor-xlsx', test: /node_modules[\\/]xlsx/, priority: 30 },
+            { name: 'vendor-qr', test: /node_modules[\\/]html5-qrcode/, priority: 30 },
+            { name: 'vendor-react', test: /node_modules[\\/](react|react-dom|react-router|react-router-dom)[\\/]/, priority: 20 },
+            { name: 'vendor-ui', test: /node_modules[\\/](lucide-react|axios)[\\/]/, priority: 15 },
+          ],
+        },
+      },
+    },
+  },
 });

@@ -127,15 +127,18 @@ function HostSettings() {
     if (delConfirm !== 'DELETE THIS ACCOUNT FOR ME') {
       return addToast('Please type the exact confirmation phrase.', 'error');
     }
+    const normalizedEmail = delEmail.trim().toLowerCase();
+    if (!normalizedEmail || normalizedEmail !== (user?.email || '').toLowerCase()) {
+      return addToast('Please enter the email address of your signed-in account.', 'error');
+    }
     try {
-      // Verify credentials first
-      await api.post('/auth/login', { email: delEmail, password: delPassword });
-
-      await api.delete(`/users/${user.id}`);
+      await api.delete(`/users/${user.id}`, {
+        data: { email: normalizedEmail, password: delPassword }
+      });
       addToast('Account deleted successfully', 'success');
       logout();
     } catch (err) {
-      addToast('Invalid credentials or failed to delete account', 'error');
+      addToast(err.response?.data?.error?.message || 'Invalid credentials or failed to delete account', 'error');
     }
   };
 

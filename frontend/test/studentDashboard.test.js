@@ -22,13 +22,14 @@ test('a copied certificate appears once with the issued title, date and deletion
     _id: 'cert', eventId: 'event', title: 'Participation', fileUrl: '/shared.pdf', issueDate: '2026-02-02'
   };
   assert.deepEqual(earnedCertificates([registration], [issued]), [{
-    id: 'cert', eventId: 'event', title: 'Participation', file: '/shared.pdf', issued: '2026-02-02', club: 'Arts'
+    id: 'cert', eventId: 'event', source: 'certificate', title: 'Participation', file: '/shared.pdf', issued: '2026-02-02', club: 'Arts'
   }]);
 });
 
 test('a registration-only certificate keeps its registration ID and has no invented issue date', () => {
   const [award] = earnedCertificates([{ _id: 'reg', certificate: '/upload.pdf', eventId: null }], []);
   assert.equal(award.id, 'reg');
+  assert.equal(award.source, 'registration');
   assert.equal(award.file, '/upload.pdf');
   assert.equal(award.issued, undefined);
 });

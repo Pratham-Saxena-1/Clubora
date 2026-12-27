@@ -26,5 +26,6 @@ const membershipSchema = new mongoose.Schema(
 );
 
 membershipSchema.index({ clubId: 1, userId: 1 }, { unique: true });
+membershipSchema.index({ userId: 1 });
 
 module.exports = mongoose.model('Membership', membershipSchema);

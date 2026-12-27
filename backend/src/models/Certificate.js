@@ -36,4 +36,13 @@ const certificateSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+certificateSchema.index(
+  { studentId: 1, eventId: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { eventId: { $type: 'objectId' } },
+  }
+);
+certificateSchema.index({ clubId: 1 });
+
 module.exports = mongoose.model('Certificate', certificateSchema);

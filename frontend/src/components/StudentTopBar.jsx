@@ -27,6 +27,7 @@ function StudentTopBar() {
     let active = true;
     if (user?.id) {
       const fetchNotifs = () => {
+        if (typeof document !== 'undefined' && document.hidden) return;
         api.get('/notifications/me').then(res => setNotifications(res.data)).catch(console.error);
       };
 
@@ -188,15 +189,20 @@ function StudentTopBar() {
                     const dayEvents = studentRegisteredEvents.filter(e => e.date === dateStr);
                     const isSelected = selectedDate === dateStr;
                     return (
-                      <div
+                      <button
+                        type="button"
                         key={day}
-                        className={`host-calendar__day`}
+                        disabled={dayEvents.length === 0}
+                        aria-pressed={dayEvents.length > 0 ? isSelected : undefined}
+                        aria-label={dayEvents.length > 0 ? `${formatYmdLabel(dateStr)}: ${dayEvents.map(e => e.title).join(', ')}` : `Day ${day}`}
+                        className="host-calendar__day"
                         style={{
                           padding: '4px', minHeight: '30px', justifyContent: 'center', alignItems: 'center', cursor: dayEvents.length > 0 ? 'pointer' : 'default',
                           border: dayEvents.length > 0 ? '1px solid var(--border-strong)' : '1px solid transparent',
                           borderRadius: dayEvents.length > 0 ? '50%' : '8px',
                           background: isSelected ? 'var(--accent-gradient)' : 'transparent',
-                          color: isSelected ? 'var(--on-accent)' : 'var(--text)'
+                          color: isSelected ? 'var(--on-accent)' : 'var(--text)',
+                          opacity: 1
                         }}
                         title={dayEvents.map(e => e.title).join(', ')}
                         onClick={() => {
@@ -206,7 +212,7 @@ function StudentTopBar() {
                         }}
                       >
                         <span className="host-calendar__date" style={{ fontSize: '12px', color: isSelected ? 'var(--on-accent)' : 'var(--text)', fontWeight: isSelected ? 700 : 500 }}>{day}</span>
-                      </div>
+                      </button>
                     );
                   })}
                 </div>
@@ -258,16 +264,16 @@ function StudentTopBar() {
               </div>
               <div style={{ maxHeight: '300px', overflowY: 'auto' }}>
                 {notifications.map(n => (
-                  <div key={n._id} onClick={() => {
+                  <button type="button" key={n._id} onClick={() => {
                     if (!n.read) markAsRead(n._id);
                     if (n.link) {
                       navigate(n.link === '/student/events' ? '/student/discover' : n.link);
                       setShowNotifs(false);
                     }
-                  }} style={{ padding: '12px 16px', borderBottom: '1px solid var(--border)', background: n.read ? 'transparent' : 'var(--card-2)', cursor: 'pointer' }}>
+                  }} style={{ width: '100%', textAlign: 'left', display: 'block', border: 'none', borderBottom: '1px solid var(--border)', padding: '12px 16px', background: n.read ? 'transparent' : 'var(--card-2)', cursor: 'pointer' }}>
                     <div style={{ fontSize: 'var(--font-sm)', color: 'var(--text)', marginBottom: '4px' }}>{n.text}</div>
                     <div style={{ fontSize: 'var(--font-xs)', color: 'var(--text-muted)' }}>{new Date(n.createdAt).toLocaleString()}</div>
-                  </div>
+                  </button>
                 ))}
                 {notifications.length === 0 && <div style={{ padding: '16px', textAlign: 'center', color: 'var(--text-muted)' }}>No notifications</div>}
               </div>
@@ -293,8 +299,8 @@ function StudentTopBar() {
             <span className="host-topbar__user-role">Student</span>
           </div>
         </button>
-      </div>
-    </header>
+      </div >
+    </header >
   );
 }
 

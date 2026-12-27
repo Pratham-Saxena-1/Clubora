@@ -19,4 +19,7 @@ const formResponseSchema = new mongoose.Schema({
   answers: [answerSchema],
 }, { timestamps: true });
 
+formResponseSchema.index({ formId: 1 });
+formResponseSchema.index({ studentId: 1 });
+
 module.exports = mongoose.model('FormResponse', formResponseSchema);

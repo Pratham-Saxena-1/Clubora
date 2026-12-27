@@ -27,7 +27,8 @@ function HostEventCard({ event, onEdit, onDelete }) {
     }
   };
 
-  const date = event.dateTime ? new Date(event.dateTime) : null;
+  const rawDate = event.dateTime ? new Date(event.dateTime) : null;
+  const date = rawDate && !Number.isNaN(rawDate.getTime()) ? rawDate : null;
   const formattedDate = date ? date.toLocaleDateString() : (event.date || 'TBA');
   const formattedTime = date ? date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : (event.time || 'TBA');
 

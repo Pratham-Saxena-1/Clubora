@@ -1,11 +1,14 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { AlertCircle, ArrowLeft, ArrowUpRight, Eye, EyeOff } from 'lucide-react';
 import LatticeLoader from './LatticeLoader';
 import './AccountForm.css';
 
 export default function AccountForm({ creating = false, authenticate, children }) {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const roleParam = searchParams.get('role');
+  const roleSuffix = roleParam ? `?role=${encodeURIComponent(roleParam)}` : '';
   const [visible, setVisible] = useState(false);
   const [error, setError] = useState('');
   const [pending, setPending] = useState(false);
@@ -74,7 +77,7 @@ export default function AccountForm({ creating = false, authenticate, children }
 
         <p className="account__switch">
           {creating ? 'Already have an account?' : 'Don’t have an account?'}{' '}
-          <Link className="account__link" to={creating ? '/login' : '/signup'}>
+          <Link className="account__link" to={`${creating ? '/login' : '/signup'}${roleSuffix}`}>
             {creating ? 'Sign in' : 'Sign up'}
           </Link>
         </p>

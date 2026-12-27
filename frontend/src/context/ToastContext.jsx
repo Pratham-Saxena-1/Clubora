@@ -1,13 +1,15 @@
-import { createContext, useState, useContext, useCallback } from 'react';
+import { createContext, useState, useContext, useCallback, useRef } from 'react';
 import HostToast from '../components/HostToast';
 
 const ToastContext = createContext(null);
 
 export function ToastProvider({ children }) {
   const [toasts, setToasts] = useState([]);
+  const seqRef = useRef(0);
 
   const addToast = useCallback((message, type = 'info') => {
-    const id = Date.now();
+    seqRef.current += 1;
+    const id = `${Date.now()}-${seqRef.current}`;
     setToasts((prev) => [...prev, { id, message, type, exiting: false }]);
     
     // Auto remove after 3s

@@ -1,11 +1,25 @@
 const crypto = require('crypto');
 const QRCode = require('qrcode');
 
+let ephemeralQrSecret = null;
+
+function getQrSecret() {
+  const secret = process.env.QR_SECRET || process.env.JWT_ACCESS_SECRET || process.env.JWT_SECRET;
+  if (secret) return secret;
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('QR_SECRET or JWT_ACCESS_SECRET must be set in production');
+  }
+  if (!ephemeralQrSecret) {
+    ephemeralQrSecret = crypto.randomBytes(32).toString('hex');
+  }
+  return ephemeralQrSecret;
+}
+
 const generateQRToken = (registrationId, eventId, studentId) => {
-  const secret = process.env.JWT_SECRET || process.env.JWT_ACCESS_SECRET || 'clubora_jwt_secret';
+  const resolvedEventId = eventId?._id || eventId;
   return crypto
-    .createHmac('sha256', secret)
-    .update(`${registrationId}:${eventId}:${studentId}:${crypto.randomUUID()}`)
+    .createHmac('sha256', getQrSecret())
+    .update(`${registrationId}:${resolvedEventId}:${studentId}:${crypto.randomUUID()}`)
     .digest('hex');
 };
 

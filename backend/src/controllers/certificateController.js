@@ -71,8 +71,12 @@ exports.removeMyCertificate = async (req, res, next) => {
 
 exports.verifyCertificate = async (req, res, next) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(404).json({ error: { message: 'Certificate not found or ID is invalid' }, valid: false });
+    }
+
     const cert = await Certificate.findById(req.params.id)
-      .populate('studentId', 'name email profilePic settings')
+      .populate('studentId', 'name settings')
       .populate('clubId', 'name logo description instagram')
       .populate('eventId', 'title dateTime location description coverImage');
 
@@ -89,8 +93,6 @@ exports.verifyCertificate = async (req, res, next) => {
         fileUrl: cert.fileUrl,
         student: {
           name: cert.studentId?.name || 'Distinguished Participant',
-          email: cert.studentId?.email,
-          profilePic: cert.studentId?.profilePic,
           regNumber: cert.studentId?.settings?.regNumber || cert.studentId?.regNumber
         },
         club: {

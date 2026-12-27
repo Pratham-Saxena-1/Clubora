@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
-import { Upload, CheckCircle2, RefreshCcw, Trash2, Award, QrCode } from 'lucide-react';
+import { Upload, CheckCircle2, RefreshCcw, Trash2, Award } from 'lucide-react';
 import HostPageHeader from '../components/HostPageHeader';
 import HostSearchBar from '../components/HostSearchBar';
 import HostDataTable from '../components/HostDataTable';
@@ -17,6 +17,7 @@ function HostTicketsCerts() {
   const [currentPage, setCurrentPage] = useState(1);
   const [registrations, setRegistrations] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [bulkIssuing, setBulkIssuing] = useState(false);
   const [issuingCertId, setIssuingCertId] = useState(null);
   const { addToast } = useToast();
@@ -27,10 +28,12 @@ function HostTicketsCerts() {
   }, []);
 
   const fetchRegistrations = async () => {
+    setLoadError(false);
     try {
       const { data } = await api.get('/events/registrations/club');
       setRegistrations(data);
     } catch (err) {
+      setLoadError(true);
       addToast('Failed to load tickets', 'error');
     } finally {
       setLoading(false);
@@ -53,7 +56,8 @@ function HostTicketsCerts() {
   });
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
-  const paged = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+  const safePage = Math.min(currentPage, totalPages);
+  const paged = filtered.slice((safePage - 1) * pageSize, safePage * pageSize);
 
   const handleIssueQR = async (e, id, name) => {
     const file = e.target.files[0];
@@ -171,28 +175,28 @@ function HostTicketsCerts() {
           <div className="host-tickets__status-cell">
             {ticket.qrTicket ? (
               <div className="workspace-inline">
-                  <a href={assetUrl(ticket.qrTicket)} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
-                    <span className="host-data-table__status-badge host-data-table__status-badge--issued" style={{ cursor: 'pointer' }}>
-                      <CheckCircle2 size={12} strokeWidth={2.5} />
-                      View Pass
-                    </span>
-                  </a>
-                  <label className="workspace-icon" title="Replace QR Pass">
-                    <input
-                      type="file"
-                      accept="image/*,.pdf"
-                      className="workspace-file" aria-label="Replace QR Pass"
-                      onChange={(e) => handleIssueQR(e, ticket._id, student.name)}
-                    />
-                    <RefreshCcw size={14} />
-                  </label>
-                  <button
-                    onClick={() => handleDeleteQR(ticket._id, student.name)}
-                    className="workspace-icon" aria-label="Remove QR Pass"
-                    title="Remove QR Pass"
-                  >
-                    <Trash2 size={14} />
-                  </button>
+                <a href={assetUrl(ticket.qrTicket)} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
+                  <span className="host-data-table__status-badge host-data-table__status-badge--issued" style={{ cursor: 'pointer' }}>
+                    <CheckCircle2 size={12} strokeWidth={2.5} />
+                    View Pass
+                  </span>
+                </a>
+                <label className="workspace-icon" title="Replace QR Pass">
+                  <input
+                    type="file"
+                    accept="image/*,.pdf"
+                    className="workspace-file" aria-label="Replace QR Pass"
+                    onChange={(e) => handleIssueQR(e, ticket._id, student.name)}
+                  />
+                  <RefreshCcw size={14} />
+                </label>
+                <button
+                  onClick={() => handleDeleteQR(ticket._id, student.name)}
+                  className="workspace-icon" aria-label="Remove QR Pass"
+                  title="Remove QR Pass"
+                >
+                  <Trash2 size={14} />
+                </button>
               </div>
             ) : (
               <label className="host-tickets__upload-btn" style={{ cursor: 'pointer' }}>
@@ -212,19 +216,19 @@ function HostTicketsCerts() {
           <div className="host-tickets__status-cell">
             {ticket.certificate ? (
               <div className="workspace-inline">
-                  <a href={assetUrl(ticket.certificate)} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
-                    <span className="host-data-table__status-badge host-data-table__status-badge--issued" style={{ cursor: 'pointer' }}>
-                      <CheckCircle2 size={12} strokeWidth={2.5} />
-                      View Cert
-                    </span>
-                  </a>
-                  <button
-                    onClick={() => handleDeleteCertificate(ticket._id, student.name)}
-                    className="workspace-icon" aria-label="Remove Certificate"
-                    title="Remove Certificate"
-                  >
-                    <Trash2 size={14} />
-                  </button>
+                <a href={assetUrl(ticket.certificate)} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
+                  <span className="host-data-table__status-badge host-data-table__status-badge--issued" style={{ cursor: 'pointer' }}>
+                    <CheckCircle2 size={12} strokeWidth={2.5} />
+                    View Cert
+                  </span>
+                </a>
+                <button
+                  onClick={() => handleDeleteCertificate(ticket._id, student.name)}
+                  className="workspace-icon" aria-label="Remove Certificate"
+                  title="Remove Certificate"
+                >
+                  <Trash2 size={14} />
+                </button>
               </div>
             ) : (
               <div className="workspace-inline">
@@ -323,6 +327,13 @@ function HostTicketsCerts() {
             color="var(--text)"
           />
         </div>
+      ) : loadError ? (
+        <div className="workspace-panel workspace-empty" role="alert">
+          <p>Failed to load tickets and certificates.</p>
+          <button type="button" className="host-modal__btn host-modal__btn--primary" onClick={() => { setLoading(true); fetchRegistrations(); }}>
+            Retry
+          </button>
+        </div>
       ) : (
         <>
           <HostDataTable
@@ -332,7 +343,7 @@ function HostTicketsCerts() {
             renderRow={renderRow}
           />
           <HostPagination
-            currentPage={currentPage}
+            currentPage={safePage}
             totalPages={totalPages}
             totalEntries={filtered.length}
             pageSize={pageSize}

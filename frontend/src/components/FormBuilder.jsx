@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Plus, Trash2, GripVertical, ArrowUp, ArrowDown } from 'lucide-react';
+import React from 'react';
+import { Plus, Trash2, ArrowUp, ArrowDown } from 'lucide-react';
 import './FormBuilder.css'; // Let's use some simple CSS or inline styles, wait I can just use styled components or inline since I don't have FormBuilder.css yet. I'll add inline for now or create css file.
 // Actually, I should create the CSS file too. Or add it to styles.css.
 // I'll use standard classes and put styles in styles.css.
@@ -96,11 +96,12 @@ function FormBuilder({ fields, setFields }) {
           <div key={field.id} className="form-builder__field-card">
             <div className="form-builder__field-header">
               <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flex: 1 }}>
-                <button type="button" className="form-builder__icon-btn" onClick={() => moveField(index, -1)} disabled={index === 0}><ArrowUp size={16} /></button>
-                <button type="button" className="form-builder__icon-btn" onClick={() => moveField(index, 1)} disabled={index === fields.length - 1}><ArrowDown size={16} /></button>
+                <button type="button" className="form-builder__icon-btn" aria-label="Move question up" onClick={() => moveField(index, -1)} disabled={index === 0}><ArrowUp size={16} /></button>
+                <button type="button" className="form-builder__icon-btn" aria-label="Move question down" onClick={() => moveField(index, 1)} disabled={index === fields.length - 1}><ArrowDown size={16} /></button>
                 
                 <input 
                   type="text" 
+                  aria-label="Question label"
                   value={field.label} 
                   onChange={e => updateField(field.id, { label: e.target.value })}
                   placeholder="Question text"
@@ -110,6 +111,7 @@ function FormBuilder({ fields, setFields }) {
               </div>
               <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
                 <select 
+                  aria-label="Question type"
                   value={field.type} 
                   onChange={e => updateField(field.id, { type: e.target.value })}
                   className="form-builder__select"
@@ -125,7 +127,7 @@ function FormBuilder({ fields, setFields }) {
                     onChange={e => updateField(field.id, { required: e.target.checked })}
                   /> Required
                 </label>
-                <button type="button" className="form-builder__icon-btn text-error" onClick={() => removeField(field.id)}>
+                <button type="button" aria-label="Remove question" className="form-builder__icon-btn text-error" onClick={() => removeField(field.id)}>
                   <Trash2 size={16} />
                 </button>
               </div>
@@ -138,12 +140,13 @@ function FormBuilder({ fields, setFields }) {
                     <div style={{ width: '16px', height: '16px', borderRadius: field.type === 'checkboxes' ? '2px' : '50%', border: '1px solid var(--border)' }}></div>
                     <input 
                       type="text" 
+                      aria-label={`Option ${oIdx + 1}`}
                       value={opt}
                       onChange={e => updateOption(field.id, oIdx, e.target.value)}
                       className="form-builder__input"
                       style={{ flex: 1 }}
                     />
-                    <button type="button" className="form-builder__icon-btn text-error" onClick={() => removeOption(field.id, oIdx)}>
+                    <button type="button" aria-label={`Remove option ${oIdx + 1}`} className="form-builder__icon-btn text-error" onClick={() => removeOption(field.id, oIdx)}>
                       <Trash2 size={14} />
                     </button>
                   </div>

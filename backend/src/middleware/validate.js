@@ -1,3 +1,5 @@
+const { discardReqFiles } = require('../utils/uploads');
+
 function formatValidationFailure(error) {
   const issues = Array.isArray(error?.issues)
     ? error.issues
@@ -22,6 +24,7 @@ const validate = (schema) => (req, res, next) => {
     req.body = schema.parse(req.body);
     next();
   } catch (error) {
+    discardReqFiles(req);
     const validationError = formatValidationFailure(error);
     if (validationError) {
       return res.status(400).json({ error: validationError });
@@ -32,9 +35,10 @@ const validate = (schema) => (req, res, next) => {
 
 const validateQuery = (schema) => (req, res, next) => {
   try {
-    req.query = schema.parse(req.query);
+    req.validatedQuery = schema.parse(req.query);
     next();
   } catch (error) {
+    discardReqFiles(req);
     const validationError = formatValidationFailure(error);
     if (validationError) {
       return res.status(400).json({ error: validationError });

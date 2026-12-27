@@ -10,8 +10,8 @@ Clubora streamlines the process of managing university/college clubs, handling r
 - **Recruitment Management**: Launch and manage recruitment drives easily.
 - **Application Tracking**: View and manage candidate applications.
 - **Secure Authentication**: JWT-based authentication with bcrypt password hashing.
-- **Data Export**: Export application data to PDF (jsPDF) or Excel (xlsx).
-- **File Uploads**: Support for resume or document uploads via Multer.
+- **Data Export**: Export application and registration data to Excel (`xlsx`).
+- **File Uploads**: Support for resumes, posters, payment proofs, and ticket attachments via Multer.
 
 ## 🏗️ System Architecture
 The application follows a standard client-server architecture:
@@ -35,7 +35,7 @@ graph LR
 - **Routing**: React Router DOM
 - **HTTP Client**: Axios
 - **Icons**: Lucide React
-- **Utilities**: jsPDF, xlsx
+- **Utilities**: xlsx, html5-qrcode
 
 ### Backend
 - **Runtime**: Node.js
@@ -52,7 +52,7 @@ graph LR
 Follow these steps to set up the project on your local machine.
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) (v18 or higher recommended)
+- [Node.js](https://nodejs.org/) (`>=20.19.0`, matching `engines.node`)
 - [MongoDB](https://www.mongodb.com/) (Local instance or MongoDB Atlas URI)
 
 ### 1. Clone the Repository
@@ -71,12 +71,17 @@ cd Clubora
    npm install
    ```
 3. Environment Variables:
-   Create a `.env` file in the `backend` directory based on the provided `.env.example`. You will need to add:
+   Create a `.env` file in the `backend` directory based on `backend/.env.example`:
    ```env
    PORT=5000
-   MONGODB_URI=your_mongodb_connection_string
-   JWT_SECRET=your_jwt_secret
+   MONGO_URI=your_mongodb_connection_string
+   JWT_ACCESS_SECRET=your_access_secret
+   JWT_REFRESH_SECRET=your_refresh_secret
+   ACCESS_TOKEN_EXPIRY=15m
+   REFRESH_TOKEN_EXPIRY=7d
+   CORS_ORIGIN=http://localhost:5173
    ```
+   *(Optional: `QR_SECRET` if separate from `JWT_ACCESS_SECRET`.)*
 4. Start the backend development server:
    ```bash
    npm run dev
@@ -93,7 +98,10 @@ cd Clubora
    npm install
    ```
 3. Environment Variables (if required):
-   Create a `.env` file in the `frontend` directory if you need to configure the backend API URL (e.g., `VITE_API_URL=http://localhost:5000`).
+   Create a `.env` file in the `frontend` directory based on `frontend/.env.example`:
+   ```env
+   VITE_API_BASE_URL=http://localhost:5000
+   ```
 4. Start the frontend development server:
    ```bash
    npm run dev
@@ -151,3 +159,8 @@ Clubora includes a GitHub Actions pipeline at [`.github/workflows/ci-cd.yml`](.g
 - **Repository Variables (optional)**:
   - `VITE_API_BASE_URL` — Deployed backend origin baked into Vite during CI/CD builds (e.g. `https://clubora-api.onrender.com`)
   - `BACKEND_URL` — Deployed backend origin checked against `/api/health` after backend deploy trigger
+
+### Rollback & Backups
+- **Backend (Render)**: In the Render dashboard -> Service -> **Events / Deploys**, select the previous healthy deploy and click **Rollback to this deploy**.
+- **Frontend (Vercel)**: In Vercel -> **Deployments**, click **Promote to Production** on the previous verified deployment (or run `vercel rollback`).
+- **Database (MongoDB Atlas)**: Enable continuous backups/snapshots before deploying breaking index or data changes; restore via Atlas Backup snapshots to a point prior to deploy.

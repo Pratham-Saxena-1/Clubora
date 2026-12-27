@@ -27,6 +27,7 @@ const eventSchema = new mongoose.Schema(
     },
     capacity: {
       type: Number,
+      min: 1,
     },
     coverImage: {
       type: String,
@@ -46,9 +47,12 @@ const eventSchema = new mongoose.Schema(
     fee: {
       type: Number,
       default: 0,
+      min: 0,
     },
   },
   { timestamps: true }
 );
+
+eventSchema.index({ clubId: 1, dateTime: 1 });
 
 module.exports = mongoose.model('Event', eventSchema);
