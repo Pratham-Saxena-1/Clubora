@@ -3,15 +3,15 @@
 
   <br /><br />
 
-  <img src="https://img.shields.io/badge/NODE.JS-%3E%3D20.19-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js >= 20.19" />
-  <img src="https://img.shields.io/badge/REACT-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19" />
-  <img src="https://img.shields.io/badge/VITE-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8" />
-  <img src="https://img.shields.io/badge/EXPRESS-5-111111?style=for-the-badge&logo=express&logoColor=white" alt="Express 5" />
-  <img src="https://img.shields.io/badge/MONGODB-MONGOOSE%209-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB Mongoose 9" />
+  <img src="docs/badges/nodejs.png" alt="Node.js >= 20.19" height="28" />
+  <img src="docs/badges/react.png" alt="React 19" height="28" />
+  <img src="docs/badges/vite.png" alt="Vite 8" height="28" />
+  <img src="docs/badges/express.png" alt="Express 5" height="28" />
+  <img src="docs/badges/mongodb.png" alt="MongoDB Mongoose 9" height="28" />
   <br />
-  <img src="https://img.shields.io/badge/ZOD-VALIDATION-3E67B1?style=for-the-badge&logo=zod&logoColor=white" alt="Zod Validation" />
-  <img src="https://img.shields.io/badge/DEPLOY-RENDER%20%2B%20VERCEL-111111?style=for-the-badge&logo=vercel&logoColor=white" alt="Render and Vercel" />
-  <img src="https://img.shields.io/badge/LICENSE-MIT-EAB308?style=for-the-badge" alt="MIT License" />
+  <img src="docs/badges/zod.png" alt="Zod Validation" height="28" />
+  <img src="docs/badges/deploy.png" alt="Render and Vercel" height="28" />
+  <img src="docs/badges/license.png" alt="MIT License" height="28" />
 
   <br /><br />
 
@@ -130,6 +130,7 @@ Clubora/
 │   └── workflows/
 │       └── ci-cd.yml                     # Backend CI, Frontend CI, Render & Vercel CD
 ├── docs/
+│   ├── badges/                           # Self-hosted tech stack badge assets
 │   └── clubora-banner.png                # Repository README hero banner
 ├── backend/
 │   ├── .env.example                      # Backend environment template
