@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Award, CalendarDays,
@@ -7,6 +7,7 @@ import {
 import TempleCurtain from '../components/TempleCurtain';
 import CluboraMark from '../components/CluboraMark';
 import CluboraIntro from '../components/CluboraIntro';
+import { hasSeenIntro, markIntroSeen } from '../utils/introStorage';
 import './LandingPage.css';
 
 const PORTALS = {
@@ -143,10 +144,22 @@ function Workflow() {
 }
 
 export default function LandingPage() {
-  const [introDone, setIntroDone] = useState(false);
+  const [introDone, setIntroDone] = useState(() => hasSeenIntro());
   const [category, setCategory] = useState('All');
   const [active, setActive] = useState(FEATURES[0]);
   const ActiveIcon = active.icon;
+
+  useEffect(() => {
+    if (introDone) return undefined;
+    const handleUnload = () => markIntroSeen();
+    window.addEventListener('beforeunload', handleUnload);
+    return () => window.removeEventListener('beforeunload', handleUnload);
+  }, [introDone]);
+
+  const handleIntroComplete = () => {
+    markIntroSeen();
+    setIntroDone(true);
+  };
 
   function filterFeatures(next) {
     setCategory(next);
@@ -157,7 +170,7 @@ export default function LandingPage() {
 
   return (
     <div className="landing">
-      {!introDone && <CluboraIntro onComplete={() => setIntroDone(true)} />}
+      {!introDone && <CluboraIntro onComplete={handleIntroComplete} />}
       <Header />
       <main>
         <section id="landing-hero" className="landing__hero ink-landscape">
