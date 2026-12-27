@@ -1,28 +1,15 @@
-const fs = require('fs');
-const path = require('path');
+const { removeUpload: deleteCertFileIfLocal } = require('../utils/uploads');
 const mongoose = require('mongoose');
 const Certificate = require('../models/Certificate');
-const Club = require('../models/Club');
 const EventRegistration = require('../models/EventRegistration');
-
-const deleteCertFileIfLocal = (fileUrl) => {
-  if (!fileUrl || fileUrl.startsWith('http')) return;
-  try {
-    const filePath = path.join(__dirname, '..', '..', fileUrl.replace(/^\//, ''));
-    if (fs.existsSync(filePath)) {
-      fs.unlinkSync(filePath);
-    }
-  } catch (err) {
-    console.warn('Could not delete certificate file:', err.message);
-  }
-};
 
 exports.getMyCertificates = async (req, res, next) => {
   try {
     const certificates = await Certificate.find({ studentId: req.user.id })
       .populate('clubId', 'name logo')
       .sort('-issueDate');
-    res.json(certificates);
+    res.json(certificates.map(cert => cert.clubId || !cert.issuerName ? cert
+      : { ...cert.toObject(), clubId: { name: cert.issuerName } }));
   } catch (error) {
     next(error);
   }
@@ -107,15 +94,15 @@ exports.verifyCertificate = async (req, res, next) => {
           regNumber: cert.studentId?.settings?.regNumber || cert.studentId?.regNumber
         },
         club: {
-          name: cert.clubId?.name || 'Campus Club',
+          name: cert.clubId?.name || cert.issuerName || 'Campus Club',
           logo: cert.clubId?.logo,
           description: cert.clubId?.description,
           instagram: cert.clubId?.instagram
         },
         event: {
-          title: cert.eventId?.title || cert.title,
-          dateTime: cert.eventId?.dateTime,
-          location: cert.eventId?.location,
+          title: cert.eventId?.title || cert.eventTitle || cert.title,
+          dateTime: cert.eventId?.dateTime || cert.eventDate,
+          location: cert.eventId?.location || cert.eventLocation,
           coverImage: cert.eventId?.coverImage
         }
       }

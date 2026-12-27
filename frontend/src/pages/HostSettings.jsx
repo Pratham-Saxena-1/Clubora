@@ -110,7 +110,9 @@ function HostSettings() {
   const handleChangePassword = async (e) => {
     e.preventDefault();
     try {
-      await api.put(`/users/${user.id}/password`, { email: pwEmail, newPassword });
+      await api.put(`/users/${user.id}/password`, {
+        email: pwEmail.trim(), currentPassword: e.currentTarget.elements.currentPassword.value, newPassword
+      });
       addToast('Password changed successfully', 'success');
       setManageModalOpen(false);
       setPwEmail('');
@@ -265,6 +267,11 @@ function HostSettings() {
               <input type="email" className="host-modal__input" value={pwEmail} onChange={e => setPwEmail(e.target.value)} required autoComplete="off" />
             </div>
             <div className="host-modal__field">
+              <label htmlFor="current-password" className="host-modal__label">Current Password</label>
+              <input id="current-password" name="currentPassword" className="host-modal__input"
+                type="password" autoComplete="current-password" required />
+            </div>
+            <div className="host-modal__field">
               <label className="host-modal__label">New Password</label>
               <input type="password" className="host-modal__input" value={newPassword} onChange={e => setNewPassword(e.target.value)} required minLength={6} autoComplete="new-password" />
             </div>
@@ -278,7 +285,7 @@ function HostSettings() {
           <form onSubmit={handleDeleteSubmit} autoComplete="off">
             <div className="rc-status-banner" style={{ marginBottom: '16px' }}>
               <AlertTriangle size={16} style={{ flexShrink: 0 }} />
-              <span style={{ color: 'var(--text)', fontSize: '13px', fontWeight: '500' }}><strong>Warning:</strong> This action cannot be undone. All your data will be permanently deleted.</span>
+              <span style={{ color: 'var(--text)', fontSize: '13px', fontWeight: '500' }}><strong>Warning:</strong> This action cannot be undone. Your account and club data will be deleted. Students keep their issued certificates and original issuer details.</span>
             </div>
             <div className="host-modal__field">
               <label className="host-modal__label">Username (Email)</label>

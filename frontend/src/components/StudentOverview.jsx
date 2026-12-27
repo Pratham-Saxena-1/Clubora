@@ -105,6 +105,9 @@ function Ticket({ registration, onClose }) {
             Already scanned{scannedAt ? ` at ${scannedAt}` : ''} — single-use pass redeemed
           </p>
         )}
+        {registration.companionQr && (
+          <img src={registration.companionQr} alt="Scan this entry code at check-in" />
+        )}
         {isPdf ? (
           <iframe src={src} title={`Ticket PDF for ${event.title}`} className="overview-ticket__pdf" />
         ) : failed ? <p role="alert">Ticket preview unavailable.</p> : (

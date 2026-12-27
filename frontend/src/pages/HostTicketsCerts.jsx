@@ -151,6 +151,8 @@ function HostTicketsCerts() {
     const student = ticket.studentId || {};
     const eventName = ticket.eventId?.title || 'Unknown';
     const regNumber = getRegNumber(student);
+    const blocked = !ticket.attended ? 'Check-in required'
+      : ticket.eventId?.isPaid && !ticket.paymentVerified ? 'Payment verification required' : '';
 
     return (
       <tr key={ticket._id}>
@@ -227,16 +229,16 @@ function HostTicketsCerts() {
             ) : (
               <div className="workspace-inline">
                 <span className="host-data-table__status-badge host-data-table__status-badge--not-issued">
-                  Not Issued
+                  {blocked || 'Not Issued'}
                 </span>
                 <button
                   onClick={() => handleIssueSingleCertificate(ticket._id, student.name)}
-                  disabled={issuingCertId === ticket._id}
+                  disabled={!!blocked || issuingCertId === ticket._id}
                   className="host-tickets__upload-btn"
                   style={{
-                    cursor: issuingCertId === ticket._id ? 'not-allowed' : 'pointer'
+                    cursor: blocked || issuingCertId === ticket._id ? 'not-allowed' : 'pointer'
                   }}
-                  title="Generate & Issue Certificate"
+                  title={blocked || 'Generate & Issue Certificate'}
                 >
                   <Award size={12} />
                   {issuingCertId === ticket._id ? 'Issuing...' : 'Issue Cert'}

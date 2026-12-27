@@ -79,7 +79,7 @@ function HostRecruitment() {
     
     // Convert deadline to ISO Date
     if (payload.deadline) {
-      payload.deadline = new Date(payload.deadline).toISOString();
+      payload.deadline = new Date(`${payload.deadline}T23:59:59.999`).toISOString();
     }
 
     try {
@@ -138,7 +138,7 @@ function HostRecruitment() {
       <div className="host-recruitment__stats">
         <HostStatCard
           icon={Briefcase}
-          value={vacancies.length}
+          value={vacancies.filter(role => role.status === 'Open').length}
           label="Active Vacancies"
           colorClass="host-stat-card--info"
         />

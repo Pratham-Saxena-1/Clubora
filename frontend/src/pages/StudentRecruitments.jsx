@@ -51,6 +51,15 @@ function StudentRecruitments() {
     }
   };
 
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const expired = role => role?.deadline && Date.parse(role.deadline) <= Date.now();
+      setVacancies(current => current.filter(role => !expired(role)));
+      if (expired(selectedVacancy)) setSelectedVacancy(null);
+    }, 10000);
+    return () => clearInterval(timer);
+  }, [selectedVacancy]);
+
   const handleOpenApplication = (vacancy) => {
     setSelectedVacancy(vacancy);
     setAnswers({});

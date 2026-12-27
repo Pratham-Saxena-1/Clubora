@@ -1,11 +1,15 @@
 const Application = require('../models/Application');
 const Recruitment = require('../models/Recruitment');
+const { requireOpenRole } = require('../utils/recruitment');
+const { discardUploads } = require('../utils/uploads');
 
 exports.createApplication = async (req, res, next) => {
   try {
     const { recruitmentId, answers } = req.body;
+    await requireOpenRole(recruitmentId);
     const existing = await Application.exists({ recruitmentId, studentId: req.user.id });
     if (existing) {
+      discardUploads([req.file]);
       return res.status(409).json({
         error: { message: 'You have already applied for this recruitment role.', code: 'DUPLICATE_KEY' }
       });
@@ -24,6 +28,7 @@ exports.createApplication = async (req, res, next) => {
     });
     res.status(201).json(application);
   } catch (error) {
+    discardUploads([req.file]);
     next(error);
   }
 };

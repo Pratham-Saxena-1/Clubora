@@ -20,6 +20,11 @@ const certificateSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    // Preserve provenance if the organizer later deletes their account.
+    issuerName: String,
+    eventTitle: String,
+    eventDate: Date,
+    eventLocation: String,
     issueDate: {
       type: Date,
       default: Date.now,

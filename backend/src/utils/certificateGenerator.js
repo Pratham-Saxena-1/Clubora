@@ -1,4 +1,4 @@
-const { PDFDocument, rgb } = require('pdf-lib');
+const { PDFDocument, StandardFonts, rgb } = require('pdf-lib');
 const fontkit = require('fontkit');
 const fs = require('fs');
 const path = require('path');
@@ -89,6 +89,7 @@ const generateCertificatePDF = async ({
   studentName,
   eventName,
   completionDate,
+  issueDate = new Date(),
   clubName,
   clubLogoPath,
   certificateId
@@ -250,7 +251,8 @@ const generateCertificatePDF = async ({
   });
 
   page.drawLine({ start: { x: 90, y: 110 }, end: { x: 270, y: 110 }, thickness: 1, color: slate });
-  drawCenteredMixedText(page, formattedDate, {
+  const issued = new Date(issueDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  drawCenteredMixedText(page, issued, {
     centerX: 180,
     y: 118,
     size: 11,
@@ -286,13 +288,12 @@ const generateCertificatePDF = async ({
     color: slate,
   });
 
-  drawCenteredMixedText(page, `Credential ID: ${certificateId}`, {
-    centerX,
-    y: 50,
-    size: 9,
-    primaryFont: fontRegular,
-    devFont: devRegular,
-    color: slate,
+  // Credential IDs must print literally. Standard Helvetica does not ligate "ff".
+  const idFont = await pdfDoc.embedFont(StandardFonts.Helvetica);
+  const identifier = `Credential ID: ${certificateId}`;
+  page.drawText(identifier, {
+    x: centerX - idFont.widthOfTextAtSize(identifier, 9) / 2,
+    y: 50, size: 9, font: idFont, color: slate,
   });
 
   drawCenteredMixedText(page, 'Verify authenticity online with Clubora Credential Engine', {

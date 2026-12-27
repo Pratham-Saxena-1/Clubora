@@ -1,10 +1,10 @@
 const Recruitment = require('../models/Recruitment');
-const Club = require('../models/Club');
+const { isOpen } = require('../utils/recruitment');
 
 exports.getRecruitments = async (req, res, next) => {
   try {
     const recruitments = await Recruitment.find({ status: 'Open' }).populate('clubId', 'name logo').populate('formId');
-    res.json(recruitments);
+    res.json(recruitments.filter(role => isOpen(role)));
   } catch (error) {
     next(error);
   }
@@ -13,7 +13,9 @@ exports.getRecruitments = async (req, res, next) => {
 exports.getClubRecruitments = async (req, res, next) => {
   try {
     const recruitments = await Recruitment.find({ clubId: req.params.clubId }).populate('clubId', 'name logo').populate('formId');
-    res.json(recruitments);
+    // Keep closed roles in the host's history, without changing the stored status.
+    res.json(recruitments.map(role => role.status === 'Open' && !isOpen(role)
+      ? { ...role.toObject(), status: 'Expired' } : role));
   } catch (error) {
     next(error);
   }

@@ -5,7 +5,7 @@ const generateQRToken = (registrationId, eventId, studentId) => {
   const secret = process.env.JWT_SECRET || process.env.JWT_ACCESS_SECRET || 'clubora_jwt_secret';
   return crypto
     .createHmac('sha256', secret)
-    .update(`${registrationId}${eventId}${studentId}`)
+    .update(`${registrationId}:${eventId}:${studentId}:${crypto.randomUUID()}`)
     .digest('hex');
 };
 
@@ -24,6 +24,7 @@ const confirmAndAttachQR = async (registration, eventTitle) => {
 
   registration.qrToken = qrToken;
   registration.qrTicket = qrDataUrl;
+  registration.companionQr = undefined;
   await registration.save();
 
   if (registration.studentId) {

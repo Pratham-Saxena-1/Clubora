@@ -102,7 +102,7 @@ function HostDashboard() {
       setIsModalOpen(false);
       fetchClubAndEvents();
     } catch (err) {
-      addToast('Failed to save event', 'error');
+      addToast(err.response?.data?.error?.message || 'Failed to save event', 'error');
     }
   };
 
@@ -237,6 +237,11 @@ function HostDashboard() {
               defaultValue={editingEvent?.location || ''}
               required 
             />
+          </div>
+          <div className="host-modal__field">
+            <label htmlFor="event-capacity" className="host-modal__label">Capacity (optional)</label>
+            <input id="event-capacity" name="capacity" type="number" min="1" step="1"
+              className="host-modal__input" placeholder="Unlimited" defaultValue={editingEvent?.capacity || ''} />
           </div>
           <div className="host-modal__field">
             <label className="host-modal__label">Description</label>

@@ -1,22 +1,26 @@
-const fs = require('fs');
-const path = require('path');
+const { removeUpload } = require('../utils/uploads');
 const Club = require('../models/Club');
 const Membership = require('../models/Membership');
 const Event = require('../models/Event');
+const User = require('../models/User');
 
-function deleteLocalLogoIfExists(logoUrl) {
-  if (!logoUrl || typeof logoUrl !== 'string' || !logoUrl.startsWith('/uploads/logos/')) return;
-  try {
-    const absPath = path.join(__dirname, '..', '..', logoUrl.replace(/^\//, ''));
-    if (fs.existsSync(absPath)) fs.unlinkSync(absPath);
-  } catch (err) {
-    console.warn('Could not delete previous club logo:', err.message);
-  }
+// Older account deletions may have left membership links without a user.
+async function countCurrentMembers(clubId) {
+  const [result] = await Membership.aggregate([
+    { $match: { clubId } },
+    { $lookup: {
+      from: User.collection.name, localField: 'userId', foreignField: '_id',
+      pipeline: [{ $project: { _id: 1 } }], as: 'member'
+    } },
+    { $match: { 'member.0': { $exists: true } } },
+    { $count: 'count' }
+  ]);
+  return result?.count || 0;
 }
 
 async function enrichClub(club) {
   const [membershipCount, activeEvents] = await Promise.all([
-    Membership.countDocuments({ clubId: club._id }),
+    countCurrentMembers(club._id),
     Event.countDocuments({ clubId: club._id, dateTime: { $gte: new Date() } }),
   ]);
   const teamCount = club.teamMembers ? club.teamMembers.length : 0;
@@ -131,8 +135,10 @@ exports.removeTeamMember = async (req, res, next) => {
     if (!club) return res.status(404).json({ error: { message: 'Club not found' } });
     if (club.hostId.toString() !== req.user.id) return res.status(403).json({ error: { message: 'Forbidden' } });
 
-    club.teamMembers = club.teamMembers.filter(member => member._id.toString() !== req.params.memberId);
+    const previous = club.teamMembers.id(req.params.memberId)?.photoUrl;
+    club.teamMembers.pull(req.params.memberId);
     await club.save();
+    removeUpload(previous);
     res.status(200).json(club);
   } catch (error) {
     next(error);
@@ -148,11 +154,12 @@ exports.uploadLogo = async (req, res, next) => {
     if (!existing) {
       return res.status(404).json({ error: { message: 'Club not found', code: 'NOT_FOUND' } });
     }
-    deleteLocalLogoIfExists(existing.logo);
+    const previous = existing.logo;
 
     const filePath = `/uploads/logos/${req.file.filename}`;
     existing.logo = filePath;
     await existing.save();
+    removeUpload(previous);
 
     const populated = await Club.findById(existing._id).populate('hostId', 'name profilePic email contactNumber settings');
     res.json(await enrichClub(populated));
@@ -164,7 +171,7 @@ exports.uploadLogo = async (req, res, next) => {
 exports.getMembers = async (req, res, next) => {
   try {
     const members = await Membership.find({ clubId: req.params.id }).populate('userId', 'name email profilePic');
-    res.json(members);
+    res.json(members.filter(member => member.userId));
   } catch (error) {
     next(error);
   }
@@ -239,8 +246,11 @@ exports.removeGallery = async (req, res, next) => {
     if (!club) return res.status(404).json({ error: { message: 'Club not found' } });
     if (club.hostId.toString() !== req.user.id) return res.status(403).json({ error: { message: 'Forbidden' } });
 
+    const gallery = club.galleries.id(req.params.galleryId);
+    const files = gallery ? [gallery.thumbnailUrl, ...gallery.images] : [];
     club.galleries.pull(req.params.galleryId);
     await club.save();
+    files.forEach(removeUpload);
     
     res.json({ message: 'Gallery removed successfully', club });
   } catch (error) {
@@ -277,9 +287,10 @@ exports.removeGalleryImage = async (req, res, next) => {
     if (!gallery) return res.status(404).json({ error: { message: 'Gallery not found' } });
 
     const { imageUrl } = req.body;
+    const removed = gallery.images.includes(imageUrl);
     gallery.images = gallery.images.filter(img => img !== imageUrl);
-    
     await club.save();
+    if (removed && gallery.thumbnailUrl !== imageUrl) removeUpload(imageUrl);
     res.status(200).json(club);
   } catch (error) {
     next(error);

@@ -1,21 +1,10 @@
-const fs = require('fs');
+const { requireOpenRole } = require('../utils/recruitment');
+const { discardUploads: unlinkFiles } = require('../utils/uploads');
 const Form = require('../models/Form');
 const FormResponse = require('../models/FormResponse');
 const Club = require('../models/Club');
 const Application = require('../models/Application');
-const EventRegistration = require('../models/EventRegistration');
-
-function unlinkFiles(files = []) {
-  for (const file of files) {
-    if (file?.path && fs.existsSync(file.path)) {
-      try {
-        fs.unlinkSync(file.path);
-      } catch {
-        // Best-effort cleanup of rejected upload
-      }
-    }
-  }
-}
+const { register } = require('../utils/registration');
 
 function validateRequiredAnswers(form, answers) {
   const answerMap = new Map((answers || []).map(a => [a.fieldId, a.value]));
@@ -173,6 +162,7 @@ exports.submitFormResponse = async (req, res, next) => {
     // Pre-check duplicates and event existence BEFORE creating FormResponse so retries leave no orphans
     let targetEvent = null;
     if (contextType === 'Recruitment') {
+      await requireOpenRole(contextId);
       const duplicateApp = await Application.exists({ recruitmentId: contextId, studentId: req.user.id });
       if (duplicateApp) {
         unlinkFiles(uploadedFiles);
@@ -186,13 +176,6 @@ exports.submitFormResponse = async (req, res, next) => {
       if (!targetEvent) {
         unlinkFiles(uploadedFiles);
         return res.status(404).json({ error: { message: 'Event not found', code: 'NOT_FOUND' } });
-      }
-      const duplicateReg = await EventRegistration.exists({ eventId: contextId, studentId: req.user.id });
-      if (duplicateReg) {
-        unlinkFiles(uploadedFiles);
-        return res.status(409).json({
-          error: { message: 'You are already registered for this event.', code: 'DUPLICATE_KEY' }
-        });
       }
     }
 
@@ -212,7 +195,6 @@ exports.submitFormResponse = async (req, res, next) => {
         return res.status(201).json({ formResponse, application });
       } catch (err) {
         await FormResponse.findByIdAndDelete(formResponse._id);
-        unlinkFiles(uploadedFiles);
         throw err;
       }
     }
@@ -223,25 +205,11 @@ exports.submitFormResponse = async (req, res, next) => {
           ? legacyNamedFiles[0]
           : null);
 
-      const payload = {
-        eventId: contextId,
-        studentId: req.user.id,
-        formResponseId: formResponse._id,
-      };
-      if (resolvedPaymentFile) {
-        payload.paymentScreenshot = `/uploads/${resolvedPaymentFile.filename}`;
-      }
-
       try {
-        const registration = await EventRegistration.create(payload);
-        if (targetEvent && !targetEvent.isPaid) {
-          const { confirmAndAttachQR } = require('../utils/qrHelper');
-          await confirmAndAttachQR(registration, targetEvent.title);
-        }
+        const registration = await register(targetEvent, req.user.id, resolvedPaymentFile, formResponse._id);
         return res.status(201).json({ formResponse, registration });
       } catch (err) {
         await FormResponse.findByIdAndDelete(formResponse._id);
-        unlinkFiles(uploadedFiles);
         throw err;
       }
     }

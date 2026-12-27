@@ -12,6 +12,7 @@ const eventRegistrationSchema = new mongoose.Schema(
       ref: 'User',
       required: true,
     },
+    seat: { type: Number, min: 1 },
     formResponseId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'FormResponse',
@@ -26,6 +27,8 @@ const eventRegistrationSchema = new mongoose.Schema(
     qrTicket: {
       type: String, // uploaded manually or auto-generated base64 data URL
     },
+    // Companion code for a printable ticket with no machine-readable QR.
+    companionQr: String,
     qrToken: {
       type: String,
     },
@@ -44,5 +47,12 @@ const eventRegistrationSchema = new mongoose.Schema(
 );
 
 eventRegistrationSchema.index({ eventId: 1, studentId: 1 }, { unique: true });
+
+eventRegistrationSchema.index({ eventId: 1, seat: 1 }, {
+  unique: true, partialFilterExpression: { seat: { $type: 'number' } }
+});
+eventRegistrationSchema.index({ eventId: 1, qrToken: 1 }, {
+  unique: true, partialFilterExpression: { qrToken: { $type: 'string' } }
+});
 
 module.exports = mongoose.model('EventRegistration', eventRegistrationSchema);

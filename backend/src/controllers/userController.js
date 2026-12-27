@@ -1,4 +1,6 @@
 const User = require('../models/User');
+const { removeUpload } = require('../utils/uploads');
+const { removeAccountData } = require('../utils/accountCleanup');
 
 exports.getProfile = async (req, res, next) => {
   try {
@@ -44,12 +46,14 @@ exports.uploadProfilePic = async (req, res, next) => {
       return res.status(400).json({ error: { message: 'Please upload an image', code: 'BAD_REQUEST' } });
     }
 
+    const previous = await User.findById(req.params.id).select('profilePic');
     const filePath = `/uploads/profile-pics/${req.file.filename}`;
     const user = await User.findByIdAndUpdate(
       req.params.id,
       { profilePic: filePath },
       { new: true }
     ).select('-password -tokenVersion');
+    if (user) removeUpload(previous?.profilePic);
 
     res.json(user);
   } catch (error) {
@@ -69,44 +73,7 @@ exports.deleteAccount = async (req, res, next) => {
       return res.status(404).json({ error: { message: 'User not found', code: 'NOT_FOUND' } });
     }
 
-    if (user.role === 'Host') {
-      const Club = require('../models/Club');
-      const Event = require('../models/Event');
-      const Recruitment = require('../models/Recruitment');
-      const EventRegistration = require('../models/EventRegistration');
-      const Application = require('../models/Application');
-      const Membership = require('../models/Membership');
-      
-      const clubs = await Club.find({ hostId: userId });
-      for (const club of clubs) {
-        const events = await Event.find({ clubId: club._id });
-        for (const event of events) {
-          await EventRegistration.deleteMany({ eventId: event._id });
-          await event.deleteOne();
-        }
-        
-        const recruitments = await Recruitment.find({ clubId: club._id });
-        for (const rec of recruitments) {
-          await Application.deleteMany({ recruitmentId: rec._id });
-          await rec.deleteOne();
-        }
-        
-        await Membership.deleteMany({ clubId: club._id });
-        await club.deleteOne();
-      }
-    } else if (user.role === 'Student') {
-      const EventRegistration = require('../models/EventRegistration');
-      const Application = require('../models/Application');
-      const Membership = require('../models/Membership');
-      const Certificate = require('../models/Certificate');
-      
-      await EventRegistration.deleteMany({ studentId: userId });
-      await Application.deleteMany({ studentId: userId });
-      await Membership.deleteMany({ studentId: userId });
-      await Certificate.deleteMany({ studentId: userId });
-    }
-
-    await user.deleteOne();
+    await removeAccountData(user);
     res.json({ message: 'Account deleted successfully' });
   } catch (error) {
     next(error);

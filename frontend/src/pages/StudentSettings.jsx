@@ -100,7 +100,9 @@ function StudentSettings() {
   const handleChangePassword = async (e) => {
     e.preventDefault();
     try {
-      await api.put(`/users/${user.id}/password`, { email: pwEmail, newPassword });
+      await api.put(`/users/${user.id}/password`, {
+        email: pwEmail.trim(), currentPassword: e.currentTarget.elements.currentPassword.value, newPassword
+      });
       addToast('Password changed successfully', 'success');
       setManageModalOpen(false);
       setPwEmail('');
@@ -244,6 +246,11 @@ function StudentSettings() {
             <div className="host-modal__field">
               <label className="host-modal__label">Username (Email)</label>
               <input type="email" className="host-modal__input" value={pwEmail} onChange={e => setPwEmail(e.target.value)} required autoComplete="off" />
+            </div>
+            <div className="host-modal__field">
+              <label htmlFor="current-password" className="host-modal__label">Current Password</label>
+              <input id="current-password" name="currentPassword" className="host-modal__input"
+                type="password" autoComplete="current-password" required />
             </div>
             <div className="host-modal__field">
               <label className="host-modal__label">New Password</label>

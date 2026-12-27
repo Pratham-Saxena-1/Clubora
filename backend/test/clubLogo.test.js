@@ -25,7 +25,7 @@ function mockRes() {
 
 test('uploadLogo rejects missing file with 400 and updates logo while keeping hostId populated and deleting old local file', async () => {
   const origClubFindById = Club.findById;
-  const origMembershipCount = Membership.countDocuments;
+  const origMembershipCount = Membership.aggregate;
   const origEventCount = Event.countDocuments;
 
   const logosDir = path.join(__dirname, '..', 'uploads', 'logos');
@@ -69,7 +69,11 @@ test('uploadLogo rejects missing file with 400 and updates logo while keeping ho
       return Promise.resolve(id === 'club1' ? doc : null).then(onF, onR);
     },
   });
-  Membership.countDocuments = async () => 2;
+  Membership.aggregate = async pipeline => {
+    assert.deepEqual(pipeline[0], { $match: { clubId: 'club1' } });
+    assert.ok(pipeline.some(stage => stage.$match?.['member.0']?.$exists));
+    return [{ count: 2 }];
+  };
   Event.countDocuments = async () => 1;
 
   try {
@@ -90,7 +94,7 @@ test('uploadLogo rejects missing file with 400 and updates logo while keeping ho
     assert.equal(fs.existsSync(oldAbsPath), false, 'Old local club logo should be deleted on replace');
   } finally {
     Club.findById = origClubFindById;
-    Membership.countDocuments = origMembershipCount;
+    Membership.aggregate = origMembershipCount;
     Event.countDocuments = origEventCount;
     if (fs.existsSync(oldAbsPath)) fs.unlinkSync(oldAbsPath);
   }
@@ -99,7 +103,7 @@ test('uploadLogo rejects missing file with 400 and updates logo while keeping ho
 test('createClub returns populated hostId and enriched counts immediately', async () => {
   const origClubCreate = Club.create;
   const origClubFindById = Club.findById;
-  const origMembershipCount = Membership.countDocuments;
+  const origMembershipCount = Membership.aggregate;
   const origEventCount = Event.countDocuments;
 
   const createdDoc = {
@@ -121,7 +125,7 @@ test('createClub returns populated hostId and enriched counts immediately', asyn
   Club.findById = () => ({
     populate: async () => createdDoc,
   });
-  Membership.countDocuments = async () => 0;
+  Membership.aggregate = async () => [];
   Event.countDocuments = async () => 0;
 
   try {
@@ -137,7 +141,7 @@ test('createClub returns populated hostId and enriched counts immediately', asyn
   } finally {
     Club.create = origClubCreate;
     Club.findById = origClubFindById;
-    Membership.countDocuments = origMembershipCount;
+    Membership.aggregate = origMembershipCount;
     Event.countDocuments = origEventCount;
   }
 });

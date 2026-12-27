@@ -8,6 +8,7 @@ import HostDataTable from '../components/HostDataTable';
 import HostPagination from '../components/HostPagination';
 import { useToast } from '../context/ToastContext';
 import api from '../api/axios';
+import { appendFormAnswers } from '../utils/exportAnswers';
 import { assetUrl } from '../data/studentDashboard';
 import { formatInterviewDate } from '../utils/formatters';
 
@@ -94,13 +95,7 @@ function HostApplicants() {
         'Status': a.status
       };
       
-      if (a.formResponseId?.answers && a.formResponseId.answers.length > 0) {
-        a.formResponseId.answers.forEach(ans => {
-          const fieldDef = a.formResponseId.formId?.fields?.find(f => f.id === ans.fieldId);
-          const label = fieldDef ? fieldDef.label : ans.fieldId;
-          baseData[label] = Array.isArray(ans.value) ? ans.value.join(', ') : (typeof ans.value === 'object' ? JSON.stringify(ans.value) : String(ans.value));
-        });
-      }
+      appendFormAnswers(baseData, a.formResponseId);
       
       return baseData;
     });

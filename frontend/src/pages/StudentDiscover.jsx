@@ -76,6 +76,17 @@ function StudentDiscover() {
     }
   };
 
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 10000);
+    return () => clearInterval(timer);
+  }, []);
+  const closedReason = event => {
+    if (event && Date.parse(event.dateTime) <= now) return 'Registration closed';
+    return event?.isFull ? 'Event full' : '';
+  };
+  const closed = closedReason(selectedEvent);
+
   const filteredEvents = events.filter(event => {
     const matchesSearch = event.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       (event.description || '').toLowerCase().includes(searchTerm.toLowerCase());
@@ -131,6 +142,11 @@ function StudentDiscover() {
         setIsRegistering(false);
         setSelectedEvent(null);
       } catch (err) {
+        if (['EVENT_FULL', 'EVENT_CLOSED'].includes(err.response?.data?.error?.code)) {
+          setIsRegistering(false);
+          setSelectedEvent(null);
+          fetchEvents();
+        }
         addToast(err.response?.data?.error?.message || 'Failed to register', 'error');
       } finally {
         setSubmitting(false);
@@ -176,7 +192,7 @@ function StudentDiscover() {
                   </span>
                   <CollectionAction done={registeredEvents[event._id]} completedLabel="Registered"
                     onClick={() => setSelectedEvent(event)}>
-                    Explore &amp; Register
+                    {closedReason(event) ? 'View details' : 'Explore & Register'}
                   </CollectionAction>
                 </footer>
               </div>
@@ -238,7 +254,7 @@ function StudentDiscover() {
 
                     <div style={{ display: 'flex', gap: '12px' }}>
                       <button className="host-modal__btn host-modal__btn--secondary" style={{ flex: 1 }} onClick={() => setSelectedEvent(null)}>Close</button>
-                      <button className="host-modal__btn host-modal__btn--primary" style={{ flex: 1 }} onClick={() => handleOpenRegistration(selectedEvent)}>Proceed to Register</button>
+                      <button className="host-modal__btn host-modal__btn--primary" style={{ flex: 1 }} disabled={!!closed} onClick={() => handleOpenRegistration(selectedEvent)}>{closed || 'Proceed to Register'}</button>
                     </div>
                   </>
                 ) : (
@@ -276,10 +292,10 @@ function StudentDiscover() {
 
                     <div style={{ display: 'flex', gap: '12px' }}>
                       <button type="button" className="host-modal__btn host-modal__btn--secondary" style={{ flex: 1 }} onClick={() => setIsRegistering(false)}>Back</button>
-                      <button type="submit" className="host-modal__btn host-modal__btn--primary" style={{ flex: 1 }} disabled={submitting}>
+                      <button type="submit" className="host-modal__btn host-modal__btn--primary" style={{ flex: 1 }} disabled={submitting || !!closed}>
                         {submitting ? (
                           <LatticeLoader status="working" label="Registering" pattern="orbit" grid={3} shape="round" cellSize={4} gap={2} fontSize={13} step={90} idleOpacity={0.15} showTimer={false} color="currentColor" />
-                        ) : 'Confirm Registration'}
+                        ) : closed || 'Confirm Registration'}
                       </button>
                     </div>
                   </form>
