@@ -43,4 +43,12 @@ const ticketSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+ticketSchema.index(
+  { userId: 1, eventId: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { type: 'Feedback', eventId: { $type: 'objectId' } },
+  }
+);
+
 module.exports = mongoose.model('Ticket', ticketSchema);

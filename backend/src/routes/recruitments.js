@@ -11,6 +11,7 @@ const router = express.Router();
 const recruitmentSchema = z.object({
   clubId: z.string(),
   title: z.string().min(1),
+  type: z.string().trim().optional(),
   description: z.string().optional(),
   status: z.enum(['Open', 'Closed']).optional(),
   deadline: z.string().datetime().optional().or(z.date().optional()),

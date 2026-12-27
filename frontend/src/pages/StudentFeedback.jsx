@@ -21,13 +21,14 @@ function StudentFeedback() {
         api.get('/events/registrations/student/me'),
         api.get('/support/me')
       ]);
-      // Assume all registered events are open for feedback for simplicity
-      setEvents(regs.map(reg => reg.eventId).filter(Boolean));
+      // Only attended / checked-in events are eligible for feedback
+      setEvents(regs.filter(reg => reg.eventId && reg.attended).map(reg => reg.eventId));
 
       const submittedFeedbacks = {};
       tickets.forEach(ticket => {
         if (ticket.type === 'Feedback' && ticket.eventId) {
-          submittedFeedbacks[ticket.eventId] = { submitted: true, text: ticket.description };
+          const eid = ticket.eventId?._id || ticket.eventId;
+          submittedFeedbacks[eid] = { submitted: true, text: ticket.description };
         }
       });
       setFeedbacks(submittedFeedbacks);
@@ -76,7 +77,7 @@ function StudentFeedback() {
       }));
       addToast('Feedback submitted successfully!', 'success');
     } catch (err) {
-      addToast('Failed to submit feedback', 'error');
+      addToast(err.response?.data?.error?.message || 'Failed to submit feedback', 'error');
     }
   };
 
@@ -87,44 +88,44 @@ function StudentFeedback() {
         subtitle="Rate and review the events you have attended to help organizers improve."
       />
       <Collection loading={loading} label="Loading feedback"
-        empty={events.length ? 'All feedback submitted — thank you!' : "You haven't registered for any events yet."}
+        empty={events.length ? 'All feedback submitted — thank you!' : 'Only events you have checked in to and attended are eligible for feedback.'}
         className="feedback-grid">
-          {
-            events.filter(event => !feedbacks[event._id]?.submitted).map(event => {
-              const currentRating = feedbacks[event._id]?.rating || 0;
-              return (
-                <article key={event._id} className="collection-card">
-                  <div className="collection-content">
-                    <div className="feedback-heading">
-                      <DateStamp value={event.dateTime} />
-                      <div>
-                        <h2>{event.title}</h2>
-                        {event.location && <div className="collection-meta"><span><MapPin size={14} />{event.location}</span></div>}
-                      </div>
+        {
+          events.filter(event => !feedbacks[event._id]?.submitted).map(event => {
+            const currentRating = feedbacks[event._id]?.rating || 0;
+            return (
+              <article key={event._id} className="collection-card">
+                <div className="collection-content">
+                  <div className="feedback-heading">
+                    <DateStamp value={event.dateTime} />
+                    <div>
+                      <h2>{event.title}</h2>
+                      {event.location && <div className="collection-meta"><span><MapPin size={14} />{event.location}</span></div>}
                     </div>
-                          <div className="feedback-rating" role="group" aria-label={`Rating for ${event.title}`}>
-                            <span className="collection-label">Rating</span>
-                            <div>
-                              {[1, 2, 3, 4, 5].map(star => (
-                                <button key={star} type="button" aria-label={`${star} out of 5`}
-                                  aria-pressed={currentRating === star} onClick={() => handleRating(event._id, star)}>
-                                  <Star size={23} strokeWidth={1.45} fill={star <= currentRating ? 'currentColor' : 'none'} />
-                                </button>
-                              ))}
-                            </div>
-                          </div>
-                          <textarea className="collection-input" aria-label={`Feedback for ${event.title}`}
-                            placeholder="Write your detailed feedback here..." rows={4}
-                            value={feedbacks[event._id]?.text || ''}
-                            onChange={e => handleTextChange(event._id, e.target.value)} />
-                          <button type="button" className="collection-button" onClick={() => handleSubmit(event)}>
-                            Submit Feedback <Send size={15} />
-                          </button>
-                      </div>
-                </article>
-              );
-            })
-          }
+                  </div>
+                  <div className="feedback-rating" role="group" aria-label={`Rating for ${event.title}`}>
+                    <span className="collection-label">Rating</span>
+                    <div>
+                      {[1, 2, 3, 4, 5].map(star => (
+                        <button key={star} type="button" aria-label={`${star} out of 5`}
+                          aria-pressed={currentRating === star} onClick={() => handleRating(event._id, star)}>
+                          <Star size={23} strokeWidth={1.45} fill={star <= currentRating ? 'currentColor' : 'none'} />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <textarea className="collection-input" aria-label={`Feedback for ${event.title}`}
+                    placeholder="Write your detailed feedback here..." rows={4}
+                    value={feedbacks[event._id]?.text || ''}
+                    onChange={e => handleTextChange(event._id, e.target.value)} />
+                  <button type="button" className="collection-button" onClick={() => handleSubmit(event)}>
+                    Submit Feedback <Send size={15} />
+                  </button>
+                </div>
+              </article>
+            );
+          })
+        }
       </Collection>
     </div>
   );

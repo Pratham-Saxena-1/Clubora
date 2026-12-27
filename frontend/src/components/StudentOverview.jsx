@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowUpRight, Award, CalendarDays, CheckCircle2, CircleAlert, Clock, Download,
-  MapPin, QrCode, Send, Trash2, UserCheck, X, XCircle
+  ExternalLink, MapPin, QrCode, Send, Trash2, UserCheck, X, XCircle
 } from 'lucide-react';
 import { assetUrl, earnedCertificates, scheduleFor } from '../data/studentDashboard';
+import { formatInterviewDate, isExternalHttpUrl, isPdfAsset } from '../utils/formatters';
 import InteractiveGreetingEmblem from './InteractiveGreetingEmblem';
 import CampusScene from './CampusScene';
 import './StudentOverview.css';
@@ -77,6 +78,7 @@ function Ticket({ registration, onClose }) {
   const [failed, setFailed] = useState(false);
   const { eventId: event, qrTicket } = registration;
   const src = assetUrl(qrTicket);
+  const isPdf = isPdfAsset(src);
   const date = new Date(event.dateTime);
 
   useEffect(() => {
@@ -94,7 +96,9 @@ function Ticket({ registration, onClose }) {
         <h2 id="ticket-title">{event.title}</h2>
         <p>{longDate.format(date)} · {time.format(date)}</p>
         {event.location && <p>{event.location}</p>}
-        {failed ? <p role="alert">Ticket preview unavailable.</p> : (
+        {isPdf ? (
+          <iframe src={src} title={`Ticket PDF for ${event.title}`} className="overview-ticket__pdf" />
+        ) : failed ? <p role="alert">Ticket preview unavailable.</p> : (
           <img src={src} alt={`QR ticket for ${event.title}`} onError={() => setFailed(true)} />
         )}
         <a href={src} className="overview-link" download={src.startsWith('data:') ? 'ticket' : undefined}
@@ -182,7 +186,7 @@ function Applications({ applications }) {
         ) : (
           <>
             <ExpandableList items={applications} label="applications" render={item => {
-              const { status, recruitmentId: role } = item;
+              const { status, recruitmentId: role, interview } = item;
               const accepted = ['Hired', 'Accepted'].includes(status);
               const declined = ['Not Hired', 'Not Shortlisted', 'Rejected'].includes(status);
               const Icon = accepted ? CheckCircle2 : declined ? XCircle : Clock;
@@ -191,6 +195,23 @@ function Applications({ applications }) {
                   <div>
                     <h3>{role?.title || 'Role unavailable'}</h3>
                     {role?.clubId?.name && <p>{role.clubId.name}</p>}
+                    {interview?.date && (
+                      <div className="overview-application__interview">
+                        <span>
+                          <CalendarDays size={13} />
+                          {formatInterviewDate(interview.date)}
+                          {interview.time ? ` · ${interview.time}` : ''}
+                        </span>
+                        {interview.link && (
+                          <span>
+                            <MapPin size={13} />
+                            {isExternalHttpUrl(interview.link) ? (
+                              <a href={interview.link} target="_blank" rel="noopener noreferrer">Join / Room link</a>
+                            ) : interview.link}
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
                   <span className={accepted ? 'is-accepted' : ''}><Icon size={13} />{status}</span>
                 </li>
@@ -225,6 +246,12 @@ function Certificates({ items, partial, removing, onRemove }) {
               aria-label={`Open certificate for ${cert.title}`} title="View or download certificate">
               <Download size={17} />
             </a>
+          )}
+          {cert.id && !String(cert.id).startsWith('reg') && (
+            <Link to={`/verify/certificate/${cert.id}`}
+              aria-label={`Verify and share ${cert.title}`} title="Verify & share on LinkedIn">
+              <ExternalLink size={16} />
+            </Link>
           )}
           <button type="button" aria-label={`Remove ${cert.title}`} title="Remove certificate"
             disabled={Boolean(removing)} onClick={() => onRemove(cert)}>

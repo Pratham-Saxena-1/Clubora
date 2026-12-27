@@ -4,6 +4,13 @@ const Recruitment = require('../models/Recruitment');
 exports.createApplication = async (req, res, next) => {
   try {
     const { recruitmentId, answers } = req.body;
+    const existing = await Application.exists({ recruitmentId, studentId: req.user.id });
+    if (existing) {
+      return res.status(409).json({
+        error: { message: 'You have already applied for this recruitment role.', code: 'DUPLICATE_KEY' }
+      });
+    }
+
     let resume = undefined;
     if (req.file) {
       resume = `/uploads/resumes/${req.file.filename}`;
@@ -39,7 +46,7 @@ exports.getStudentApplications = async (req, res, next) => {
 exports.getRecruitmentApplicants = async (req, res, next) => {
   try {
     const applications = await Application.find({ recruitmentId: req.params.recruitmentId })
-      .populate('studentId', 'name email profilePic contactNumber')
+      .populate('studentId', 'name email profilePic contactNumber settings')
       .populate({ path: 'formResponseId', populate: { path: 'formId' } });
     res.json(applications);
   } catch (error) {
@@ -55,15 +62,53 @@ exports.updateApplicationStatus = async (req, res, next) => {
       { status },
       { new: true, runValidators: true }
     ).populate('recruitmentId', 'title');
-    
+    if (!application) {
+      return res.status(404).json({ error: { message: 'Application not found', code: 'NOT_FOUND' } });
+    }
+
     // Notify student
-    if (application && application.studentId) {
+    if (application.studentId) {
       const Notification = require('../models/Notification');
       await Notification.create({
         userId: application.studentId,
         text: `Your application for ${application.recruitmentId?.title || 'a role'} was updated to: ${status}`,
         type: 'system',
-        link: '/student/recruitments'
+        link: '/student/dashboard'
+      });
+    }
+
+    res.json(application);
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.scheduleInterview = async (req, res, next) => {
+  try {
+    const { date, time, link } = req.body;
+    const existing = await Application.findById(req.params.id);
+    if (!existing) {
+      return res.status(404).json({ error: { message: 'Application not found', code: 'NOT_FOUND' } });
+    }
+
+    const nextStatus = existing.status === 'Interviewed' ? 'Interviewed' : 'Interview Scheduled';
+    const application = await Application.findByIdAndUpdate(
+      req.params.id,
+      { interview: { date, time, link }, status: nextStatus },
+      { new: true, runValidators: true }
+    ).populate('recruitmentId', 'title');
+
+    if (application?.studentId) {
+      const Notification = require('../models/Notification');
+      const parsedDate = new Date(date);
+      const formattedDate = Number.isFinite(parsedDate.getTime())
+        ? parsedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+        : date;
+      await Notification.create({
+        userId: application.studentId,
+        text: `Interview scheduled for ${application.recruitmentId?.title || 'your application'} on ${formattedDate} at ${time} (${link}).`,
+        type: 'system',
+        link: '/student/dashboard'
       });
     }
 
@@ -81,7 +126,7 @@ exports.getClubApplications = async (req, res, next) => {
     const recruitments = await Recruitment.find({ clubId: club._id });
     const recruitmentIds = recruitments.map(r => r._id);
     const applications = await Application.find({ recruitmentId: { $in: recruitmentIds } })
-      .populate('studentId', 'name email profilePic contactNumber')
+      .populate('studentId', 'name email profilePic contactNumber settings')
       .populate('recruitmentId', 'title type')
       .populate({ path: 'formResponseId', populate: { path: 'formId' } });
     res.json(applications);

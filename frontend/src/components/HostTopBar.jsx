@@ -1,9 +1,12 @@
-import { useState, useRef, useEffect } from 'react';
-import { Search, Bell, Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useState, useRef, useEffect, useMemo } from 'react';
+import { Bell, Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
 import { MenuIcon } from './PortalIcons';
+import HeaderSearch from './HeaderSearch';
 import { useSidebar } from '../context/SidebarContext';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { assetUrl } from '../data/studentDashboard';
+import { formatYmdLabel, toLocalYmd } from '../utils/formatters';
 import api from '../api/axios';
 
 function HostTopBar() {
@@ -17,44 +20,105 @@ function HostTopBar() {
 
   const [notifications, setNotifications] = useState([]);
   const [upcomingEvents, setUpcomingEvents] = useState([]);
+  const [searchItems, setSearchItems] = useState([]);
 
   useEffect(() => {
     let notifInterval;
+    let active = true;
     if (user?.id) {
       const fetchNotifs = () => {
         api.get('/notifications/me').then(res => setNotifications(res.data)).catch(console.error);
       };
 
-      // Fetch immediately
       fetchNotifs();
-
-      // Poll every 10 seconds
       notifInterval = setInterval(fetchNotifs, 10000);
 
-      api.get('/events').then(res => {
-        const events = res.data.map(event => {
-          let dateStr = null;
-          let timeStr = null;
-          if (event.dateTime) {
-            const dt = new Date(event.dateTime);
-            dateStr = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
-            timeStr = dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          api.get('/clubs/my-club').then(async clubRes => {
+            if (!active) return;
+            const club = clubRes.data;
+            if (!club?._id) {
+              setUpcomingEvents([]);
+              setSearchItems([]);
+              return;
+            }
+
+            const [eventsRes, recruitmentsRes] = await Promise.all([
+              api.get(`/events?clubId=${club._id}`).catch(() => ({ data: [] })),
+              api.get(`/recruitments/club/${club._id}`).catch(() => ({ data: [] })),
+            ]);
+            if (!active) return;
+
+            const clubEvents = Array.isArray(eventsRes.data) ? eventsRes.data : [];
+            const events = clubEvents.map(event => {
+              const dateStr = toLocalYmd(event.dateTime);
+              const timeStr = event.dateTime
+                ? new Date(event.dateTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                : null;
+              return {
+                id: event._id,
+                title: event.title,
+                date: dateStr,
+                time: timeStr,
+                venue: event.location
+              };
+            }).filter(e => e.date);
+            setUpcomingEvents(events);
+
+          const nextSearch = [];
+          if (club.hostId?.name) {
+            nextSearch.push({
+              id: `host-${club.hostId._id || 'lead'}`,
+              category: 'Member',
+              title: club.hostId.name,
+              subtitle: `President · ${club.name}`,
+              to: '/host/club-profile',
+            });
           }
-          return {
-            id: event._id,
-            title: event.title,
-            date: dateStr,
-            time: timeStr,
-            venue: event.location
-          };
-        }).filter(e => e.date);
-        setUpcomingEvents(events);
-      }).catch(console.error);
-    }
+          (club.teamMembers || []).forEach((m, idx) => {
+            if (!m?.name) return;
+            nextSearch.push({
+              id: m._id || `m-${idx}`,
+              category: 'Member',
+              title: m.name,
+              subtitle: [m.role, m.email].filter(Boolean).join(' · '),
+              to: '/host/club-profile',
+            });
+          });
+          clubEvents.forEach(ev => {
+            nextSearch.push({
+              id: ev._id,
+              category: 'Event',
+              title: ev.title,
+              subtitle: [ev.dateTime && new Date(ev.dateTime).toLocaleDateString(), ev.location].filter(Boolean).join(' · '),
+              to: '/host/dashboard',
+            });
+          });
+          (Array.isArray(recruitmentsRes.data) ? recruitmentsRes.data : []).forEach(rec => {
+            nextSearch.push({
+              id: rec._id,
+              category: 'Vacancy',
+              title: rec.title,
+              subtitle: [rec.type, rec.status].filter(Boolean).join(' · '),
+              to: '/host/recruitment',
+            });
+          });
+          setSearchItems(nextSearch);
+        }).catch(() => {
+          if (!active) return;
+          setUpcomingEvents([]);
+          setSearchItems([]);
+        });
+      }
     return () => {
-      if (notifInterval) clearInterval(notifInterval);
-    };
-  }, [user]);
+        active = false;
+        if (notifInterval) clearInterval(notifInterval);
+      };
+    }, [user]);
+
+  const calendarTitle = useMemo(() => {
+    const dt = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), 1);
+    return dt.toLocaleString('default', { month: 'long', year: 'numeric' });
+  }, [currentMonth]);
 
   const markAsRead = async (id) => {
     try {
@@ -97,15 +161,12 @@ function HostTopBar() {
       </button>
 
       <span className="campus-brand">Clubora<span className="campus-perch" /></span>
-      <div className="host-topbar__search">
-        <Search className="host-topbar__search-icon" size={18} strokeWidth={1.8} />
-        <input
-          type="text"
-          className="host-topbar__search-input"
-          placeholder="Search members, events, or vacancies..."
-          id="global-search"
-        />
-      </div>
+      <HeaderSearch
+        placeholder="Search members, events, or vacancies..."
+        items={searchItems}
+        onSelect={item => navigate(item.to)}
+        emptyText="No matching members, events, or vacancies."
+      />
 
       <div className="host-topbar__actions">
         <div style={{ position: 'relative' }} ref={calendarRef}>
@@ -133,7 +194,7 @@ function HostTopBar() {
                     <ChevronLeft size={16} />
                   </button>
                   <h3 className="host-calendar__month" style={{ fontSize: 'var(--font-sm)', margin: 0 }}>
-                    {currentMonth.toLocaleString('default', { month: 'long', year: 'numeric' })}
+                    {calendarTitle}
                   </h3>
                   <button
                     onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1))}
@@ -181,7 +242,7 @@ function HostTopBar() {
               {selectedDate && (
                 <div style={{ marginTop: '12px', borderTop: '1px solid var(--border)', paddingTop: '12px' }}>
                   <h4 style={{ fontSize: 'var(--font-xs)', color: 'var(--text-secondary)', marginBottom: '8px', textTransform: 'uppercase' }}>
-                    {`Events on ${new Date(selectedDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`}
+                    {`Events on ${formatYmdLabel(selectedDate)}`}
                   </h4>
                   <div style={{ maxHeight: '120px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     {(() => {
@@ -250,7 +311,7 @@ function HostTopBar() {
         >
           <div className="host-topbar__avatar" style={{ padding: 0, overflow: 'hidden' }}>
             {user?.profilePic ? (
-              <img src={`http://localhost:5000${user.profilePic}`} alt="Profile" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <img src={assetUrl(user.profilePic)} alt="Profile" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             ) : (
               user?.name ? user.name.substring(0, 2).toUpperCase() : 'HO'
             )}

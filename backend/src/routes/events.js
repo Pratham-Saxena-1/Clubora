@@ -19,7 +19,7 @@ const eventSchema = z.object({
   capacity: z.coerce.number().optional(),
   isPaid: z.union([z.boolean(), z.string().transform(v => v === 'true')]).optional(),
   fee: z.coerce.number().optional(),
-  formId: z.string().optional(),
+  formId: z.string().nullable().optional(),
 });
 
 const updateEventSchema = eventSchema.omit({ clubId: true }).partial();

@@ -216,6 +216,27 @@
 .overview-event .overview-pass:hover { border-color: var(--ink); }
 .overview-application > span { background: var(--paper); font-size: 0.735rem; padding: 5px 10px; }
 .overview-application > .is-accepted { background: var(--ink); color: white; }
+.overview-application__interview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  font-size: 0.775rem;
+  color: var(--ink);
+}
+.overview-application__interview span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.overview-application__interview a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .overview-panel .overview-certificate { gap: 6px; }
 .overview-certificate :is(a, button), .overview-ticket button {
   border: 1px solid var(--line);
@@ -259,6 +280,7 @@
 .overview-ticket button { position: absolute; right: 18px; top: 18px; }
 .overview-ticket h2 { margin: 20px 0 12px; }
 .overview-ticket img { width: min(260px, 100%); margin: 20px auto; }
+.overview-ticket__pdf { width: 100%; height: min(55dvh, 420px); margin: 18px auto 0; border: 1px solid var(--line); border-radius: 12px; background: white; }
 .overview-ticket .overview-link { margin: 20px auto 0; }
 
 @container (max-width: 870px) {

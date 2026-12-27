@@ -5,6 +5,7 @@ import LatticeLoader from '../components/LatticeLoader';
 import HostModal from '../components/HostModal';
 import { useToast } from '../context/ToastContext';
 import { assetUrl } from '../data/studentDashboard';
+import { MAX_GALLERY_FILES, MAX_UPLOAD_BYTES } from '../utils/formSubmission';
 import api from '../api/axios';
 
 function HostClubProfile() {
@@ -117,6 +118,12 @@ function HostClubProfile() {
 
   const handleEventThumbnailChange = (e) => {
     const file = e.target.files[0];
+    if (file && file.size > MAX_UPLOAD_BYTES) {
+      addToast('Cover thumbnail exceeds the 5 MB limit.', 'error');
+      e.target.value = '';
+      setEventThumbnailPreview(null);
+      return;
+    }
     if (file && file.type.startsWith('image/')) {
       setEventThumbnailPreview(URL.createObjectURL(file));
     } else {
@@ -126,9 +133,20 @@ function HostClubProfile() {
 
   const handleEventPhotosChange = (e) => {
     const files = Array.from(e.target.files);
-    const validFiles = files.filter(f => f.type.startsWith('image/'));
+    const oversized = files.filter(f => f.size > MAX_UPLOAD_BYTES);
+    if (oversized.length > 0) {
+      addToast(`${oversized.length} photo(s) exceed the 5 MB size limit and were skipped.`, 'error');
+    }
+    const validFiles = files.filter(f => f.type.startsWith('image/') && f.size <= MAX_UPLOAD_BYTES);
     if (validFiles.length > 0) {
-      setEventPhotos(prev => [...prev, ...validFiles]);
+      setEventPhotos(prev => {
+        const combined = [...prev, ...validFiles];
+        if (combined.length > MAX_GALLERY_FILES) {
+          addToast(`Maximum ${MAX_GALLERY_FILES} gallery photos allowed per upload.`, 'error');
+          return combined.slice(0, MAX_GALLERY_FILES);
+        }
+        return combined;
+      });
     }
     e.target.value = null;
   };
@@ -143,10 +161,20 @@ function HostClubProfile() {
   };
 
   const handleUploadMore = async (e) => {
-    const files = e.target.files;
-    if (!files || files.length === 0) return;
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
+    if (files.length > MAX_GALLERY_FILES) {
+      addToast(`You can upload at most ${MAX_GALLERY_FILES} photos at once (max 5 MB each).`, 'error');
+      e.target.value = '';
+      return;
+    }
+    if (files.some(f => f.size > MAX_UPLOAD_BYTES)) {
+      addToast('One or more photos exceed the 5 MB limit.', 'error');
+      e.target.value = '';
+      return;
+    }
     const formData = new FormData();
-    Array.from(files).forEach(file => formData.append('galleryImages', file));
+    files.forEach(file => formData.append('galleryImages', file));
     try {
       const { data } = await api.post(`/clubs/${clubInfo._id}/galleries/${galleryEvent.id || galleryEvent._id}/images`, formData);
       setClubInfo(data);
@@ -155,7 +183,9 @@ function HostClubProfile() {
       fetchClub();
       addToast('Photos uploaded successfully', 'success');
     } catch (err) {
-      addToast('Failed to upload photos', 'error');
+      addToast(err.response?.data?.error?.message || 'Failed to upload photos', 'error');
+    } finally {
+      e.target.value = '';
     }
   };
 
@@ -181,6 +211,14 @@ function HostClubProfile() {
 
   const handleCreatePastEvent = async (e) => {
     e.preventDefault();
+    if (eventPhotos.length > MAX_GALLERY_FILES) {
+      addToast(`You can upload at most ${MAX_GALLERY_FILES} gallery photos at once.`, 'error');
+      return;
+    }
+    if (eventPhotos.some(f => f.size > MAX_UPLOAD_BYTES)) {
+      addToast('One or more gallery photos exceed the 5 MB size limit.', 'error');
+      return;
+    }
     const formData = new FormData(e.target);
 
     formData.delete('galleryImages');
@@ -197,7 +235,7 @@ function HostClubProfile() {
       setEventThumbnailPreview(null);
       fetchClub(); // Refresh list
     } catch (err) {
-      addToast('Failed to create gallery', 'error');
+      addToast(err.response?.data?.error?.message || 'Failed to create gallery', 'error');
     }
   };
 
@@ -563,21 +601,21 @@ function HostClubProfile() {
       </HostModal>
 
       {/* Member Details Modal */}
-              {memberDetails && (
-                <div className="organizer-member-modal">
-                  <HostModal
-                    isOpen
-                    onClose={() => setMemberDetails(null)}
-                    title="Member Details"
-                  >
-                    <div className="organizer-person-summary">
-                      <MemberPortrait member={memberDetails} />
-                      <div>
-                        <span className="workspace-label">{clubInfo.name}</span>
-                        <h3 className="workspace-title">{memberDetails.name}</h3>
-                        <span className="workspace-pill">{memberDetails.role}</span>
-                      </div>
-                    </div>
+      {memberDetails && (
+        <div className="organizer-member-modal">
+          <HostModal
+            isOpen
+            onClose={() => setMemberDetails(null)}
+            title="Member Details"
+          >
+            <div className="organizer-person-summary">
+              <MemberPortrait member={memberDetails} />
+              <div>
+                <span className="workspace-label">{clubInfo.name}</span>
+                <h3 className="workspace-title">{memberDetails.name}</h3>
+                <span className="workspace-pill">{memberDetails.role}</span>
+              </div>
+            </div>
             <dl className="organizer-person-details">
               <div>
                 <dt><Mail size={16} />Email</dt>
@@ -598,8 +636,8 @@ function HostClubProfile() {
             </dl>
           </HostModal>
         </div>
-  )
-}
+      )
+      }
     </div >
   );
 }

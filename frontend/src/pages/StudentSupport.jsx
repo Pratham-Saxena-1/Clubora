@@ -11,6 +11,7 @@ import StudentPageHeader from '../components/StudentPageHeader';
 import LatticeLoader from '../components/LatticeLoader';
 import { useToast } from '../context/ToastContext';
 import api from '../api/axios';
+import { formatTicketRef } from '../utils/formatters';
 
 const supportCategories = [
   'Event Participation',
@@ -27,7 +28,7 @@ const faqs = [
   },
   {
     q: 'When are recruitment drive results published?',
-    a: 'Club coordinators typically publish interview shortlists within 3 to 5 business days after recruitment closes. You can monitor your status in real time on the "My Applications" tab.'
+    a: 'Club coordinators typically publish interview shortlists within 3 to 5 business days after recruitment closes. You can monitor your status and interview details in real time in the Applications panel on your Student Dashboard.'
   },
   {
     q: 'Where do I find my event QR pass?',
@@ -35,7 +36,7 @@ const faqs = [
   },
   {
     q: 'How do I claim and verify event certificates?',
-    a: 'After you attend an event and check-in via QR, organizers bulk-issue verifiable digital certificates. You can view, download, and share them to LinkedIn directly from your Dashboard.'
+    a: 'After you attend an event and check-in via QR, organizers bulk-issue verifiable digital certificates. You can view and download them from Earned certificates on your Student Dashboard, and share them to LinkedIn from each certificate’s public verification page.'
   }
 ];
 
@@ -126,24 +127,25 @@ function StudentSupport() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!formData.clubId) {
+      addToast('Please select a target club organizer.', 'error');
+      return;
+    }
     setIsSubmitting(true);
 
     try {
-      const description = `Priority: ${formData.priority}\nCategory: ${formData.category}\nClub: ${formData.club || 'General'}\n\nMessage:\n${formData.message}`;
+      const description = `Priority: ${formData.priority}\nCategory: ${formData.category}\nClub: ${formData.club}\n\nMessage:\n${formData.message}`;
 
       const payload = {
         type: 'Support',
         subject: formData.subject,
-        description: description
+        description: description,
+        clubId: formData.clubId,
       };
-
-      if (formData.clubId && formData.clubId !== 'General') {
-        payload.clubId = formData.clubId;
-      }
 
       const { data } = await api.post('/support', payload);
 
-      const refId = (data?._id || 'submitted').substring(0, 8);
+      const refId = formatTicketRef(data?._id);
       setTicketRef(refId);
       setFormData({
         club: '',
@@ -197,7 +199,7 @@ function StudentSupport() {
       setTimeout(() => setCopiedRef(false), 2000);
       addToast('Ticket Reference copied to clipboard!', 'info');
     } catch {
-      addToast('Could not copy automatically. Please copy #' + text, 'info');
+      addToast('Could not copy automatically. Please copy ' + text, 'info');
     }
   };
 
@@ -236,7 +238,7 @@ function StudentSupport() {
                 <h2 className="collection-title">Inquiry Dispatched <em>Successfully</em></h2>
                 <p className="collection-copy">Your message has been assigned to the club leadership team. You will be notified as soon as a coordinator replies.</p>
                 <div className="support-reference">
-                  <span className="collection-label">Ticket ID</span> <strong>#{ticketRef}</strong>
+                  <span className="collection-label">Ticket ID</span> <strong>{ticketRef}</strong>
                   <button type="button" title="Copy Reference" aria-label="Copy Reference" onClick={() => copyToClipboard(ticketRef)}>
                     {copiedRef ? <Check size={17} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}
                   </button>
@@ -264,8 +266,7 @@ function StudentSupport() {
                         const selectedText = e.target.options[e.target.selectedIndex].text;
                         setFormData({ ...formData, clubId: e.target.value, club: selectedText });
                       }}>
-                      <option value="" disabled>Select club or entity...</option>
-                      <option value="General">General Campus &amp; Platform Support</option>
+                      <option value="" disabled>Select club organizer...</option>
                       {clubs.map(club => <option key={club._id} value={club._id}>{club.name}</option>)}
                     </select>
                   </label>
@@ -463,7 +464,7 @@ function TicketMeta({ ticket }) {
     : '—';
   return (
     <div className="support-meta">
-      <strong>#{ticket._id.substring(0, 8)}</strong>
+      <strong>{formatTicketRef(ticket._id)}</strong>
       <span>{formattedDate}</span>
       <span className="collection-tag" data-status={ticket.status}>
         {resolved ? <CheckCircle size={13} aria-hidden="true" /> : <Clock size={13} aria-hidden="true" />}{ticket.status}
@@ -500,7 +501,7 @@ function FeedbackRecord({ ticket }) {
         </div>
         <blockquote className="collection-copy">“{reviewComment}”</blockquote>
         <footer className="collection-footer">
-          <span>Ref #{ticket._id.substring(0, 8)}</span>
+          <span>Ref {formatTicketRef(ticket._id)}</span>
           <span>Verified Feedback</span>
         </footer>
       </div>

@@ -3,6 +3,7 @@
 function hostInbox(tickets) {
   const issues = [];
   const summaries = new Map();
+  const seenFeedbackKeys = new Set();
 
   for (const ticket of tickets) {
     if (ticket.type !== 'Feedback') {
@@ -15,6 +16,13 @@ function hostInbox(tickets) {
 
     const event = ticket.eventId;
     const key = event?._id?.toString() ?? null;
+    const studentKey = ticket.userId?._id?.toString() || (typeof ticket.userId === 'string' ? ticket.userId : null);
+    if (key && studentKey) {
+      const dedupeKey = `${key}:${studentKey}`;
+      if (seenFeedbackKeys.has(dedupeKey)) continue;
+      seenFeedbackKeys.add(dedupeKey);
+    }
+
     if (!summaries.has(key)) {
       summaries.set(key, {
         type: 'Feedback',

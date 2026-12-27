@@ -8,6 +8,8 @@ import HostDataTable from '../components/HostDataTable';
 import HostPagination from '../components/HostPagination';
 import { useToast } from '../context/ToastContext';
 import api from '../api/axios';
+import { assetUrl } from '../data/studentDashboard';
+import { formatInterviewDate } from '../utils/formatters';
 
 function HostApplicants() {
   const [search, setSearch] = useState('');
@@ -71,17 +73,18 @@ function HostApplicants() {
     const formData = new FormData(e.target);
     const payload = Object.fromEntries(formData);
     try {
-      await api.put(`/applications/${interviewModal._id}/interview`, payload);
-      setApplicants(prev => prev.map(a => a._id === interviewModal._id ? { ...a, interview: payload, status: 'Interviewed' } : a));
+      const { data } = await api.put(`/applications/${interviewModal._id}/interview`, payload);
+      const nextStatus = data?.status || 'Interview Scheduled';
+      setApplicants(prev => prev.map(a => a._id === interviewModal._id ? { ...a, interview: payload, status: nextStatus } : a));
       addToast('Interview scheduled successfully!', 'success');
       setInterviewModal(null);
     } catch (err) {
-      addToast('Failed to schedule interview', 'error');
+      addToast(err.response?.data?.error?.message || 'Failed to schedule interview', 'error');
     }
   };
   
   const exportToExcel = () => {
-    const exportData = applicants.map(a => {
+    const exportData = filtered.map(a => {
       const baseData = {
         'Name': a.studentId?.name || 'Unknown',
         'Contact Number': a.studentId?.contactNumber || 'N/A',
@@ -132,15 +135,11 @@ function HostApplicants() {
         <td data-label={columns[2]} className="host-applicants__date">{subDate}</td>
         <td data-label={columns[3]}>
           {(() => {
-            let displayStatus = applicant.status;
-            // Map advanced statuses back to 'Shortlisted' for the main Status column
-            if (['Hired', 'Not Hired', 'Interviewed'].includes(displayStatus)) {
-              displayStatus = 'Shortlisted';
-            }
+            const displayStatus = applicant.status;
             if (displayStatus !== 'Pending') {
-              const Icon = displayStatus === 'Shortlisted' || displayStatus === 'Hired' || displayStatus === 'Accepted'
+              const Icon = displayStatus === 'Shortlisted' || displayStatus === 'Hired' || displayStatus === 'Accepted' || displayStatus === 'Interviewed'
                 ? Check
-                : displayStatus === 'Interviewed'
+                : displayStatus === 'Interview Scheduled'
                   ? Calendar
                   : X;
               return (
@@ -200,9 +199,20 @@ function HostApplicants() {
         <td data-label={columns[5]}>
           {applicant.interview ? (
             <div className="workspace-interview">
-              <strong>Date:</strong> {new Date(applicant.interview.date).toLocaleDateString()}<br/>
+              <strong>Date:</strong> {formatInterviewDate(applicant.interview.date)}<br/>
               <strong>Time:</strong> {applicant.interview.time}<br/>
               <strong>Link or location</strong> {applicant.interview.link}
+              {applicant.status === 'Interview Scheduled' && (
+                <div style={{ marginTop: '6px' }}>
+                  <button
+                    type="button"
+                    className="host-data-table__action-btn"
+                    onClick={() => handleStatusChange(applicant._id, 'Interviewed', student.name)}
+                  >
+                    <Check size={12} strokeWidth={2.2} /> Mark Interviewed
+                  </button>
+                </div>
+              )}
             </div>
           ) : (
             <button
@@ -217,7 +227,7 @@ function HostApplicants() {
           <div className="workspace-inline">
             {applicant.status !== 'Not Hired' && (
               <button
-                onClick={() => handleStatusChange(applicant._id, applicant.status === 'Hired' ? 'Shortlisted' : 'Hired', student.name)}
+                onClick={() => handleStatusChange(applicant._id, applicant.status === 'Hired' ? (applicant.interview ? 'Interviewed' : 'Shortlisted') : 'Hired', student.name)}
                 className="host-data-table__action-btn"
                 aria-pressed={applicant.status === 'Hired'}
               >
@@ -227,7 +237,7 @@ function HostApplicants() {
             )}
             {applicant.status !== 'Hired' && (
               <button
-                onClick={() => handleStatusChange(applicant._id, applicant.status === 'Not Hired' ? 'Shortlisted' : 'Not Hired', student.name)}
+                onClick={() => handleStatusChange(applicant._id, applicant.status === 'Not Hired' ? (applicant.interview ? 'Interviewed' : 'Shortlisted') : 'Not Hired', student.name)}
                 className="host-data-table__action-btn"
                 aria-pressed={applicant.status === 'Not Hired'}
               >
@@ -280,6 +290,8 @@ function HostApplicants() {
           <option value="">All Statuses</option>
           <option value="Pending">Pending</option>
           <option value="Shortlisted">Shortlisted</option>
+          <option value="Not Shortlisted">Not Shortlisted</option>
+          <option value="Interview Scheduled">Interview Scheduled</option>
           <option value="Interviewed">Interviewed</option>
           <option value="Hired">Hired</option>
           <option value="Not Hired">Not Hired</option>
@@ -325,10 +337,9 @@ function HostApplicants() {
                       {Array.isArray(ans.value) ? ans.value.join(', ') : (
                         typeof ans.value === 'string' && ans.value.startsWith('/uploads/') ? (
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '8px' }}>
-                            <a href={`http://localhost:5000${ans.value}`} target="_blank" rel="noopener noreferrer" className="body-link">
-                              View Resume
+                            <a href={assetUrl(ans.value)} target="_blank" rel="noopener noreferrer" className="body-link">
+                              Open Uploaded File
                             </a>
-                            {/* Resume embedded preview removed as requested */}
                           </div>
                         ) : (
                           typeof ans.value === 'object' ? JSON.stringify(ans.value) : String(ans.value)
@@ -345,7 +356,7 @@ function HostApplicants() {
             {answersModal.resume && (
               <div className="card-2">
                 <span style={{ display: 'block', fontSize: '12px', color: 'var(--text-muted)', marginBottom: '8px' }}>Resume</span>
-                <a href={`http://localhost:5000${answersModal.resume}`} target="_blank" rel="noopener noreferrer" className="host-modal__btn host-modal__btn--primary" style={{ display: 'inline-flex', padding: '8px 16px', textDecoration: 'none' }}>
+                <a href={assetUrl(answersModal.resume)} target="_blank" rel="noopener noreferrer" className="host-modal__btn host-modal__btn--primary" style={{ display: 'inline-flex', padding: '8px 16px', textDecoration: 'none' }}>
                   View Resume (PDF)
                 </a>
               </div>

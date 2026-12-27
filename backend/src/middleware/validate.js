@@ -1,10 +1,32 @@
+function formatValidationFailure(error) {
+  const issues = Array.isArray(error?.issues)
+    ? error.issues
+    : Array.isArray(error?.errors)
+      ? error.errors
+      : null;
+
+  if (!issues) return null;
+
+  const message = issues
+    .map(issue => {
+      const path = Array.isArray(issue.path) && issue.path.length > 0 ? issue.path.join('.') : '';
+      return path ? `${path}: ${issue.message}` : issue.message;
+    })
+    .join(', ');
+
+  return { message: message || 'Validation failed', code: 'VALIDATION_ERROR', details: issues };
+}
+
 const validate = (schema) => (req, res, next) => {
   try {
     req.body = schema.parse(req.body);
     next();
   } catch (error) {
-    const message = error.errors.map(err => `${err.path.join('.')}: ${err.message}`).join(', ');
-    return res.status(400).json({ error: { message, code: 'VALIDATION_ERROR', details: error.errors } });
+    const validationError = formatValidationFailure(error);
+    if (validationError) {
+      return res.status(400).json({ error: validationError });
+    }
+    return next(error);
   }
 };
 
@@ -13,9 +35,12 @@ const validateQuery = (schema) => (req, res, next) => {
     req.query = schema.parse(req.query);
     next();
   } catch (error) {
-    const message = error.errors.map(err => `${err.path.join('.')}: ${err.message}`).join(', ');
-    return res.status(400).json({ error: { message, code: 'VALIDATION_ERROR', details: error.errors } });
+    const validationError = formatValidationFailure(error);
+    if (validationError) {
+      return res.status(400).json({ error: validationError });
+    }
+    return next(error);
   }
 };
 
-module.exports = { validate, validateQuery };
+module.exports = { validate, validateQuery, formatValidationFailure };

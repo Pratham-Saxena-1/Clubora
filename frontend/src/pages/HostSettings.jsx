@@ -5,6 +5,8 @@ import HostModal from '../components/HostModal';
 import { useToast } from '../context/ToastContext';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/axios';
+import { assetUrl } from '../data/studentDashboard';
+import { MAX_UPLOAD_BYTES } from '../utils/formSubmission';
 
 function HostSettings() {
   const { user, login, logout, updateUser } = useAuth(); // Need to update context on save if possible, or just rely on re-fetch
@@ -61,6 +63,11 @@ function HostSettings() {
   const handleFileChange = async (e) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
+      if (file.size > MAX_UPLOAD_BYTES) {
+        addToast('Profile photo exceeds the 5 MB limit.', 'error');
+        e.target.value = '';
+        return;
+      }
       setPhotoName(file.name);
 
       const formData = new FormData();
@@ -74,7 +81,7 @@ function HostSettings() {
         if (updateUser) updateUser({ profilePic: res.data.profilePic });
         addToast('Photo updated successfully!', 'success');
       } catch (err) {
-        addToast('Failed to update photo', 'error');
+        addToast(err.response?.data?.error?.message || 'Failed to update photo', 'error');
       }
     }
   };
@@ -144,7 +151,7 @@ function HostSettings() {
           <div className="host-settings__photo-section">
             <div className="host-settings__photo-preview">
               {formData.profilePic ? (
-                <img src={`http://localhost:5000${formData.profilePic}`} alt="Profile" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
+                <img src={assetUrl(formData.profilePic)} alt="Profile" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
               ) : (
                 <span className="host-settings__photo-initials">{formData.name ? formData.name.substring(0, 2).toUpperCase() : 'HO'}</span>
               )}
@@ -155,7 +162,7 @@ function HostSettings() {
                 <Upload size={16} strokeWidth={2} />
                 <span>Upload Photo</span>
               </button>
-              <span className="host-settings__file-name">{photoName}</span>
+              <span className="host-settings__file-name">{photoName} · Max 5 MB</span>
             </div>
           </div>
 

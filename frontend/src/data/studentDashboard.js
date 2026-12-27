@@ -41,9 +41,20 @@ export function earnedCertificates(registrations, certificates) {
   return items;
 }
 
+export const API_BASE_URL = (
+  import.meta.env?.VITE_API_BASE_URL
+  || import.meta.env?.VITE_API_URL
+  || 'http://localhost:5000'
+).replace(/\/$/, '');
+
 export function assetUrl(file) {
   if (!file) return null;
-  if (/^https?:\/\//i.test(file) || /^data:image\/(png|jpeg|webp|gif);base64,/i.test(file)) return file;
-  const base = import.meta.env?.VITE_API_BASE_URL || 'http://localhost:5000';
-  return base.replace(/\/$/, '') + '/' + file.replace(/^\/+/, '');
+  if (
+    /^https?:\/\//i.test(file)
+    || /^data:image\/(png|jpeg|webp|gif|svg\+xml);base64,/i.test(file)
+    || /^data:application\/pdf;base64,/i.test(file)
+  ) {
+    return file;
+  }
+  return API_BASE_URL + '/' + file.replace(/^\/+/, '');
 }

@@ -5,6 +5,8 @@ import HostModal from '../components/HostModal';
 import { useToast } from '../context/ToastContext';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/axios';
+import { assetUrl } from '../data/studentDashboard';
+import { MAX_UPLOAD_BYTES } from '../utils/formSubmission';
 
 function StudentSettings() {
   const { user, logout, updateUser } = useAuth();
@@ -55,6 +57,11 @@ function StudentSettings() {
   const handleFileChange = async (e) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
+      if (file.size > MAX_UPLOAD_BYTES) {
+        addToast('Profile photo exceeds the 5 MB limit.', 'error');
+        e.target.value = '';
+        return;
+      }
       setPhotoName(file.name);
 
       const formData = new FormData();
@@ -68,7 +75,7 @@ function StudentSettings() {
         if (updateUser) updateUser({ profilePic: res.data.profilePic });
         addToast('Profile photo updated successfully!', 'success');
       } catch (err) {
-        addToast('Failed to update photo', 'error');
+        addToast(err.response?.data?.error?.message || 'Failed to update photo', 'error');
       }
     }
   };
@@ -134,7 +141,7 @@ function StudentSettings() {
           <div className="host-settings__photo-section">
             <div className="host-settings__photo-preview">
               {formData.profilePic ? (
-                <img src={`http://localhost:5000${formData.profilePic}`} alt="Profile" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
+                <img src={assetUrl(formData.profilePic)} alt="Profile" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
               ) : (
                 <span className="host-settings__photo-initials">{formData.name ? formData.name.substring(0, 2).toUpperCase() : 'ST'}</span>
               )}
@@ -145,7 +152,7 @@ function StudentSettings() {
                 <Upload size={16} strokeWidth={2} />
                 <span>Upload Photo</span>
               </button>
-              <span className="host-settings__file-name">{photoName}</span>
+              <span className="host-settings__file-name">{photoName} · Max 5 MB</span>
             </div>
           </div>
 
@@ -250,28 +257,28 @@ function StudentSettings() {
 
         {manageTab === 'delete' && (
           <form onSubmit={handleDeleteSubmit} autoComplete="off">
-              <div className="rc-status-banner" style={{ marginBottom: '16px' }}>
-                <AlertTriangle size={16} style={{ flexShrink: 0 }} />
-                <span style={{ color: 'var(--text)', fontSize: '13px', fontWeight: '500' }}><strong>Warning:</strong> This action cannot be undone. All your data will be permanently deleted.</span>
-              </div>
-              <div className="host-modal__field">
-                <label className="host-modal__label">Username (Email)</label>
-                <input type="email" className="host-modal__input" value={delEmail} onChange={e => setDelEmail(e.target.value)} required autoComplete="off" />
-              </div>
-              <div className="host-modal__field">
-                <label className="host-modal__label">Password</label>
-                <input type="password" className="host-modal__input" value={delPassword} onChange={e => setDelPassword(e.target.value)} required autoComplete="new-password" />
-              </div>
-              <div className="host-modal__field">
-                <label className="host-modal__label">To confirm, type "DELETE THIS ACCOUNT FOR ME"</label>
-                <input type="text" className="host-modal__input" value={delConfirm} onChange={e => setDelConfirm(e.target.value)} required autoComplete="off" />
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '24px' }}>
-                <button type="submit" className="host-modal__btn host-modal__btn--secondary">
-                  <AlertTriangle size={16} />
-                  Permanently Delete Account
-                </button>
-              </div>
+            <div className="rc-status-banner" style={{ marginBottom: '16px' }}>
+              <AlertTriangle size={16} style={{ flexShrink: 0 }} />
+              <span style={{ color: 'var(--text)', fontSize: '13px', fontWeight: '500' }}><strong>Warning:</strong> This action cannot be undone. All your data will be permanently deleted.</span>
+            </div>
+            <div className="host-modal__field">
+              <label className="host-modal__label">Username (Email)</label>
+              <input type="email" className="host-modal__input" value={delEmail} onChange={e => setDelEmail(e.target.value)} required autoComplete="off" />
+            </div>
+            <div className="host-modal__field">
+              <label className="host-modal__label">Password</label>
+              <input type="password" className="host-modal__input" value={delPassword} onChange={e => setDelPassword(e.target.value)} required autoComplete="new-password" />
+            </div>
+            <div className="host-modal__field">
+              <label className="host-modal__label">To confirm, type "DELETE THIS ACCOUNT FOR ME"</label>
+              <input type="text" className="host-modal__input" value={delConfirm} onChange={e => setDelConfirm(e.target.value)} required autoComplete="off" />
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '24px' }}>
+              <button type="submit" className="host-modal__btn host-modal__btn--secondary">
+                <AlertTriangle size={16} />
+                Permanently Delete Account
+              </button>
+            </div>
           </form>
         )}
       </HostModal>

@@ -44,15 +44,37 @@ exports.createEvent = async (req, res, next) => {
   }
 };
 
+const deleteLocalFileIfExists = (fileUrl) => {
+  if (!fileUrl || typeof fileUrl !== 'string' || fileUrl.startsWith('http') || fileUrl.startsWith('data:')) return;
+  const fullPath = path.join(__dirname, '..', '..', fileUrl.replace(/^\//, ''));
+  if (fs.existsSync(fullPath)) {
+    try {
+      fs.unlinkSync(fullPath);
+    } catch (err) {
+      console.warn('Could not remove old file:', err.message);
+    }
+  }
+};
+
 exports.updateEvent = async (req, res, next) => {
   try {
     const payload = { ...req.body };
     if (req.file) {
       payload.coverImage = `/uploads/${req.file.filename}`;
     }
+
+    const shouldClearForm = payload.formId === '' || payload.formId === 'null' || payload.formId === null;
+    if (shouldClearForm) {
+      delete payload.formId;
+    }
+
+    const updateDoc = shouldClearForm
+      ? { $set: payload, $unset: { formId: 1 } }
+      : { $set: payload };
+
     const event = await Event.findByIdAndUpdate(
       req.params.id,
-      payload,
+      updateDoc,
       { new: true, runValidators: true }
     );
     res.json(event);
@@ -67,8 +89,24 @@ exports.deleteEvent = async (req, res, next) => {
     if (!event) {
       return res.status(404).json({ error: { message: 'Event not found' } });
     }
-    // Delete all registrations for this event
-    await EventRegistration.deleteMany({ eventId: event._id });
+
+    const [regs, certs] = await Promise.all([
+      EventRegistration.find({ eventId: event._id }),
+      Certificate.find({ eventId: event._id }),
+    ]);
+    for (const reg of regs) {
+      deleteLocalFileIfExists(reg.qrTicket);
+      deleteLocalFileIfExists(reg.paymentScreenshot);
+      deleteLocalFileIfExists(reg.certificate);
+    }
+    for (const cert of certs) {
+      deleteLocalFileIfExists(cert.fileUrl);
+    }
+
+    await Promise.all([
+      EventRegistration.deleteMany({ eventId: event._id }),
+      Certificate.deleteMany({ eventId: event._id }),
+    ]);
     await event.deleteOne();
     res.json({ message: 'Event deleted successfully' });
   } catch (error) {
@@ -166,7 +204,7 @@ exports.verifyPayment = async (req, res, next) => {
 exports.uploadQrTicket = async (req, res, next) => {
   try {
     if (!req.file) {
-      return res.status(400).json({ error: { message: 'Please upload an image', code: 'BAD_REQUEST' } });
+      return res.status(400).json({ error: { message: 'Please upload a PNG/JPEG image or PDF file', code: 'BAD_REQUEST' } });
     }
 
     const registration = await EventRegistration.findById(req.params.id).populate('eventId', 'title');
@@ -174,10 +212,7 @@ exports.uploadQrTicket = async (req, res, next) => {
       return res.status(404).json({ error: { message: 'Registration not found', code: 'NOT_FOUND' } });
     }
 
-    if (registration.qrTicket) {
-      const oldPath = path.join(__dirname, '..', '..', registration.qrTicket);
-      if (fs.existsSync(oldPath)) fs.unlinkSync(oldPath);
-    }
+    deleteLocalFileIfExists(registration.qrTicket);
 
     const filePath = `/uploads/event-qr/${req.file.filename}`;
     registration.qrTicket = filePath;
@@ -189,7 +224,7 @@ exports.uploadQrTicket = async (req, res, next) => {
         userId: registration.studentId,
         text: `Your ticket for ${registration.eventId?.title} is ready.`,
         type: 'system',
-        link: '/student/events'
+        link: '/student/dashboard'
       });
     }
 
@@ -227,13 +262,16 @@ exports.deleteCertificate = async (req, res, next) => {
       return res.status(404).json({ error: { message: 'Registration not found', code: 'NOT_FOUND' } });
     }
 
-    if (registration.certificate) {
-      const oldPath = path.join(__dirname, '..', '..', registration.certificate.replace(/^\//, ''));
-      if (fs.existsSync(oldPath)) fs.unlinkSync(oldPath);
-    }
+    deleteLocalFileIfExists(registration.certificate);
 
     try {
-      const Certificate = require('../models/Certificate');
+      const existingCerts = await Certificate.find({
+        studentId: registration.studentId,
+        eventId: registration.eventId
+      });
+      for (const existing of existingCerts) {
+        deleteLocalFileIfExists(existing.fileUrl);
+      }
       await Certificate.deleteMany({
         studentId: registration.studentId,
         eventId: registration.eventId
@@ -273,7 +311,7 @@ exports.uploadGalleryImage = async (req, res, next) => {
 exports.getEventRegistrations = async (req, res, next) => {
   try {
     const registrations = await EventRegistration.find({ eventId: req.params.id })
-      .populate('studentId', 'name email profilePic')
+      .populate('studentId', 'name email profilePic settings regNumber')
       .populate({ path: 'formResponseId', populate: { path: 'formId' } });
     res.json(registrations);
   } catch (error) {
@@ -288,7 +326,7 @@ exports.getClubRegistrations = async (req, res, next) => {
     const events = await Event.find({ clubId: club._id });
     const eventIds = events.map(e => e._id);
     const registrations = await EventRegistration.find({ eventId: { $in: eventIds } })
-      .populate('studentId', 'name email regNumber')
+      .populate('studentId', 'name email settings regNumber')
       .populate('eventId', 'title')
       .populate({ path: 'formResponseId', populate: { path: 'formId' } });
 
@@ -390,6 +428,7 @@ const issueCertificateForRegistration = async (reg, event, club) => {
     eventId: event._id
   });
 
+  const previousFiles = new Set([cert?.fileUrl, reg?.certificate].filter(Boolean));
   const certId = cert ? cert._id.toString() : new mongoose.Types.ObjectId().toString();
 
   const fileUrl = await generateCertificatePDF({
@@ -419,6 +458,12 @@ const issueCertificateForRegistration = async (reg, event, club) => {
 
   reg.certificate = fileUrl;
   await EventRegistration.findByIdAndUpdate(reg._id, { certificate: fileUrl });
+
+  for (const prevUrl of previousFiles) {
+    if (prevUrl !== fileUrl) {
+      deleteLocalFileIfExists(prevUrl);
+    }
+  }
 
   try {
     await Notification.create({
@@ -476,41 +521,41 @@ exports.bulkIssueAllCertificates = async (req, res, next) => {
       return res.status(400).json({ error: { message: 'No events found for your club.' } });
     }
 
-      let totalIssued = 0;
-      for (const event of events) {
-        const registrations = await EventRegistration.find({ eventId: event._id }).populate('studentId', 'name email');
-        for (const reg of registrations) {
-          const url = await issueCertificateForRegistration(reg, event, club);
-          if (url) totalIssued++;
-        }
+    let totalIssued = 0;
+    for (const event of events) {
+      const registrations = await EventRegistration.find({ eventId: event._id }).populate('studentId', 'name email');
+      for (const reg of registrations) {
+        const url = await issueCertificateForRegistration(reg, event, club);
+        if (url) totalIssued++;
       }
+    }
 
-      res.json({
-        success: true,
+    res.json({
+      success: true,
       count: totalIssued,
-        message: `Successfully generated and issued ${totalIssued} certificates across all club events!`
-      });
-    } catch (error) {
-      next(error);
-    }
-  };
+      message: `Successfully generated and issued ${totalIssued} certificates across all club events!`
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 
-  exports.issueSingleCertificate = async (req, res, next) => {
-    try {
-      const reg = await EventRegistration.findById(req.params.id).populate('studentId', 'name email');
-      if (!reg) return res.status(404).json({ error: { message: 'Registration not found' } });
+exports.issueSingleCertificate = async (req, res, next) => {
+  try {
+    const reg = await EventRegistration.findById(req.params.id).populate('studentId', 'name email');
+    if (!reg) return res.status(404).json({ error: { message: 'Registration not found' } });
 
-      const event = await Event.findById(reg.eventId).populate('clubId');
-      if (!event) return res.status(404).json({ error: { message: 'Event not found' } });
+    const event = await Event.findById(reg.eventId).populate('clubId');
+    if (!event) return res.status(404).json({ error: { message: 'Event not found' } });
 
-      const fileUrl = await issueCertificateForRegistration(reg, event, event.clubId);
+    const fileUrl = await issueCertificateForRegistration(reg, event, event.clubId);
 
-      const updated = await EventRegistration.findById(reg._id)
-        .populate('studentId', 'name email regNumber')
-        .populate('eventId', 'title');
+    const updated = await EventRegistration.findById(reg._id)
+      .populate('studentId', 'name email settings regNumber')
+      .populate('eventId', 'title');
 
-      res.json(updated);
-    } catch (error) {
-      next(error);
-    }
-  };
+    res.json(updated);
+  } catch (error) {
+    next(error);
+  }
+};

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Image as ImageIcon, Mail, Phone } from 'lucide-react';
 import { ClubMark, Collection, CollectionSearch } from '../components/StudentCollection';
 import ClubGallery from '../components/ClubGallery';
@@ -10,13 +11,20 @@ import { useToast } from '../context/ToastContext';
 import api from '../api/axios';
 
 function StudentClubs() {
+  const location = useLocation();
   const [clubs, setClubs] = useState([]);
   const [selectedClub, setSelectedClub] = useState(null);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(location.state?.searchQuery || '');
   const [loading, setLoading] = useState(true);
   const [galleryEvent, setGalleryEvent] = useState(null);
   const [memberDetails, setMemberDetails] = useState(null);
   const { addToast } = useToast();
+
+  useEffect(() => {
+    if (location.state?.searchQuery !== undefined) {
+      setSearchQuery(location.state.searchQuery);
+    }
+  }, [location.state?.searchQuery]);
 
 
 
@@ -38,8 +46,9 @@ function StudentClubs() {
   const filteredClubs = clubs.filter(club => {
     const search = searchQuery.toLowerCase();
     const nameMatch = club.name?.toLowerCase().includes(search);
+    const hostMatch = club.hostId?.name?.toLowerCase().includes(search);
     const catMatch = club.categories?.some(c => c.toLowerCase().includes(search));
-    return nameMatch || catMatch;
+    return nameMatch || hostMatch || catMatch;
   });
 
   const getMembersByLevel = () => {
@@ -137,32 +146,32 @@ function StudentClubs() {
         {memberDetails && (
           <div className="club-member-modal">
             <HostModal isOpen onClose={() => setMemberDetails(null)} title="Member Details">
-                <div className="club-member-summary">
-                  <MemberPhoto member={memberDetails} />
-                  <div>
-                    <span className="collection-label">{selectedClub.name}</span>
-                    <h3 className="collection-title">{memberDetails.name}</h3>
-                    <span className="collection-tag">{memberDetails.role}</span>
-                  </div>
+              <div className="club-member-summary">
+                <MemberPhoto member={memberDetails} />
+                <div>
+                  <span className="collection-label">{selectedClub.name}</span>
+                  <h3 className="collection-title">{memberDetails.name}</h3>
+                  <span className="collection-tag">{memberDetails.role}</span>
                 </div>
-                <dl className="club-member-details">
-                  <div>
-                    <dt><Mail size={16} />Email</dt>
-                    <dd>
-                      {memberDetails.email ? (
-                        <a href={`mailto:${memberDetails.email}`}>{memberDetails.email}</a>
-                      ) : 'No email provided'}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt><Phone size={16} />Phone</dt>
-                    <dd>
-                      {memberDetails.contactNumber ? (
-                        <a href={`tel:${memberDetails.contactNumber}`}>{memberDetails.contactNumber}</a>
-                      ) : 'No contact number provided'}
-                    </dd>
-                  </div>
-                </dl>
+              </div>
+              <dl className="club-member-details">
+                <div>
+                  <dt><Mail size={16} />Email</dt>
+                  <dd>
+                    {memberDetails.email ? (
+                      <a href={`mailto:${memberDetails.email}`}>{memberDetails.email}</a>
+                    ) : 'No email provided'}
+                  </dd>
+                </div>
+                <div>
+                  <dt><Phone size={16} />Phone</dt>
+                  <dd>
+                    {memberDetails.contactNumber ? (
+                      <a href={`tel:${memberDetails.contactNumber}`}>{memberDetails.contactNumber}</a>
+                    ) : 'No contact number provided'}
+                  </dd>
+                </div>
+              </dl>
             </HostModal>
           </div>
         )}

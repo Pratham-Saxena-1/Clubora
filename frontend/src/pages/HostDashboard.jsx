@@ -88,6 +88,8 @@ function HostDashboard() {
 
       if (createdFormId) {
         formData.set('formId', createdFormId);
+      } else if (editingEvent) {
+        formData.set('formId', '');
       }
       
       if (editingEvent) {

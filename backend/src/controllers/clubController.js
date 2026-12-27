@@ -1,5 +1,19 @@
 const Club = require('../models/Club');
 const Membership = require('../models/Membership');
+const Event = require('../models/Event');
+
+async function enrichClub(club) {
+  const [membershipCount, activeEvents] = await Promise.all([
+    Membership.countDocuments({ clubId: club._id }),
+    Event.countDocuments({ clubId: club._id, dateTime: { $gte: new Date() } }),
+  ]);
+  const teamCount = club.teamMembers ? club.teamMembers.length : 0;
+  return {
+    ...club.toObject(),
+    memberCount: membershipCount + teamCount,
+    eventsHosted: activeEvents,
+  };
+}
 
 exports.getClubs = async (req, res, next) => {
   try {
@@ -14,16 +28,7 @@ exports.getClubs = async (req, res, next) => {
       };
     }
     const clubs = await Club.find(query).populate('hostId', 'name profilePic email contactNumber settings');
-    
-    const Event = require('../models/Event');
-    const enrichedClubs = await Promise.all(clubs.map(async (club) => {
-      const membershipCount = await Membership.countDocuments({ clubId: club._id });
-      const teamCount = club.teamMembers ? club.teamMembers.length : 0;
-      const memberCount = membershipCount + teamCount;
-      const activeEvents = await Event.countDocuments({ clubId: club._id, dateTime: { $gte: new Date() } });
-      return { ...club.toObject(), memberCount, eventsHosted: activeEvents };
-    }));
-    
+    const enrichedClubs = await Promise.all(clubs.map(enrichClub));
     res.json(enrichedClubs);
   } catch (error) {
     next(error);
@@ -36,8 +41,7 @@ exports.getClub = async (req, res, next) => {
     if (!club) {
       return res.status(404).json({ error: { message: 'Club not found', code: 'NOT_FOUND' } });
     }
-    const memberCount = await Membership.countDocuments({ clubId: club._id });
-    res.json({ ...club.toObject(), memberCount });
+    res.json(await enrichClub(club));
   } catch (error) {
     next(error);
   }
@@ -49,8 +53,7 @@ exports.getMyClub = async (req, res, next) => {
     if (!club) {
       return res.status(404).json({ error: { message: 'Club not found', code: 'NOT_FOUND' } });
     }
-    const memberCount = await Membership.countDocuments({ clubId: club._id });
-    res.json({ ...club.toObject(), memberCount });
+    res.json(await enrichClub(club));
   } catch (error) {
     next(error);
   }

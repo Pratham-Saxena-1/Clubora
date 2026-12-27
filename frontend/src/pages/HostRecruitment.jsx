@@ -44,7 +44,7 @@ function HostRecruitment() {
         const apps = appsRes.data;
         setApplicantsCount(apps.length);
         
-        const interviews = apps.filter(a => a.interview != null || a.status === 'Interviewed');
+        const interviews = apps.filter(a => a.interview != null || a.status === 'Interview Scheduled' || a.status === 'Interviewed');
         setInterviewsCount(interviews.length);
         
         const hired = apps.filter(a => (a.status === 'Hired' || a.status === 'Accepted') && new Date(a.updatedAt).getMonth() === new Date().getMonth());
@@ -72,6 +72,10 @@ function HostRecruitment() {
     const formData = new FormData(e.target);
     const payload = Object.fromEntries(formData);
     payload.clubId = club._id;
+    if (payload.type !== undefined) {
+      payload.type = payload.type.trim();
+      if (!payload.type) delete payload.type;
+    }
     
     // Convert deadline to ISO Date
     if (payload.deadline) {

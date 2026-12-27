@@ -5,6 +5,7 @@ import CluboraMark from '../components/CluboraMark';
 import LatticeLoader from '../components/LatticeLoader';
 import NotFound from './NotFound';
 import api from '../api/axios';
+import { assetUrl } from '../data/studentDashboard';
 
 export default function VerifyCertificate() {
   const { id } = useParams();
@@ -49,8 +50,6 @@ export default function VerifyCertificate() {
     });
     return `https://www.linkedin.com/profile/add?${params.toString()}`;
   };
-
-  const apiBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
 
   if (loading) {
     return (
@@ -162,7 +161,7 @@ export default function VerifyCertificate() {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
             {certData.fileUrl && (
               <a
-                href={certData.fileUrl.startsWith('http') ? certData.fileUrl : `${apiBase}${certData.fileUrl}`}
+                href={assetUrl(certData.fileUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="host-modal__btn host-modal__btn--primary"

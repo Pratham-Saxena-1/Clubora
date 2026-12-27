@@ -7,6 +7,9 @@ import HostPagination from '../components/HostPagination';
 import LatticeLoader from '../components/LatticeLoader';
 import { useToast } from '../context/ToastContext';
 import api from '../api/axios';
+import { assetUrl } from '../data/studentDashboard';
+import { getRegNumber } from '../utils/formatters';
+import { MAX_UPLOAD_BYTES } from '../utils/formSubmission';
 
 function HostTicketsCerts() {
   const [search, setSearch] = useState('');
@@ -41,7 +44,7 @@ function HostTicketsCerts() {
 
   const filtered = registrations.filter((t) => {
     const studentName = (t.studentId?.name || '').toLowerCase();
-    const regNumber = (t.studentId?.regNumber || '').toLowerCase();
+    const regNumber = getRegNumber(t.studentId).toLowerCase();
     const eventName = t.eventId?.title || 'Unknown';
 
     const matchesSearch = studentName.includes(search.toLowerCase()) || regNumber.includes(search.toLowerCase());
@@ -55,6 +58,11 @@ function HostTicketsCerts() {
   const handleIssueQR = async (e, id, name) => {
     const file = e.target.files[0];
     if (!file) return;
+    if (file.size > MAX_UPLOAD_BYTES) {
+      addToast('Ticket file exceeds the 5 MB size limit.', 'error');
+      e.target.value = '';
+      return;
+    }
 
     const formData = new FormData();
     formData.append('qrTicket', file);
@@ -66,7 +74,9 @@ function HostTicketsCerts() {
       setRegistrations(prev => prev.map(t => t._id === id ? { ...t, qrTicket: data.qrTicket } : t));
       addToast(`QR Entry Pass issued for ${name}`, 'success');
     } catch (err) {
-      addToast(`Failed to issue QR for ${name}`, 'error');
+      addToast(err.response?.data?.error?.message || `Failed to issue QR for ${name}`, 'error');
+    } finally {
+      e.target.value = '';
     }
   };
 
@@ -135,13 +145,12 @@ function HostTicketsCerts() {
     }
   };
 
-  const apiBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
-
   const columns = ['Participant', 'Event', 'QR Entry Pass', 'Certificate'];
 
   const renderRow = (ticket) => {
     const student = ticket.studentId || {};
     const eventName = ticket.eventId?.title || 'Unknown';
+    const regNumber = getRegNumber(student);
 
     return (
       <tr key={ticket._id}>
@@ -151,7 +160,7 @@ function HostTicketsCerts() {
             <div className="host-data-table__participant-info">
               <span className="host-data-table__participant-name">{student.name || 'Unknown'}</span>
               <span className="host-data-table__participant-email">{student.email || 'N/A'}</span>
-              <span className="host-data-table__participant-email">{student.regNumber || 'N/A'}</span>
+              <span className="host-data-table__participant-email">{regNumber || 'N/A'}</span>
             </div>
           </div>
         </td>
@@ -160,28 +169,28 @@ function HostTicketsCerts() {
           <div className="host-tickets__status-cell">
             {ticket.qrTicket ? (
               <div className="workspace-inline">
-                <a href={ticket.qrTicket.startsWith('data:') ? ticket.qrTicket : `${apiBase}${ticket.qrTicket}`} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
-                  <span className="host-data-table__status-badge host-data-table__status-badge--issued" style={{ cursor: 'pointer' }}>
-                    <CheckCircle2 size={12} strokeWidth={2.5} />
-                    View Pass
-                  </span>
-                </a>
-                <label className="workspace-icon" title="Replace QR Pass">
-                  <input
-                    type="file"
-                    accept="image/*,.pdf"
-                    className="workspace-file" aria-label="Replace QR Pass"
-                    onChange={(e) => handleIssueQR(e, ticket._id, student.name)}
-                  />
-                  <RefreshCcw size={14} />
-                </label>
-                <button
-                  onClick={() => handleDeleteQR(ticket._id, student.name)}
-                  className="workspace-icon" aria-label="Remove QR Pass"
-                  title="Remove QR Pass"
-                >
-                  <Trash2 size={14} />
-                </button>
+                  <a href={assetUrl(ticket.qrTicket)} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
+                    <span className="host-data-table__status-badge host-data-table__status-badge--issued" style={{ cursor: 'pointer' }}>
+                      <CheckCircle2 size={12} strokeWidth={2.5} />
+                      View Pass
+                    </span>
+                  </a>
+                  <label className="workspace-icon" title="Replace QR Pass">
+                    <input
+                      type="file"
+                      accept="image/*,.pdf"
+                      className="workspace-file" aria-label="Replace QR Pass"
+                      onChange={(e) => handleIssueQR(e, ticket._id, student.name)}
+                    />
+                    <RefreshCcw size={14} />
+                  </label>
+                  <button
+                    onClick={() => handleDeleteQR(ticket._id, student.name)}
+                    className="workspace-icon" aria-label="Remove QR Pass"
+                    title="Remove QR Pass"
+                  >
+                    <Trash2 size={14} />
+                  </button>
               </div>
             ) : (
               <label className="host-tickets__upload-btn" style={{ cursor: 'pointer' }}>
@@ -201,19 +210,19 @@ function HostTicketsCerts() {
           <div className="host-tickets__status-cell">
             {ticket.certificate ? (
               <div className="workspace-inline">
-                <a href={ticket.certificate.startsWith('http') ? ticket.certificate : `${apiBase}${ticket.certificate}`} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
-                  <span className="host-data-table__status-badge host-data-table__status-badge--issued" style={{ cursor: 'pointer' }}>
-                    <CheckCircle2 size={12} strokeWidth={2.5} />
-                    View Cert
-                  </span>
-                </a>
-                <button
-                  onClick={() => handleDeleteCertificate(ticket._id, student.name)}
-                  className="workspace-icon" aria-label="Remove Certificate"
-                  title="Remove Certificate"
-                >
-                  <Trash2 size={14} />
-                </button>
+                  <a href={assetUrl(ticket.certificate)} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
+                    <span className="host-data-table__status-badge host-data-table__status-badge--issued" style={{ cursor: 'pointer' }}>
+                      <CheckCircle2 size={12} strokeWidth={2.5} />
+                      View Cert
+                    </span>
+                  </a>
+                  <button
+                    onClick={() => handleDeleteCertificate(ticket._id, student.name)}
+                    className="workspace-icon" aria-label="Remove Certificate"
+                    title="Remove Certificate"
+                  >
+                    <Trash2 size={14} />
+                  </button>
               </div>
             ) : (
               <div className="workspace-inline">

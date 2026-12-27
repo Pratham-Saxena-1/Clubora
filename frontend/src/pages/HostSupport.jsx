@@ -2,8 +2,9 @@ import { useState, useEffect, useMemo } from 'react';
 import { MessageSquarePlus, MessageCircle, Send, CheckCircle2, Star } from 'lucide-react';
 import HostPageHeader from '../components/HostPageHeader';
 import { useToast } from '../context/ToastContext';
-import api from '../api/axios';
 import { assetUrl } from '../data/studentDashboard';
+import { formatTicketRef, getRegNumber } from '../utils/formatters';
+import api from '../api/axios';
 
 const supportCategories = ['All', 'Support', 'Feedback'];
 const stars = [5, 4, 3, 2, 1];
@@ -156,7 +157,7 @@ function HostSupport() {
           <section className="workspace-panel inquiry-thread">
             <div className="workspace-heading">
               <div>
-                <p className="workspace-label">Ticket #{activeTicket._id.substring(0, 8)} · {new Date(activeTicket.createdAt).toLocaleDateString()}</p>
+                <p className="workspace-label">Ticket {formatTicketRef(activeTicket._id)} · {new Date(activeTicket.createdAt).toLocaleDateString()}</p>
                 <h2>{activeTicket.subject}</h2>
               </div>
               {activeTicket.status === 'Open' && (
@@ -171,7 +172,7 @@ function HostSupport() {
                   : student?.name?.substring(0, 2).toUpperCase() || 'ST'}
               </span>
               <div>
-                <strong>{student?.name || 'Unknown'}</strong> · {student?.regNumber || 'N/A'}
+                <strong>{student?.name || 'Unknown'}</strong> · {getRegNumber(student) || 'N/A'}
                 <p>{student?.email || 'N/A'}{student?.contactNumber && <> · {student.contactNumber}</>}</p>
               </div>
             </div>

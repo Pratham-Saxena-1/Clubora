@@ -1,9 +1,12 @@
 import { useState, useRef, useEffect } from 'react';
-import { Search, Bell, Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Bell, Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
 import { MenuIcon } from './PortalIcons';
+import HeaderSearch from './HeaderSearch';
 import { useSidebar } from '../context/SidebarContext';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { assetUrl } from '../data/studentDashboard';
+import { formatYmdLabel, toLocalYmd } from '../utils/formatters';
 import api from '../api/axios';
 
 function StudentTopBar() {
@@ -17,32 +20,74 @@ function StudentTopBar() {
 
   const [notifications, setNotifications] = useState([]);
   const [studentRegisteredEvents, setStudentRegisteredEvents] = useState([]);
+  const [searchItems, setSearchItems] = useState([]);
 
   useEffect(() => {
     let notifInterval;
+    let active = true;
     if (user?.id) {
       const fetchNotifs = () => {
         api.get('/notifications/me').then(res => setNotifications(res.data)).catch(console.error);
       };
 
-      // Fetch immediately
       fetchNotifs();
-
-      // Poll every 10 seconds
       notifInterval = setInterval(fetchNotifs, 10000);
 
       api.get('/events/registrations/student/me').then(res => {
+        if (!active) return;
         const events = res.data.map(reg => ({
           id: reg._id,
           title: reg.eventId?.title,
-          date: reg.eventId?.dateTime ? new Date(reg.eventId.dateTime).toISOString().split('T')[0] : null,
+          date: toLocalYmd(reg.eventId?.dateTime),
           time: reg.eventId?.dateTime ? new Date(reg.eventId.dateTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'TBD',
           location: reg.eventId?.location
         })).filter(e => e.date);
         setStudentRegisteredEvents(events);
       }).catch(console.error);
+
+      Promise.all([
+        api.get('/events').catch(() => ({ data: [] })),
+        api.get('/clubs').catch(() => ({ data: [] })),
+      ]).then(([eventsRes, clubsRes]) => {
+        if (!active) return;
+        const items = [];
+        (Array.isArray(eventsRes.data) ? eventsRes.data : []).forEach(ev => {
+          items.push({
+            id: ev._id,
+            category: 'Event',
+            title: ev.title,
+            subtitle: [ev.clubId?.name, ev.location].filter(Boolean).join(' · '),
+            keywords: ev.description || '',
+            to: '/student/discover',
+            state: { searchQuery: ev.title },
+          });
+        });
+        (Array.isArray(clubsRes.data) ? clubsRes.data : []).forEach(club => {
+          items.push({
+            id: club._id,
+            category: 'Club',
+            title: club.name,
+            subtitle: (club.categories || []).join(', ') || 'Campus Club',
+            keywords: club.hostId?.name || '',
+            to: '/student/clubs',
+            state: { searchQuery: club.name },
+          });
+          if (club.hostId?.name) {
+            items.push({
+              id: `org-${club._id}`,
+              category: 'Organizer',
+              title: club.hostId.name,
+              subtitle: club.name,
+              to: '/student/clubs',
+              state: { searchQuery: club.hostId.name },
+            });
+          }
+        });
+        setSearchItems(items);
+      }).catch(console.error);
     }
     return () => {
+      active = false;
       if (notifInterval) clearInterval(notifInterval);
     };
   }, [user]);
@@ -88,15 +133,12 @@ function StudentTopBar() {
       </button>
 
       <span className="campus-brand">Clubora<span className="campus-perch" /></span>
-      <div className="host-topbar__search">
-        <Search className="host-topbar__search-icon" size={18} strokeWidth={1.8} />
-        <input
-          type="text"
-          className="host-topbar__search-input"
-          placeholder="Search events, clubs, or organizers..."
-          id="global-search"
-        />
-      </div>
+      <HeaderSearch
+        placeholder="Search events, clubs, or organizers..."
+        items={searchItems}
+        onSelect={item => navigate(item.to, { state: item.state })}
+        emptyText="No matching events, clubs, or organizers."
+      />
 
       <div className="host-topbar__actions">
         <div style={{ position: 'relative' }} ref={calendarRef}>
@@ -172,7 +214,7 @@ function StudentTopBar() {
               {selectedDate && (
                 <div style={{ marginTop: '12px', borderTop: '1px solid var(--border)', paddingTop: '12px' }}>
                   <h4 style={{ fontSize: 'var(--font-xs)', color: 'var(--text-secondary)', marginBottom: '8px', textTransform: 'uppercase' }}>
-                    {`Events on ${new Date(selectedDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`}
+                    {`Events on ${formatYmdLabel(selectedDate)}`}
                   </h4>
                   <div style={{ maxHeight: '120px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     {(() => {
@@ -216,7 +258,13 @@ function StudentTopBar() {
               </div>
               <div style={{ maxHeight: '300px', overflowY: 'auto' }}>
                 {notifications.map(n => (
-                  <div key={n._id} onClick={() => !n.read && markAsRead(n._id)} style={{ padding: '12px 16px', borderBottom: '1px solid var(--border)', background: n.read ? 'transparent' : 'var(--card-2)', cursor: n.read ? 'default' : 'pointer' }}>
+                  <div key={n._id} onClick={() => {
+                    if (!n.read) markAsRead(n._id);
+                    if (n.link) {
+                      navigate(n.link === '/student/events' ? '/student/discover' : n.link);
+                      setShowNotifs(false);
+                    }
+                  }} style={{ padding: '12px 16px', borderBottom: '1px solid var(--border)', background: n.read ? 'transparent' : 'var(--card-2)', cursor: 'pointer' }}>
                     <div style={{ fontSize: 'var(--font-sm)', color: 'var(--text)', marginBottom: '4px' }}>{n.text}</div>
                     <div style={{ fontSize: 'var(--font-xs)', color: 'var(--text-muted)' }}>{new Date(n.createdAt).toLocaleString()}</div>
                   </div>
@@ -235,7 +283,7 @@ function StudentTopBar() {
         >
           <div className="host-topbar__avatar" style={{ padding: 0, overflow: 'hidden' }}>
             {user?.profilePic ? (
-              <img src={`http://localhost:5000${user.profilePic}`} alt="Profile" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <img src={assetUrl(user.profilePic)} alt="Profile" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             ) : (
               user?.name ? user.name.substring(0, 2).toUpperCase() : 'ST'
             )}
