@@ -103,12 +103,12 @@ Clubora separates campus operations into two dedicated, role-protected portals b
 
 ```mermaid
 flowchart LR
-    U["Browser / Mobile Client"] -->|HTTPS, Bearer JWT & Cookies| FE["React 19 SPA (Vite / Vercel)"]
-    FE -->|/api/* REST & FormData| API["Express 5 API (Node / Render)"]
+    U["Browser / Mobile Client"] -->|HTTPS, Bearer JWT and Cookies| FE["React 19 SPA (Vite / Vercel)"]
+    FE -->|/api/* REST and FormData| API["Express 5 API (Node / Render)"]
     FE -->|/uploads/* Signed HMAC URL or JWT| UPLOADS["Local Upload Storage + Access Guard"]
     API -->|Mongoose 9| DB[("MongoDB Atlas / Local")]
-    API -->|qrcode + pdf-lib + fontkit| PDF["QR Passes & Unicode Certificates"]
-    API -.->|Reads & Validates| UPLOADS
+    API -->|qrcode + pdf-lib + fontkit| PDF["QR Passes and Unicode Certificates"]
+    API -.->|Reads and Validates| UPLOADS
 ```
 
 ### Service Breakdown
