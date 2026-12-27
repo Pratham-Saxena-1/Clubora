@@ -24,6 +24,7 @@
 ### 📖 Table of Contents
 
 - **✦ Overview**
+- **📸 UI / UX Showcase**
 - **⚡ Features Implemented**
   - Club Profiles, Team Hierarchy & Galleries
   - Events, Ticketing & Payment Verification
@@ -64,6 +65,25 @@ Clubora separates campus operations into two dedicated, role-protected portals b
 - **Host Portal (`/host/*`)**: Manage club profile details, upload a custom club logo, organize office bearers by hierarchy level, publish past event photo albums, launch free or paid events with capacity limits and custom registration forms, verify payment proofs, scan QR entry passes with camera or uploaded files, manage recruitment vacancies/interviews, export filtered ledgers to `.xlsx`, issue single or bulk PDF certificates, and reply to student support tickets.
 - **Student Portal (`/student/*`)**: View upcoming/past schedules and digital QR tickets at a glance, track recruitment application statuses and interview details, discover campus events and clubs, apply using custom forms and attachments, submit ratings for attended events, open scoped club support inquiries, and download, verify, or remove earned certificates.
 - **Public Views (`/`, `/login`, `/signup`, `/verify/certificate/:id`)**: Session-aware animated intro (`CluboraIntro`), landing showcase (`LandingPage`), role-aware authentication, and public certificate verification pages with LinkedIn "Add to profile" integration.
+
+---
+
+## 📸 UI / UX Showcase
+
+### 1. Landing Hero & Interactive Temple Curtain
+Editorial paper palette, inked landscape artwork, interactive beaded pavilion curtain (`TempleCurtain`), and clear entry points for Club Hosts and Students.
+
+![Clubora Landing Hero](docs/screenshots/landing-hero.jpg)
+
+### 2. Guided Dual-Portal Workflow
+Role-switched step-by-step walkthrough toggling seamlessly between **Club hosts** and **Students**.
+
+![Clubora Dual-Portal Workflow](docs/screenshots/workflow-portals.jpg)
+
+### 3. Feature Architecture Explorer
+Category-filtered capability explorer covering club profiles, event ticketing, recruitment forms, single-use QR check-ins, certificates, and support feedback.
+
+![Clubora Feature Showcase](docs/screenshots/features-showcase.jpg)
 
 ---
 
@@ -131,6 +151,7 @@ Clubora/
 │       └── ci-cd.yml                     # Backend CI, Frontend CI, Render & Vercel CD
 ├── docs/
 │   ├── badges/                           # Self-hosted tech stack badge assets
+│   ├── screenshots/                      # UI/UX showcase screenshots for README
 │   └── clubora-banner.png                # Repository README hero banner
 ├── backend/
 │   ├── .env.example                      # Backend environment template
