@@ -1,0 +1,65 @@
+.card-spread {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.card-spread__stage {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-origin: center center;
+}
+
+.card-spread__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate3d(-50%, -50%, 0);
+  padding: var(--cs-pad);
+  border-radius: var(--cs-radius);
+  background: var(--cs-bg);
+  border: 1px solid var(--cs-border);
+  box-shadow: var(--cs-shadow);
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition: opacity 220ms ease, filter 220ms ease, box-shadow 220ms ease;
+}
+
+.card-spread__card.is-raised {
+  box-shadow: var(--cs-raised-shadow);
+  border-color: var(--border-strong);
+}
+
+.card-spread__card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.card-spread__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: max(2px, calc(var(--cs-radius) - var(--cs-pad)));
+  overflow: hidden;
+  background: var(--card-2);
+}
+
+.card-spread__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-spread__card {
+    transition: opacity 0ms, box-shadow 0ms;
+  }
+}

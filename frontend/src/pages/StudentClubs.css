@@ -159,7 +159,13 @@
 .club-gallery .host-modal__header { gap: 12px; }
 .club-gallery .host-modal__close { flex-shrink: 0; }
 .club-gallery .collection-copy { padding: 28px; }
-.club-ring { position: relative; height: clamp(275px, min(64dvh, 70vw), 560px); display: grid; place-items: center; }
+.club-ring {
+  position: relative;
+  height: clamp(320px, min(64dvh, 72vw), 520px);
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 45%, var(--card-1), var(--paper) 75%);
+}
 .club-ring .circular-carousel__title {
   display: block;
   overflow: hidden;

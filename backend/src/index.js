@@ -5,6 +5,7 @@ const cookieParser = require('cookie-parser');
 const path = require('path');
 const connectDB = require('./config/db');
 const errorHandler = require('./middleware/errorHandler');
+const notFoundHandler = require('./middleware/notFoundHandler');
 
 // Route imports
 const authRoutes = require('./routes/auth');
@@ -43,6 +44,9 @@ app.use('/api/support', supportRoutes);
 app.use('/api/certificates', certificateRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/forms', formRoutes);
+
+// 404 Handler for unmatched routes and missing static uploads
+app.use(notFoundHandler);
 
 // Error Handler Middleware (should be last piece of middleware)
 app.use(errorHandler);

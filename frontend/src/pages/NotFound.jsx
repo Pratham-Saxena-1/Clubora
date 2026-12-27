@@ -1,38 +1,68 @@
+import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import CluboraMark from '../components/CluboraMark';
+import { isEntryPathname } from '../utils/routing';
 import './NotFound.css';
 
-export default function NotFound() {
+const DEFAULT_MESSAGE = "The page you are looking for doesn't exist or may have been moved.";
+
+export default function NotFound({
+  title = 'Page Not Found',
+  message = DEFAULT_MESSAGE,
+}) {
   const navigate = useNavigate();
+  const isEntryPath = typeof window === 'undefined' || isEntryPathname(window.location.pathname);
+
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = `404 — ${title} | Clubora`;
+    return () => {
+      document.title = previousTitle;
+    };
+  }, [title]);
+
+  const handleGoBack = () => {
+    if (!isEntryPath) {
+      try {
+        if (document.referrer && new URL(document.referrer).origin === window.location.origin) {
+          window.history.back();
+          return;
+        }
+      } catch {
+        // Ignore malformed referrer URLs and fall back to home navigation.
+      }
+      window.location.assign('/');
+      return;
+    }
+
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate('/');
+    }
+  };
 
   return (
-    <div className="not-found ink-landscape">
-      <header className="not-found__bar">
-        <Link to="/" className="not-found__brand">
-          <CluboraMark size={26} />
-          <span>Clubora</span>
-        </Link>
-        <Link to="/login" className="not-found__signin">
-          Sign in <ArrowUpRight size={15} />
-        </Link>
-      </header>
-
-      <main className="not-found__main">
+    <div className="not-found">
+      <main className="not-found__main" aria-labelledby="not-found-heading">
         <p className="not-found__eyebrow">Error 404</p>
-        <h1 className="not-found__code">404</h1>
-        <h2 className="not-found__title">Page not found</h2>
-        <p className="not-found__copy">
-          The page you are looking for does not exist or may have moved to a different route.
-        </p>
-        <div className="not-found__actions">
-          <Link to="/" className="not-found__primary">
-            Back to Home <ArrowUpRight size={16} />
-          </Link>
-          <button type="button" className="not-found__secondary" onClick={() => navigate(-1)}>
-            <ArrowLeft size={16} /> Go back
+        <h1 className="not-found__code" aria-label="404">404</h1>
+        <h2 id="not-found-heading" className="not-found__title">{title}</h2>
+        <p className="not-found__copy">{message}</p>
+        <nav className="not-found__actions" aria-label="Recovery actions">
+          {isEntryPath ? (
+            <Link to="/" className="not-found__primary">
+              Go to Home <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          ) : (
+            <a href="/" className="not-found__primary">
+              Go to Home <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          )}
+          <button type="button" className="not-found__secondary" onClick={handleGoBack}>
+            <ArrowLeft size={16} aria-hidden="true" /> Go Back
           </button>
-        </div>
+        </nav>
       </main>
     </div>
   );

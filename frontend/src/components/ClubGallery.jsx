@@ -1,14 +1,13 @@
-import { lazy, Suspense, useState } from 'react';
-import { ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react';
+import { useState } from 'react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import HostModal from './HostModal';
+import CardSpread from './CardSpread';
 import { assetUrl } from '../data/studentDashboard';
-
-const CircularCarousel = lazy(() => import('./CircularCarousel'));
 
 export default function ClubGallery({ event, onClose }) {
   const [expanded, setExpanded] = useState(false);
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [focusedPhoto, setFocusedPhoto] = useState(null);
   const items = event.images.filter(Boolean).map((file, i) => ({
     src: assetUrl(file),
     alt: `${event.title}, photo ${i + 1}`,
@@ -25,14 +24,14 @@ export default function ClubGallery({ event, onClose }) {
     setIndex(current => (current + delta + count) % count);
   }
 
-  function handleKey(event) {
-    if (event.key === 'Escape') {
+  function handleKey(keyboardEvent) {
+    if (keyboardEvent.key === 'Escape') {
       if (expanded) setExpanded(false);
       else onClose();
     }
     if (!expanded) return;
-    if (event.key === 'ArrowLeft') move(-1);
-    if (event.key === 'ArrowRight') move(1);
+    if (keyboardEvent.key === 'ArrowLeft') move(-1);
+    if (keyboardEvent.key === 'ArrowRight') move(1);
   }
 
   return (
@@ -55,19 +54,37 @@ export default function ClubGallery({ event, onClose }) {
         ) : (
           <>
             <div className="club-ring">
-              <Suspense fallback={<p role="status">Loading photos…</p>}>
-                <CircularCarousel items={items} preset="cylinder" intro={index ? 'none' : 'rise'}
-                  initialIndex={index} cardWidth={220} aspectRatio={1} speed={14} captions
-                  fadeColor="#ffffff" autoplay={paused ? 'off' : 'drift'}
-                  onItemClick={(_, i) => openPhoto(i)} />
-              </Suspense>
+              <CardSpread
+                cards={items}
+                radius={440}
+                cardWidth={184}
+                cardHeight={248}
+                cardRadius={14}
+                cardPadding={5}
+                cardColor="var(--card-1)"
+                borderColor="var(--border)"
+                shadow={0.26}
+                lift={28}
+                raiseScale={1.06}
+                push={4.2}
+                pushReach={3}
+                restOpacity={0.9}
+                restDim={0.05}
+                stiffness={170}
+                damping={25}
+                mass={1}
+                stagger={0.055}
+                ariaLabel={`${event.title} photos`}
+                onActiveChange={setFocusedPhoto}
+                onCardClick={(_, i) => openPhoto(i)}
+              />
             </div>
             <div className="club-gallery-controls">
-              <span>Drag to rotate · Select a photo to enlarge</span>
-              <button type="button" className="club-motion" aria-label={paused ? 'Play rotation' : 'Pause rotation'}
-                onClick={() => setPaused(!paused)}>
-                {paused ? <Play size={16} /> : <Pause size={16} />}
-              </button>
+              <span aria-live="polite">
+                {focusedPhoto !== null
+                  ? `Photo ${focusedPhoto + 1} of ${count} · Select to enlarge`
+                  : 'Hover or use arrow keys to spread · Select a photo to enlarge'}
+              </span>
             </div>
           </>
         )}

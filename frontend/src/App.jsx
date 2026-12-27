@@ -4,6 +4,7 @@ import { ToastProvider } from './context/ToastContext';
 import { AuthProvider } from './context/AuthContext';
 import { SidebarProvider } from './context/SidebarContext';
 import ProtectedRoute from './components/ProtectedRoute';
+import { isEntryPathname } from './utils/routing';
 
 import HostLayout from './layouts/HostLayout';
 import LandingPage from './pages/LandingPage';
@@ -31,57 +32,64 @@ import StudentSupport from './pages/StudentSupport';
 import StudentSettings from './pages/StudentSettings';
 
 function App() {
+  const isUnknownDocumentPath =
+    typeof window !== 'undefined' && !isEntryPathname(window.location.pathname);
+
   return (
     <ThemeProvider>
       <ToastProvider>
         <AuthProvider>
           <SidebarProvider>
             <HashRouter>
-              <Routes>
-                {/* Public Routes */}
-                <Route path="/" element={<LandingPage />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/signup" element={<Signup />} />
-                <Route path="/verify/certificate/:id" element={<VerifyCertificate />} />
+              {isUnknownDocumentPath ? (
+                <NotFound />
+              ) : (
+                <Routes>
+                  {/* Public Routes */}
+                  <Route path="/" element={<LandingPage />} />
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/signup" element={<Signup />} />
+                  <Route path="/verify/certificate/:id" element={<VerifyCertificate />} />
 
-                {/* Host Protected Routes */}
-                <Route element={<ProtectedRoute allowedRoles={['Host']} />}>
-                  <Route path="/host" element={<HostLayout />}>
-                    <Route index element={<Navigate to="dashboard" replace />} />
-                    <Route path="dashboard" element={<HostDashboard />} />
-                    <Route path="club-profile" element={<HostClubProfile />} />
-                    <Route path="recruitment" element={<HostRecruitment />} />
-                    <Route path="applicants" element={<HostApplicants />} />
-                    <Route path="registrations" element={<HostRegistrations />} />
-                    <Route path="tickets-certs" element={<HostTicketsCerts />} />
-                    <Route path="scanner" element={<HostScanner />} />
-                    <Route path="support" element={<HostSupport />} />
-                    <Route path="settings" element={<HostSettings />} />
-                  </Route>
-                </Route>
+                  {/* Host Protected Routes */}
+                  <Route element={<ProtectedRoute allowedRoles={['Host']} />}>
+                      <Route path="/host" element={<Navigate to="/host/dashboard" replace />} />
+                      <Route element={<HostLayout />}>
+                        <Route path="/host/dashboard" element={<HostDashboard />} />
+                        <Route path="/host/club-profile" element={<HostClubProfile />} />
+                        <Route path="/host/recruitment" element={<HostRecruitment />} />
+                        <Route path="/host/applicants" element={<HostApplicants />} />
+                        <Route path="/host/registrations" element={<HostRegistrations />} />
+                        <Route path="/host/tickets-certs" element={<HostTicketsCerts />} />
+                        <Route path="/host/scanner" element={<HostScanner />} />
+                        <Route path="/host/support" element={<HostSupport />} />
+                        <Route path="/host/settings" element={<HostSettings />} />
+                      </Route>
+                    </Route>
 
-                {/* Student Protected Routes */}
-                <Route element={<ProtectedRoute allowedRoles={['Student']} />}>
-                  <Route path="/student" element={<StudentLayout />}>
-                    <Route index element={<Navigate to="dashboard" replace />} />
-                    <Route path="dashboard" element={<StudentDashboard />} />
-                    <Route path="discover" element={<StudentDiscover />} />
-                    <Route path="clubs" element={<StudentClubs />} />
-                    <Route path="recruitments" element={<StudentRecruitments />} />
-                    <Route path="feedback" element={<StudentFeedback />} />
-                    <Route path="support" element={<StudentSupport />} />
-                    <Route path="settings" element={<StudentSettings />} />
-                  </Route>
-                </Route>
+                    {/* Student Protected Routes */}
+                    <Route element={<ProtectedRoute allowedRoles={['Student']} />}>
+                        <Route path="/student" element={<Navigate to="/student/dashboard" replace />} />
+                        <Route element={<StudentLayout />}>
+                          <Route path="/student/dashboard" element={<StudentDashboard />} />
+                          <Route path="/student/discover" element={<StudentDiscover />} />
+                          <Route path="/student/clubs" element={<StudentClubs />} />
+                          <Route path="/student/recruitments" element={<StudentRecruitments />} />
+                          <Route path="/student/feedback" element={<StudentFeedback />} />
+                          <Route path="/student/support" element={<StudentSupport />} />
+                          <Route path="/student/settings" element={<StudentSettings />} />
+                        </Route>
+                      </Route>
 
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </HashRouter>
-          </SidebarProvider>
+                      <Route path="*" element={<NotFound />} />
+                    </Routes>
+              )}
+                  </HashRouter>
+                </SidebarProvider>
         </AuthProvider>
-      </ToastProvider>
-    </ThemeProvider>
-  );
+          </ToastProvider>
+        </ThemeProvider>
+        );
 }
 
-export default App;
+        export default App;

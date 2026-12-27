@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>404 — Page Not Found | Clubora</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #faf7ee;
+        --card: #fffef9;
+        --ink: #213b32;
+        --muted: #546257;
+        --accent: #345f4d;
+        --on-accent: #fffef9;
+        --border: rgba(49, 79, 60, 0.18);
+        --border-strong: rgba(49, 79, 60, 0.42);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #151c19;
+          --card: #1d2622;
+          --ink: #f4f1e6;
+          --muted: #aeb9af;
+          --accent: #6ea88e;
+          --on-accent: #101714;
+          --border: rgba(244, 241, 230, 0.16);
+          --border-strong: rgba(244, 241, 230, 0.34);
+        }
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: clamp(32px, 6vw, 64px) 20px;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      main {
+        width: min(520px, 100%);
+        display: grid;
+        justify-items: center;
+        text-align: center;
+        gap: 14px;
+      }
+
+      .eyebrow {
+        padding: 6px 14px;
+        border: 1px solid var(--border);
+        border-radius: 9999px;
+        background: var(--card);
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 4px 0 0;
+        font: 400 clamp(5rem, 16vw, 8.75rem)/0.92 'Times New Roman', Times, serif;
+        letter-spacing: -0.055em;
+      }
+
+      h2 {
+        font: 400 clamp(1.75rem, 3.8vw, 2.4rem)/1.12 'Times New Roman', Times, serif;
+        letter-spacing: -0.03em;
+      }
+
+      p.copy {
+        max-width: 42ch;
+        color: var(--muted);
+        font-size: 0.96rem;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 12px;
+        width: 100%;
+      }
+
+      .btn {
+        min-height: 44px;
+        padding: 11px 22px;
+        border-radius: 9999px;
+        font: 500 0.9rem/1 inherit;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: var(--on-accent);
+      }
+
+      .btn--secondary {
+        background: var(--card);
+        color: var(--ink);
+        border-color: var(--border-strong);
+      }
+
+      .btn:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      @media (max-width: 520px) {
+        .btn { flex: 1 1 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Error 404</p>
+      <h1 aria-label="404">404</h1>
+      <h2>Page Not Found</h2>
+      <p class="copy">The page you are looking for doesn't exist or may have been moved.</p>
+      <nav aria-label="Recovery actions">
+        <a class="btn" href="/">Go to Home</a>
+        <button type="button" class="btn btn--secondary" onclick="window.history.length > 1 ? window.history.back() : window.location.assign('/')">Go Back</button>
+      </nav>
+    </main>
+  </body>
+</html>

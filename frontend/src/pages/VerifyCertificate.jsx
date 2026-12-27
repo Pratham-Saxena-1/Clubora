@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ShieldCheck, Award, Calendar, Building2, Download, Share2, ExternalLink, Check, AlertCircle } from 'lucide-react';
+import { ShieldCheck, Award, Calendar, Building2, Download, Share2, ExternalLink, Check } from 'lucide-react';
 import CluboraMark from '../components/CluboraMark';
 import LatticeLoader from '../components/LatticeLoader';
+import NotFound from './NotFound';
 import api from '../api/axios';
 
 export default function VerifyCertificate() {
@@ -74,21 +75,10 @@ export default function VerifyCertificate() {
 
   if (error || !certData) {
     return (
-      <div className="ink-landscape" style={{ position: 'relative', isolation: 'isolate', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg)', padding: '20px' }}>
-        <div className="card-1" style={{ maxWidth: '480px', width: '100%', textAlign: 'center' }}>
-          <AlertCircle size={48} style={{ color: 'var(--ink)', margin: '0 auto 14px' }} />
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'var(--card-3)', border: '1px solid var(--border-strong)', borderRadius: '9999px', padding: '4px 12px', fontSize: '12px', fontWeight: 600, color: 'var(--text)', marginBottom: '12px' }}>
-            Error: Unverified Credential
-          </div>
-          <h2 style={{ fontSize: '2rem', fontWeight: 400, marginBottom: '8px', color: 'var(--ink)' }}>Verification Failed</h2>
-          <p style={{ color: 'var(--text-muted)', fontSize: '15px', lineHeight: 1.6, marginBottom: '24px' }}>
-            {error || 'This credential could not be found or has been revoked.'}
-          </p>
-          <Link to="/" className="host-modal__btn host-modal__btn--primary" style={{ display: 'inline-flex', textDecoration: 'none' }}>
-            Back to Clubora Home
-          </Link>
-        </div>
-      </div>
+      <NotFound
+        title="Certificate Not Found"
+        message={error || 'The credential ID you entered is invalid, expired, or could not be found.'}
+      />
     );
   }
 

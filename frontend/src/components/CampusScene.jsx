@@ -96,7 +96,8 @@ function CampusFlock({ artwork }) {
   useEffect(() => {
     const layout = artwork.current.closest('.host-layout');
     const brand = layout?.querySelector(isCollapsed ? '.campus-brand' : '.host-sidebar__brand-text');
-    if (!brand || brand === perch) return;
+    const destination = brand?.querySelector('.campus-perch');
+    if (!destination || destination === perch) return;
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame;
@@ -105,7 +106,7 @@ function CampusFlock({ artwork }) {
       const elapsed = now - takeoff.current;
       const target = brand.getBoundingClientRect();
       if (perch || reduced.matches || !target.width || elapsed >= flightDuration + flock.at(-1).delay) {
-        setPerch(brand);
+        setPerch(destination);
         return;
       }
 

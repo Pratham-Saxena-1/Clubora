@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
-import { Search, Bell, Calendar, ChevronLeft, ChevronRight, Menu } from 'lucide-react';
+import { Search, Bell, Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
+import { MenuIcon } from './PortalIcons';
 import { useSidebar } from '../context/SidebarContext';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -89,11 +90,13 @@ function HostTopBar() {
         className="host-topbar__mobile-menu"
         onClick={toggleSidebar}
         aria-label="Toggle navigation menu"
+        aria-expanded={!isCollapsed}
+        aria-controls="portal-sidebar"
       >
-        <Menu size={20} strokeWidth={2} />
+        <MenuIcon />
       </button>
 
-      <span className="campus-brand">Clubora</span>
+      <span className="campus-brand">Clubora<span className="campus-perch" /></span>
       <div className="host-topbar__search">
         <Search className="host-topbar__search-icon" size={18} strokeWidth={1.8} />
         <input
